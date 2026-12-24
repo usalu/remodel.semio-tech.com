@@ -1,0 +1,13 @@
+{
+  "schema": "semio.plugin.component-receipt/v1",
+  "pluginId": "remodel",
+  "packageId": "semio:remodel",
+  "profile": "release",
+  "target": "wasm32-wasip2",
+  "wasmSha256": "7249581240cd012329ca0696eade00838822c3690bba0052e5fe973b23820f21",
+  "wasmBytes": 135414920,
+  "semanticDescriptorSha256": "44ed232d347e6b76bd1cd1294ff00d579edc84456c065f0f505146423d39b69f",
+  "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
+  "sourceTreeDigest": "c0bcea69ecd7ac4f4ce64c655423de281fdbbf4bad21a8be45542afb8e473347",
+  "provenanceSha256": "2fa6f68110ad3bbf6449227cac8ff81ef3e371ba193e7dd3fcddc0af466eb1d9"
+}

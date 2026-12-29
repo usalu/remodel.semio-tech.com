@@ -5440,7 +5440,7 @@ const module0 = getCoreModule('semio_hub_remodel_component.core.wasm.gz.bin');
 const module1 = getCoreModule('semio_hub_remodel_component.core2.wasm.gz.bin');
 const module2 = getCoreModule('semio_hub_remodel_component.core3.wasm.gz.bin');
 
-const { actorExecutionClockUs, log, nowMs, operationAllocation, operationBegin, operationClockUs, operationFinish, operationProgress, operationReserveReturn, reportFault } = imports['./🟨️.js'];
+const { actorExecutionClockUs, log, nowMs, offloadCapacity, offloadPoll, offloadSubmit, operationAllocation, operationBegin, operationClockUs, operationFinish, operationProgress, operationReserveReturn, reportFault } = imports['./🟨️.js'];
 
 if (actorExecutionClockUs=== undefined) {
   const err = new Error("unexpectedly undefined instance import 'actorExecutionClockUs', was 'actorExecutionClockUs' available at instantiation?");
@@ -5458,6 +5458,27 @@ if (log=== undefined) {
 
 if (nowMs=== undefined) {
   const err = new Error("unexpectedly undefined instance import 'nowMs', was 'nowMs' available at instantiation?");
+  console.error("ERROR:", err.toString());
+  throw err;
+}
+
+
+if (offloadCapacity=== undefined) {
+  const err = new Error("unexpectedly undefined instance import 'offloadCapacity', was 'offloadCapacity' available at instantiation?");
+  console.error("ERROR:", err.toString());
+  throw err;
+}
+
+
+if (offloadPoll=== undefined) {
+  const err = new Error("unexpectedly undefined instance import 'offloadPoll', was 'offloadPoll' available at instantiation?");
+  console.error("ERROR:", err.toString());
+  throw err;
+}
+
+
+if (offloadSubmit=== undefined) {
+  const err = new Error("unexpectedly undefined instance import 'offloadSubmit', was 'offloadSubmit' available at instantiation?");
   console.error("ERROR:", err.toString());
   throw err;
 }
@@ -5673,170 +5694,7 @@ let gen= (function* _initGenerator () {
   INSTANCE_FLAGS.set(0, instanceFlags0);
   let exports0;
   
-  const _trampoline1 = async function(arg0) {
-    _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-finish"] [Instruction::CallInterface] (async, @ enter)');
-    const hostProvided = true;
-    
-    let parentTask;
-    let task;
-    let subtask;
-    
-    const createTask = () => {
-      const results = createNewCurrentTask({
-        componentIdx: -1,
-        isAsync: true,
-        entryFnName: 'operationFinish',
-        getCallbackFn: () => null,
-        callbackFnName: null,
-        errHandling: 'none',
-        callingWasmExport: false,
-      });
-      task = results[0];
-    };
-    
-    taskCreation: {
-      parentTask = getCurrentTask(
-      0,
-      _getGlobalCurrentTaskMeta(0)?.taskID,
-      )?.task;
-      
-      if (!parentTask) {
-        createTask();
-        break taskCreation;
-      }
-      
-      createTask();
-      
-      if (hostProvided) {
-        subtask = parentTask.getLatestSubtask();
-        if (!subtask) {
-          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
-        }
-        task.setParentSubtask(subtask);
-      }
-    }
-    
-    
-    const started = await task.enter({ isHost: hostProvided });
-    if (!started) {
-      _debugLog('[Instruction::CallInterface] failed to enter task', {
-        taskID: task.id(),
-        subtaskID: task.getParentSubtask()?.id(),
-      });
-      // (the deadlock detector records why entry was given up on)
-      throw task.isErrored() ?? new Error("failed to enter task");
-    }
-    
-    let ret;
-    
-    
-    try {
-      ret = await  _withGlobalCurrentTaskMetaAsync({
-        componentIdx: task.componentIdx(),
-        taskID: task.id(),
-        fn: () => _trackHostOperation(() => {
-          const hostRet = operationFinish(BigInt.asUintN(64, BigInt(arg0)));
-          subtask?.setHostPendingResult(hostRet);
-          return hostRet;
-        }),
-      })
-      ;
-    } catch (err) {
-      
-      _debugLog('[Instruction::CallInterface] error during async call', {
-        taskID: task.id(),
-        subtaskID: task.getParentSubtask()?.id(),
-        err,
-      });
-      getOrCreateAsyncState(0).markTrapped(err);
-      task.setErrored(err);
-      task.reject(err);
-      task.exit();
-      return task.completionPromise();
-      
-    }
-    
-    _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-finish"][Instruction::AsyncTaskReturn]', {
-      funcName: '[task-return]operation-finish',
-      paramCount: 1,
-      componentIdx: 0,
-      postReturn: false,
-      hostProvided,
-    });
-    
-    if (hostProvided) {
-      _debugLog('[Instruction::AsyncTaskReturn] signaling host-provided async return completion', {
-        task: task.id(),
-        subtask: subtask?.id(),
-        result: ret,
-      })
-      task.resolve([ret]);
-      task.exit();
-      return ret;
-    }
-    
-    // An async lift without a callback (stackful) is done when its core
-    // function returns, but that function returns no values: the result
-    // comes only from `task.return`, and returning without having called
-    // it traps (`task.exit()` throws in that case).
-    if (!task.hasCallback()) {
-      if (!task.isResolvedState() && ret !== undefined) {
-        // (legacy: a core function that returns its result directly)
-        
-        task.resolve([ret]);
-        task.exit();
-        return ret;
-      }
-      task.exit();
-      let taskRes = await task.completionPromise();
-      if (task.getErrHandling() === 'throw-result-err') {
-        if (typeof taskRes !== 'object') {
-          return taskRes;
-        }
-        if (taskRes.tag === 'err') { throw new ComponentError(taskRes.val);}
-        if (taskRes.tag === 'ok') { taskRes = taskRes.val; }
-      }
-      return taskRes;
-    }
-    
-    const componentState = getOrCreateAsyncState(0);
-    if (!componentState) { throw new Error('failed to lookup current component state'); }
-    
-    queueMicrotask(async (resolve, reject) => {
-      try {
-        _debugLog("[Instruction::AsyncTaskReturn] starting driver loop", {
-          fnName: '[task-return]operation-finish',
-          componentInstanceIdx: 0,
-          taskID: task.id(),
-        });
-        await _driverLoop({
-          componentInstanceIdx: 0,
-          componentState,
-          task,
-          fnName: '[task-return]operation-finish',
-          isAsync: true,
-          callbackResult: ret,
-        });
-      } catch (err) {
-        _debugLog("[Instruction::AsyncTaskReturn] driver loop call failure", { err });
-      }
-    });
-    
-    let taskRes = await task.completionPromise();
-    if (task.getErrHandling() === 'throw-result-err') {
-      if (typeof taskRes !== 'object') {
-        return taskRes;
-      }
-      if (taskRes.tag === 'err') { throw new ComponentError(taskRes.val);}
-      if (taskRes.tag === 'ok') { taskRes = taskRes.val; }
-    }
-    
-    return taskRes;
-    
-  }
-  _trampoline1.fnName = 'semio:framework/pure@1.0.0#operationFinish';
-  
-  const _trampoline2 = async function(arg0, arg1, arg2) {
+  const _trampoline1 = async function(arg0, arg1, arg2) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-progress"] [Instruction::CallInterface] (async, @ enter)');
     const hostProvided = true;
     
@@ -5997,9 +5855,253 @@ let gen= (function* _initGenerator () {
     return taskRes;
     
   }
-  _trampoline2.fnName = 'semio:framework/pure@1.0.0#operationProgress';
+  _trampoline1.fnName = 'semio:framework/pure@1.0.0#operationProgress';
   
-  const _trampoline3 = async function(arg0, arg1, arg2, arg3) {
+  const _trampoline2 = function() {
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-capacity"] [Instruction::CallInterface] (sync, @ enter)');
+    const hostProvided = true;
+    
+    let parentTask;
+    let task;
+    let subtask;
+    
+    const createTask = () => {
+      const results = createNewCurrentTask({
+        componentIdx: -1,
+        isAsync: false,
+        entryFnName: 'offloadCapacity',
+        getCallbackFn: () => null,
+        callbackFnName: null,
+        errHandling: 'none',
+        callingWasmExport: false,
+      });
+      task = results[0];
+    };
+    
+    taskCreation: {
+      parentTask = getCurrentTask(
+      0,
+      _getGlobalCurrentTaskMeta(0)?.taskID,
+      )?.task;
+      
+      if (!parentTask) {
+        createTask();
+        break taskCreation;
+      }
+      
+      createTask();
+      
+      if (hostProvided) {
+        subtask = parentTask.getLatestSubtask();
+        if (!subtask) {
+          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
+        }
+        task.setParentSubtask(subtask);
+      }
+    }
+    
+    const started = task.enterSync();
+    let ret;
+    
+    
+    try {
+      ret = _withGlobalCurrentTaskMeta({
+        componentIdx: task.componentIdx(),
+        taskID: task.id(),
+        fn: () => _trackHostOperation(() => offloadCapacity()),
+      })
+      ;
+    } catch (err) {
+      
+      _debugLog('[Instruction::CallInterface] error during sync call', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+        err,
+      });
+      getOrCreateAsyncState(0).markTrapped(err);
+      task.setErrored(err);
+      task.reject(err);
+      task.exit();
+      throw err;
+      
+    }
+    
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-capacity"][Instruction::Return]', {
+      funcName: 'offload-capacity',
+      paramCount: 1,
+      async: false,
+      postReturn: false
+    });
+    task.resolve([toUint32(ret)]);
+    task.exit();
+    return toUint32(ret);
+  }
+  _trampoline2.fnName = 'semio:framework/pure@1.0.0#offloadCapacity';
+  
+  const _trampoline3 = async function(arg0) {
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-finish"] [Instruction::CallInterface] (async, @ enter)');
+    const hostProvided = true;
+    
+    let parentTask;
+    let task;
+    let subtask;
+    
+    const createTask = () => {
+      const results = createNewCurrentTask({
+        componentIdx: -1,
+        isAsync: true,
+        entryFnName: 'operationFinish',
+        getCallbackFn: () => null,
+        callbackFnName: null,
+        errHandling: 'none',
+        callingWasmExport: false,
+      });
+      task = results[0];
+    };
+    
+    taskCreation: {
+      parentTask = getCurrentTask(
+      0,
+      _getGlobalCurrentTaskMeta(0)?.taskID,
+      )?.task;
+      
+      if (!parentTask) {
+        createTask();
+        break taskCreation;
+      }
+      
+      createTask();
+      
+      if (hostProvided) {
+        subtask = parentTask.getLatestSubtask();
+        if (!subtask) {
+          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
+        }
+        task.setParentSubtask(subtask);
+      }
+    }
+    
+    
+    const started = await task.enter({ isHost: hostProvided });
+    if (!started) {
+      _debugLog('[Instruction::CallInterface] failed to enter task', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+      });
+      // (the deadlock detector records why entry was given up on)
+      throw task.isErrored() ?? new Error("failed to enter task");
+    }
+    
+    let ret;
+    
+    
+    try {
+      ret = await  _withGlobalCurrentTaskMetaAsync({
+        componentIdx: task.componentIdx(),
+        taskID: task.id(),
+        fn: () => _trackHostOperation(() => {
+          const hostRet = operationFinish(BigInt.asUintN(64, BigInt(arg0)));
+          subtask?.setHostPendingResult(hostRet);
+          return hostRet;
+        }),
+      })
+      ;
+    } catch (err) {
+      
+      _debugLog('[Instruction::CallInterface] error during async call', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+        err,
+      });
+      getOrCreateAsyncState(0).markTrapped(err);
+      task.setErrored(err);
+      task.reject(err);
+      task.exit();
+      return task.completionPromise();
+      
+    }
+    
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-finish"][Instruction::AsyncTaskReturn]', {
+      funcName: '[task-return]operation-finish',
+      paramCount: 1,
+      componentIdx: 0,
+      postReturn: false,
+      hostProvided,
+    });
+    
+    if (hostProvided) {
+      _debugLog('[Instruction::AsyncTaskReturn] signaling host-provided async return completion', {
+        task: task.id(),
+        subtask: subtask?.id(),
+        result: ret,
+      })
+      task.resolve([ret]);
+      task.exit();
+      return ret;
+    }
+    
+    // An async lift without a callback (stackful) is done when its core
+    // function returns, but that function returns no values: the result
+    // comes only from `task.return`, and returning without having called
+    // it traps (`task.exit()` throws in that case).
+    if (!task.hasCallback()) {
+      if (!task.isResolvedState() && ret !== undefined) {
+        // (legacy: a core function that returns its result directly)
+        
+        task.resolve([ret]);
+        task.exit();
+        return ret;
+      }
+      task.exit();
+      let taskRes = await task.completionPromise();
+      if (task.getErrHandling() === 'throw-result-err') {
+        if (typeof taskRes !== 'object') {
+          return taskRes;
+        }
+        if (taskRes.tag === 'err') { throw new ComponentError(taskRes.val);}
+        if (taskRes.tag === 'ok') { taskRes = taskRes.val; }
+      }
+      return taskRes;
+    }
+    
+    const componentState = getOrCreateAsyncState(0);
+    if (!componentState) { throw new Error('failed to lookup current component state'); }
+    
+    queueMicrotask(async (resolve, reject) => {
+      try {
+        _debugLog("[Instruction::AsyncTaskReturn] starting driver loop", {
+          fnName: '[task-return]operation-finish',
+          componentInstanceIdx: 0,
+          taskID: task.id(),
+        });
+        await _driverLoop({
+          componentInstanceIdx: 0,
+          componentState,
+          task,
+          fnName: '[task-return]operation-finish',
+          isAsync: true,
+          callbackResult: ret,
+        });
+      } catch (err) {
+        _debugLog("[Instruction::AsyncTaskReturn] driver loop call failure", { err });
+      }
+    });
+    
+    let taskRes = await task.completionPromise();
+    if (task.getErrHandling() === 'throw-result-err') {
+      if (typeof taskRes !== 'object') {
+        return taskRes;
+      }
+      if (taskRes.tag === 'err') { throw new ComponentError(taskRes.val);}
+      if (taskRes.tag === 'ok') { taskRes = taskRes.val; }
+    }
+    
+    return taskRes;
+    
+  }
+  _trampoline3.fnName = 'semio:framework/pure@1.0.0#operationFinish';
+  
+  const _trampoline4 = async function(arg0, arg1, arg2, arg3) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-allocation"] [Instruction::CallInterface] (async, @ enter)');
     const hostProvided = true;
     
@@ -6160,9 +6262,9 @@ let gen= (function* _initGenerator () {
     return taskRes;
     
   }
-  _trampoline3.fnName = 'semio:framework/pure@1.0.0#operationAllocation';
+  _trampoline4.fnName = 'semio:framework/pure@1.0.0#operationAllocation';
   
-  const _trampoline4 = async function(arg0, arg1) {
+  const _trampoline5 = async function(arg0, arg1) {
     let enum0;
     switch (arg0) {
       case 0: {
@@ -6361,9 +6463,9 @@ let gen= (function* _initGenerator () {
     return taskRes;
     
   }
-  _trampoline4.fnName = 'semio:framework/pure@1.0.0#operationReserveReturn';
+  _trampoline5.fnName = 'semio:framework/pure@1.0.0#operationReserveReturn';
   
-  const _trampoline5 = function() {
+  const _trampoline6 = function() {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="now-ms"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -6442,9 +6544,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return toInt64(ret);
   }
-  _trampoline5.fnName = 'semio:framework/pure@1.0.0#nowMs';
+  _trampoline6.fnName = 'semio:framework/pure@1.0.0#nowMs';
   
-  const _trampoline10 = function() {
+  const _trampoline11 = function() {
     _debugLog('[iface="wasi:random/random@0.2.12", function="get-random-u64"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -6523,9 +6625,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return toUint64(ret);
   }
-  _trampoline10.fnName = 'wasi:random/random@0.2.12#getRandomU64';
+  _trampoline11.fnName = 'wasi:random/random@0.2.12#getRandomU64';
   
-  const _trampoline17 = function(arg0) {
+  const _trampoline18 = function(arg0) {
     let variant0;
     switch (arg0) {
       case 0: {
@@ -6623,7 +6725,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline17.fnName = 'wasi:cli/exit@0.2.12#exit';
+  _trampoline18.fnName = 'wasi:cli/exit@0.2.12#exit';
   
   const handleTable0 = [T_FLAG, 0];
   handleTable0._createdReps = new Set();
@@ -6635,7 +6737,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[0] = handleTable0;
   
-  const _trampoline18 = function(arg0) {
+  const _trampoline19 = function(arg0) {
     var handle1 = arg0;
     
     var rep2 = handleTable0[(handle1 << 1) + 1] & ~T_FLAG;
@@ -6734,7 +6836,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline18.fnName = 'wasi:io/poll@0.2.12#block';
+  _trampoline19.fnName = 'wasi:io/poll@0.2.12#block';
   
   const handleTable3 = [T_FLAG, 0];
   handleTable3._createdReps = new Set();
@@ -6746,7 +6848,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[3] = handleTable3;
   
-  const _trampoline19 = function(arg0) {
+  const _trampoline20 = function(arg0) {
     var handle1 = arg0;
     
     var rep2 = handleTable3[(handle1 << 1) + 1] & ~T_FLAG;
@@ -6857,7 +6959,7 @@ let gen= (function* _initGenerator () {
     task.exit();
     return handle3;
   }
-  _trampoline19.fnName = 'wasi:io/streams@0.2.12#subscribe';
+  _trampoline20.fnName = 'wasi:io/streams@0.2.12#subscribe';
   
   const handleTable2 = [T_FLAG, 0];
   handleTable2._createdReps = new Set();
@@ -6869,7 +6971,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[2] = handleTable2;
   
-  const _trampoline20 = function() {
+  const _trampoline21 = function() {
     _debugLog('[iface="wasi:cli/stdin@0.2.12", function="get-stdin"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -6959,9 +7061,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return handle0;
   }
-  _trampoline20.fnName = 'wasi:cli/stdin@0.2.12#getStdin';
+  _trampoline21.fnName = 'wasi:cli/stdin@0.2.12#getStdin';
   
-  const _trampoline21 = function() {
+  const _trampoline22 = function() {
     _debugLog('[iface="wasi:cli/stdout@0.2.12", function="get-stdout"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7051,9 +7153,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return handle0;
   }
-  _trampoline21.fnName = 'wasi:cli/stdout@0.2.12#getStdout';
+  _trampoline22.fnName = 'wasi:cli/stdout@0.2.12#getStdout';
   
-  const _trampoline22 = function() {
+  const _trampoline23 = function() {
     _debugLog('[iface="wasi:cli/stderr@0.2.12", function="get-stderr"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7143,9 +7245,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return handle0;
   }
-  _trampoline22.fnName = 'wasi:cli/stderr@0.2.12#getStderr';
+  _trampoline23.fnName = 'wasi:cli/stderr@0.2.12#getStderr';
   
-  const _trampoline23 = function() {
+  const _trampoline24 = function() {
     _debugLog('[iface="wasi:clocks/monotonic-clock@0.2.12", function="now"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7224,9 +7326,9 @@ let gen= (function* _initGenerator () {
     task.exit();
     return toUint64(ret);
   }
-  _trampoline23.fnName = 'wasi:clocks/monotonic-clock@0.2.12#now';
+  _trampoline24.fnName = 'wasi:clocks/monotonic-clock@0.2.12#now';
   
-  const _trampoline24 = function(arg0) {
+  const _trampoline25 = function(arg0) {
     _debugLog('[iface="wasi:clocks/monotonic-clock@0.2.12", function="subscribe-duration"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7316,13 +7418,13 @@ let gen= (function* _initGenerator () {
     task.exit();
     return handle0;
   }
-  _trampoline24.fnName = 'wasi:clocks/monotonic-clock@0.2.12#subscribeDuration';
+  _trampoline25.fnName = 'wasi:clocks/monotonic-clock@0.2.12#subscribeDuration';
   let exports1;
   let memory0;
   let realloc0;
   let realloc0Async;
   
-  const _trampoline47 = function(arg0, arg1) {
+  const _trampoline48 = function(arg0, arg1) {
     var ptr0 = (arg0 >>> 0) >>> 0;
     var len0 = arg1;
     if (ptr0 < 0 || len0 < 0 || len0 > 268435455 || ptr0 > memory0.buffer.byteLength || len0 > Math.floor((memory0.buffer.byteLength - ptr0) / 1)) throw new WebAssemblyRuntimeError('wasm trap: out of bounds memory access');
@@ -7405,9 +7507,209 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline47.fnName = 'semio:framework/pure@1.0.0#reportFault';
+  _trampoline48.fnName = 'semio:framework/pure@1.0.0#reportFault';
   
-  const _trampoline48 = async function(arg0) {
+  const _trampoline49 = function(arg0, arg1) {
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-poll"] [Instruction::CallInterface] (sync, @ enter)');
+    const hostProvided = true;
+    
+    let parentTask;
+    let task;
+    let subtask;
+    
+    const createTask = () => {
+      const results = createNewCurrentTask({
+        componentIdx: -1,
+        isAsync: false,
+        entryFnName: 'offloadPoll',
+        getCallbackFn: () => null,
+        callbackFnName: null,
+        errHandling: 'none',
+        callingWasmExport: false,
+      });
+      task = results[0];
+    };
+    
+    taskCreation: {
+      parentTask = getCurrentTask(
+      0,
+      _getGlobalCurrentTaskMeta(0)?.taskID,
+      )?.task;
+      
+      if (!parentTask) {
+        createTask();
+        break taskCreation;
+      }
+      
+      createTask();
+      
+      if (hostProvided) {
+        subtask = parentTask.getLatestSubtask();
+        if (!subtask) {
+          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
+        }
+        task.setParentSubtask(subtask);
+      }
+    }
+    
+    const started = task.enterSync();
+    let ret;
+    
+    
+    try {
+      ret = _withGlobalCurrentTaskMeta({
+        componentIdx: task.componentIdx(),
+        taskID: task.id(),
+        fn: () => _trackHostOperation(() => offloadPoll(BigInt.asUintN(64, BigInt(arg0)))),
+      })
+      ;
+    } catch (err) {
+      
+      _debugLog('[Instruction::CallInterface] error during sync call', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+        err,
+      });
+      getOrCreateAsyncState(0).markTrapped(err);
+      task.setErrored(err);
+      task.reject(err);
+      task.exit();
+      throw err;
+      
+    }
+    
+    var variant1 = ret;
+    if (variant1 === null || variant1=== undefined) {
+      dataView(memory0).setInt8(((arg1 >>> 0)) + 0, 0, true);
+    } else {
+      const e = variant1;
+      dataView(memory0).setInt8(((arg1 >>> 0)) + 0, 1, true);
+      var val0 = e;
+      var len0 = Array.isArray(val0) ? val0.length : val0.byteLength;
+      var ptr0 = realloc0(0, 0, 1, len0 * 1);
+      
+      let valData0;
+      const valLenBytes0 = len0 * 1;
+      if (Array.isArray(val0)) {
+        // Regular array likely containing numbers, write values to memory
+        let offset = 0;
+        const dv0 = new DataView(memory0.buffer);
+        for (const v of val0) {
+          _requireValidNumericPrimitive.bind(null, 'u8')(v);
+          dv0.setUint8(ptr0+ offset, v, true);
+          offset += 1;
+        }
+      } else {
+        // TypedArray / ArrayBuffer-like, direct copy
+        valData0 = new Uint8Array(val0.buffer || val0, val0.byteOffset, valLenBytes0);
+        const out0 = new Uint8Array(memory0.buffer, ptr0, valLenBytes0);
+        out0.set(valData0);
+      }
+      
+      dataView(memory0).setUint32(((arg1 >>> 0)) + 8, len0, true);
+      dataView(memory0).setUint32(((arg1 >>> 0)) + 4, ptr0, true);
+    }
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-poll"][Instruction::Return]', {
+      funcName: 'offload-poll',
+      paramCount: 0,
+      async: false,
+      postReturn: false
+    });
+    task.resolve([ret]);
+    task.exit();
+  }
+  _trampoline49.fnName = 'semio:framework/pure@1.0.0#offloadPoll';
+  
+  const _trampoline50 = function(arg0, arg1, arg2, arg3) {
+    var ptr0 = (arg0 >>> 0) >>> 0;
+    var len0 = arg1;
+    var result0 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr0, len0));
+    var ptr1 = (arg2 >>> 0) >>> 0;
+    var len1 = arg3;
+    if (ptr1 < 0 || len1 < 0 || len1 > 268435455 || ptr1 > memory0.buffer.byteLength || len1 > Math.floor((memory0.buffer.byteLength - ptr1) / 1)) throw new WebAssemblyRuntimeError('wasm trap: out of bounds memory access');
+    if (ptr1 % 1 !== 0) throw new TypeError(`list pointer [${ptr1}] is not aligned to 1`);
+    var result1 = new Uint8Array(memory0.buffer.slice(ptr1, ptr1 + len1 * 1));
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-submit"] [Instruction::CallInterface] (sync, @ enter)');
+    const hostProvided = true;
+    
+    let parentTask;
+    let task;
+    let subtask;
+    
+    const createTask = () => {
+      const results = createNewCurrentTask({
+        componentIdx: -1,
+        isAsync: false,
+        entryFnName: 'offloadSubmit',
+        getCallbackFn: () => null,
+        callbackFnName: null,
+        errHandling: 'none',
+        callingWasmExport: false,
+      });
+      task = results[0];
+    };
+    
+    taskCreation: {
+      parentTask = getCurrentTask(
+      0,
+      _getGlobalCurrentTaskMeta(0)?.taskID,
+      )?.task;
+      
+      if (!parentTask) {
+        createTask();
+        break taskCreation;
+      }
+      
+      createTask();
+      
+      if (hostProvided) {
+        subtask = parentTask.getLatestSubtask();
+        if (!subtask) {
+          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
+        }
+        task.setParentSubtask(subtask);
+      }
+    }
+    
+    const started = task.enterSync();
+    let ret;
+    
+    
+    try {
+      ret = _withGlobalCurrentTaskMeta({
+        componentIdx: task.componentIdx(),
+        taskID: task.id(),
+        fn: () => _trackHostOperation(() => offloadSubmit(result0, result1)),
+      })
+      ;
+    } catch (err) {
+      
+      _debugLog('[Instruction::CallInterface] error during sync call', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+        err,
+      });
+      getOrCreateAsyncState(0).markTrapped(err);
+      task.setErrored(err);
+      task.reject(err);
+      task.exit();
+      throw err;
+      
+    }
+    
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="offload-submit"][Instruction::Return]', {
+      funcName: 'offload-submit',
+      paramCount: 1,
+      async: false,
+      postReturn: false
+    });
+    task.resolve([toUint64(ret)]);
+    task.exit();
+    return toUint64(ret);
+  }
+  _trampoline50.fnName = 'semio:framework/pure@1.0.0#offloadSubmit';
+  
+  const _trampoline51 = async function(arg0) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-begin"] [Instruction::CallInterface] (async, @ enter)');
     const hostProvided = true;
     
@@ -7583,9 +7885,9 @@ let gen= (function* _initGenerator () {
     return taskRes;
     
   }
-  _trampoline48.fnName = 'semio:framework/pure@1.0.0#operationBegin';
+  _trampoline51.fnName = 'semio:framework/pure@1.0.0#operationBegin';
   
-  const _trampoline49 = function(arg0, arg1) {
+  const _trampoline52 = function(arg0, arg1) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-clock-us"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7671,9 +7973,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline49.fnName = 'semio:framework/pure@1.0.0#operationClockUs';
+  _trampoline52.fnName = 'semio:framework/pure@1.0.0#operationClockUs';
   
-  const _trampoline50 = function(arg0, arg1) {
+  const _trampoline53 = function(arg0, arg1) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="actor-execution-clock-us"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7759,9 +8061,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline50.fnName = 'semio:framework/pure@1.0.0#actorExecutionClockUs';
+  _trampoline53.fnName = 'semio:framework/pure@1.0.0#actorExecutionClockUs';
   
-  const _trampoline51 = function(arg0, arg1, arg2, arg3) {
+  const _trampoline54 = function(arg0, arg1, arg2, arg3) {
     var ptr0 = (arg0 >>> 0) >>> 0;
     var len0 = arg1;
     var result0 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr0, len0));
@@ -7845,9 +8147,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline51.fnName = 'semio:framework/pure@1.0.0#log';
+  _trampoline54.fnName = 'semio:framework/pure@1.0.0#log';
   
-  const _trampoline53 = function(arg0) {
+  const _trampoline56 = function(arg0) {
     _debugLog('[iface="wasi:random/insecure-seed@0.2.12", function="insecure-seed"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -7928,9 +8230,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline53.fnName = 'wasi:random/insecure-seed@0.2.12#insecureSeed';
+  _trampoline56.fnName = 'wasi:random/insecure-seed@0.2.12#insecureSeed';
   
-  const _trampoline54 = function(arg0, arg1, arg2) {
+  const _trampoline57 = function(arg0, arg1, arg2) {
     var len3 = arg1;
     var base3 = (arg0 >>> 0) >>> 0;
     if (base3 < 0 || len3 < 0 || len3 > 67108863 || base3 > memory0.buffer.byteLength || len3 > Math.floor((memory0.buffer.byteLength - base3) / 4)) throw new WebAssemblyRuntimeError('wasm trap: out of bounds memory access');
@@ -8062,7 +8364,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline54.fnName = 'wasi:io/poll@0.2.12#poll';
+  _trampoline57.fnName = 'wasi:io/poll@0.2.12#poll';
   
   const handleTable1 = [T_FLAG, 0];
   handleTable1._createdReps = new Set();
@@ -8074,7 +8376,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[1] = handleTable1;
   
-  const _trampoline55 = function(arg0, arg1) {
+  const _trampoline58 = function(arg0, arg1) {
     var handle1 = arg0;
     
     var rep2 = handleTable3[(handle1 << 1) + 1] & ~T_FLAG;
@@ -8212,9 +8514,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline55.fnName = 'wasi:io/streams@0.2.12#checkWrite';
+  _trampoline58.fnName = 'wasi:io/streams@0.2.12#checkWrite';
   
-  const _trampoline56 = function(arg0, arg1, arg2, arg3) {
+  const _trampoline59 = function(arg0, arg1, arg2, arg3) {
     var handle1 = arg0;
     
     var rep2 = handleTable3[(handle1 << 1) + 1] & ~T_FLAG;
@@ -8356,9 +8658,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline56.fnName = 'wasi:io/streams@0.2.12#write';
+  _trampoline59.fnName = 'wasi:io/streams@0.2.12#write';
   
-  const _trampoline57 = function(arg0, arg1) {
+  const _trampoline60 = function(arg0, arg1) {
     var handle1 = arg0;
     
     var rep2 = handleTable3[(handle1 << 1) + 1] & ~T_FLAG;
@@ -8495,9 +8797,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline57.fnName = 'wasi:io/streams@0.2.12#blockingFlush';
+  _trampoline60.fnName = 'wasi:io/streams@0.2.12#blockingFlush';
   
-  const _trampoline58 = function(arg0) {
+  const _trampoline61 = function(arg0) {
     _debugLog('[iface="wasi:cli/environment@0.2.12", function="get-environment"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -8599,7 +8901,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline58.fnName = 'wasi:cli/environment@0.2.12#getEnvironment';
+  _trampoline61.fnName = 'wasi:cli/environment@0.2.12#getEnvironment';
   
   const handleTable4 = [T_FLAG, 0];
   handleTable4._createdReps = new Set();
@@ -8611,7 +8913,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[4] = handleTable4;
   
-  const _trampoline59 = function(arg0) {
+  const _trampoline62 = function(arg0) {
     _debugLog('[iface="wasi:cli/terminal-stdin@0.2.12", function="get-terminal-stdin"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -8708,7 +9010,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline59.fnName = 'wasi:cli/terminal-stdin@0.2.12#getTerminalStdin';
+  _trampoline62.fnName = 'wasi:cli/terminal-stdin@0.2.12#getTerminalStdin';
   
   const handleTable5 = [T_FLAG, 0];
   handleTable5._createdReps = new Set();
@@ -8720,7 +9022,7 @@ let gen= (function* _initGenerator () {
   
   HANDLE_TABLES[5] = handleTable5;
   
-  const _trampoline60 = function(arg0) {
+  const _trampoline63 = function(arg0) {
     _debugLog('[iface="wasi:cli/terminal-stdout@0.2.12", function="get-terminal-stdout"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -8817,9 +9119,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline60.fnName = 'wasi:cli/terminal-stdout@0.2.12#getTerminalStdout';
+  _trampoline63.fnName = 'wasi:cli/terminal-stdout@0.2.12#getTerminalStdout';
   
-  const _trampoline61 = function(arg0) {
+  const _trampoline64 = function(arg0) {
     _debugLog('[iface="wasi:cli/terminal-stderr@0.2.12", function="get-terminal-stderr"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -8916,9 +9218,9 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline61.fnName = 'wasi:cli/terminal-stderr@0.2.12#getTerminalStderr';
+  _trampoline64.fnName = 'wasi:cli/terminal-stderr@0.2.12#getTerminalStderr';
   
-  const _trampoline62 = function(arg0) {
+  const _trampoline65 = function(arg0) {
     _debugLog('[iface="wasi:clocks/wall-clock@0.2.12", function="now"] [Instruction::CallInterface] (sync, @ enter)');
     const hostProvided = true;
     
@@ -8999,7 +9301,7 @@ let gen= (function* _initGenerator () {
     task.resolve([ret]);
     task.exit();
   }
-  _trampoline62.fnName = 'wasi:clocks/wall-clock@0.2.12#now$1';
+  _trampoline65.fnName = 'wasi:clocks/wall-clock@0.2.12#now$1';
   let exports2;
   let callback_0;
   let postReturn0;
@@ -9056,7 +9358,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(29);
+    task.setReturnResultTypeIdx(30);
     
     
     const started = await task.enter();
@@ -9273,7 +9575,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(false);
     task.setFuncTypeIsAsync(false);
-    task.setReturnResultTypeIdx(29);
+    task.setReturnResultTypeIdx(30);
     
     
     const started = await task.enter();
@@ -9746,7 +10048,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(49);
+    task.setReturnResultTypeIdx(50);
     
     
     const started = await task.enter();
@@ -9940,7 +10242,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(47);
+    task.setReturnResultTypeIdx(48);
     
     
     const started = await task.enter();
@@ -10170,7 +10472,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(48);
+    task.setReturnResultTypeIdx(49);
     
     
     const started = await task.enter();
@@ -10364,7 +10666,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(48);
+    task.setReturnResultTypeIdx(49);
     
     
     const started = await task.enter();
@@ -10558,7 +10860,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(46);
+    task.setReturnResultTypeIdx(47);
     
     
     const started = await task.enter();
@@ -10752,7 +11054,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(8);
+    task.setReturnResultTypeIdx(5);
     
     
     const started = await task.enter();
@@ -11079,7 +11381,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(32);
+    task.setReturnResultTypeIdx(33);
     
     
     const started = await task.enter();
@@ -11273,7 +11575,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(31);
+    task.setReturnResultTypeIdx(32);
     
     
     const started = await task.enter();
@@ -11467,7 +11769,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(33);
+    task.setReturnResultTypeIdx(34);
     
     
     const started = await task.enter();
@@ -11661,7 +11963,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(36);
+    task.setReturnResultTypeIdx(37);
     
     
     const started = await task.enter();
@@ -11855,7 +12157,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(32);
+    task.setReturnResultTypeIdx(33);
     
     
     const started = await task.enter();
@@ -12049,7 +12351,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(32);
+    task.setReturnResultTypeIdx(33);
     
     
     const started = await task.enter();
@@ -12243,7 +12545,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(35);
+    task.setReturnResultTypeIdx(36);
     
     
     const started = await task.enter();
@@ -12593,7 +12895,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(34);
+    task.setReturnResultTypeIdx(35);
     
     
     const started = await task.enter();
@@ -12943,7 +13245,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(37);
+    task.setReturnResultTypeIdx(38);
     
     
     const started = await task.enter();
@@ -13293,7 +13595,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(38);
+    task.setReturnResultTypeIdx(39);
     
     
     const started = await task.enter();
@@ -13487,7 +13789,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(29);
+    task.setReturnResultTypeIdx(30);
     
     
     const started = await task.enter();
@@ -13681,7 +13983,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(30);
+    task.setReturnResultTypeIdx(31);
     
     
     const started = await task.enter();
@@ -13875,7 +14177,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(29);
+    task.setReturnResultTypeIdx(30);
     
     
     const started = await task.enter();
@@ -14069,7 +14371,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(5);
+    task.setReturnResultTypeIdx(8);
     
     
     const started = await task.enter();
@@ -14263,7 +14565,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(44);
+    task.setReturnResultTypeIdx(45);
     
     
     const started = await task.enter();
@@ -14457,7 +14759,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(42);
+    task.setReturnResultTypeIdx(43);
     
     
     const started = await task.enter();
@@ -14651,7 +14953,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(43);
+    task.setReturnResultTypeIdx(44);
     
     
     const started = await task.enter();
@@ -14845,7 +15147,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(42);
+    task.setReturnResultTypeIdx(43);
     
     
     const started = await task.enter();
@@ -15039,7 +15341,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(43);
+    task.setReturnResultTypeIdx(44);
     
     
     const started = await task.enter();
@@ -15233,7 +15535,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(45);
+    task.setReturnResultTypeIdx(46);
     
     
     const started = await task.enter();
@@ -15427,7 +15729,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(41);
+    task.setReturnResultTypeIdx(42);
     
     
     const started = await task.enter();
@@ -15621,7 +15923,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(30);
+    task.setReturnResultTypeIdx(31);
     
     
     const started = await task.enter();
@@ -15815,7 +16117,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(39);
+    task.setReturnResultTypeIdx(40);
     
     
     const started = await task.enter();
@@ -16009,7 +16311,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(40);
+    task.setReturnResultTypeIdx(41);
     
     
     const started = await task.enter();
@@ -16203,7 +16505,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(39);
+    task.setReturnResultTypeIdx(40);
     
     
     const started = await task.enter();
@@ -16397,7 +16699,7 @@ let gen= (function* _initGenerator () {
     });
     task.setCalleeIsAsync(true);
     task.setFuncTypeIsAsync(true);
-    task.setReturnResultTypeIdx(39);
+    task.setReturnResultTypeIdx(40);
     
     
     const started = await task.enter();
@@ -16582,7 +16884,7 @@ let gen= (function* _initGenerator () {
     liftFns: [_liftFlatU32],
     lowerFns: [_lowerFlatU32],
     stringEncoding: 'utf8',
-    resultTypeIdx: 8,
+    resultTypeIdx: 5,
   },
   );
   let trampoline1 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
@@ -16592,7 +16894,7 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline1.manuallyAsync,
-    paramLiftFns: [_liftFlatU64],
+    paramLiftFns: [_liftFlatU64,_liftFlatU64,_liftFlatU64],
     resultLowerFns: [_lowerFlatU32],
     hasResultPointer: false,
     funcTypeIsAsync: true,
@@ -16606,17 +16908,17 @@ let gen= (function* _initGenerator () {
     importFn: _trampoline1,
   },
   ), false, false, false));
-  let trampoline2 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
+  let trampoline2 = _trampoline2.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
     trampolineIdx: 2,
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline2.manuallyAsync,
-    paramLiftFns: [_liftFlatU64,_liftFlatU64,_liftFlatU64],
+    paramLiftFns: [],
     resultLowerFns: [_lowerFlatU32],
     hasResultPointer: false,
-    funcTypeIsAsync: true,
+    funcTypeIsAsync: false,
     getCallbackFn: () => null,
     getPostReturnFn: () => null,
     isCancellable: false,
@@ -16626,7 +16928,27 @@ let gen= (function* _initGenerator () {
     getReallocFn: undefined,
     importFn: _trampoline2,
   },
-  ), false, false, false));
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 2,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline2.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatU32],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: null,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => null,
+    getReallocFn: undefined,
+    importFn: _trampoline2,
+  },
+  );
   let trampoline3 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
   null,
   {
@@ -16634,7 +16956,7 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline3.manuallyAsync,
-    paramLiftFns: [_liftFlatU64,_liftFlatU64,_liftFlatU64,_liftFlatU64],
+    paramLiftFns: [_liftFlatU64],
     resultLowerFns: [_lowerFlatU32],
     hasResultPointer: false,
     funcTypeIsAsync: true,
@@ -16655,6 +16977,27 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline4.manuallyAsync,
+    paramLiftFns: [_liftFlatU64,_liftFlatU64,_liftFlatU64,_liftFlatU64],
+    resultLowerFns: [_lowerFlatU32],
+    hasResultPointer: false,
+    funcTypeIsAsync: true,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: null,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => null,
+    getReallocFn: undefined,
+    importFn: _trampoline4,
+  },
+  ), false, false, false));
+  let trampoline5 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
+  null,
+  {
+    trampolineIdx: 5,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline5.manuallyAsync,
     paramLiftFns: [
     _liftFlatEnum({
       caseMetas: [['bytes', null, 1, 1, 1],['string-bytes', null, 1, 1, 1],['u64-list', null, 1, 1, 1],['ui-patch-list', null, 1, 1, 1],['patch-op-list', null, 1, 1, 1],['effect-list', null, 1, 1, 1],['presence-update-list', null, 1, 1, 1],['string-pair-list', null, 1, 1, 1],],
@@ -16674,16 +17017,16 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline4,
+    importFn: _trampoline5,
   },
   ), false, false, false));
-  let trampoline5 = _trampoline5.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  let trampoline6 = _trampoline6.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 5,
+    trampolineIdx: 6,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline5.manuallyAsync,
+    isManualAsync: _trampoline6.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatS64],
     hasResultPointer: false,
@@ -16695,15 +17038,15 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline5,
+    importFn: _trampoline6,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 5,
+    trampolineIdx: 6,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline5.manuallyAsync,
+    isManualAsync: _trampoline6.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatS64],
     hasResultPointer: false,
@@ -16715,24 +17058,24 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline5,
+    importFn: _trampoline6,
   },
   );
-  const trampoline6 = taskCancel.bind(null, 0);
-  
   const trampoline7 = waitableJoin.bind(null, 0);
   
   const trampoline8 = waitableSetNew.bind(null, 0);
   
   const trampoline9 = waitableSetDrop.bind(null, 0);
   
-  let trampoline10 = _trampoline10.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  const trampoline10 = taskCancel.bind(null, 0);
+  
+  let trampoline11 = _trampoline11.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 10,
+    trampolineIdx: 11,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline10.manuallyAsync,
+    isManualAsync: _trampoline11.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatU64],
     hasResultPointer: false,
@@ -16744,15 +17087,15 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline10,
+    importFn: _trampoline11,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 10,
+    trampolineIdx: 11,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline10.manuallyAsync,
+    isManualAsync: _trampoline11.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatU64],
     hasResultPointer: false,
@@ -16764,10 +17107,10 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline10,
+    importFn: _trampoline11,
   },
   );
-  function trampoline11(handle) {
+  function trampoline12(handle) {
     const handleEntry = rscTableRemove(handleTable1, handle);
     if (handleEntry.own) {
       
@@ -16780,7 +17123,7 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  function trampoline12(handle) {
+  function trampoline13(handle) {
     const handleEntry = rscTableRemove(handleTable0, handle);
     if (handleEntry.own) {
       
@@ -16793,7 +17136,7 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  function trampoline13(handle) {
+  function trampoline14(handle) {
     const handleEntry = rscTableRemove(handleTable2, handle);
     if (handleEntry.own) {
       
@@ -16806,7 +17149,7 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  function trampoline14(handle) {
+  function trampoline15(handle) {
     const handleEntry = rscTableRemove(handleTable3, handle);
     if (handleEntry.own) {
       
@@ -16819,7 +17162,7 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  function trampoline15(handle) {
+  function trampoline16(handle) {
     const handleEntry = rscTableRemove(handleTable4, handle);
     if (handleEntry.own) {
       
@@ -16832,7 +17175,7 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  function trampoline16(handle) {
+  function trampoline17(handle) {
     const handleEntry = rscTableRemove(handleTable5, handle);
     if (handleEntry.own) {
       
@@ -16845,65 +17188,6 @@ let gen= (function* _initGenerator () {
       }
     }
   }
-  let trampoline17 = _trampoline17.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 17,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline17.manuallyAsync,
-    paramLiftFns: [
-    _liftFlatResult({
-      caseMetas: [['ok', null, 0, 0, 0, []],['err', null, 0, 0, 0, []],],
-      variantSize32: 1,
-      variantAlign32: 1,
-      variantPayloadOffset32: 1,
-      variantFlatCount: 1,
-      variantPayloadFlatTypes: [],
-    })
-    ],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: null,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => null,
-    getReallocFn: undefined,
-    importFn: _trampoline17,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 17,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline17.manuallyAsync,
-    paramLiftFns: [
-    _liftFlatResult({
-      caseMetas: [['ok', null, 0, 0, 0, []],['err', null, 0, 0, 0, []],],
-      variantSize32: 1,
-      variantAlign32: 1,
-      variantPayloadOffset32: 1,
-      variantFlatCount: 1,
-      variantPayloadFlatTypes: [],
-    })
-    ],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: null,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => null,
-    getReallocFn: undefined,
-    importFn: _trampoline17,
-  },
-  );
   let trampoline18 = _trampoline18.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
@@ -16911,7 +17195,16 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline18.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 0)],
+    paramLiftFns: [
+    _liftFlatResult({
+      caseMetas: [['ok', null, 0, 0, 0, []],['err', null, 0, 0, 0, []],],
+      variantSize32: 1,
+      variantAlign32: 1,
+      variantPayloadOffset32: 1,
+      variantFlatCount: 1,
+      variantPayloadFlatTypes: [],
+    })
+    ],
     resultLowerFns: [],
     hasResultPointer: false,
     funcTypeIsAsync: false,
@@ -16931,7 +17224,16 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline18.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 0)],
+    paramLiftFns: [
+    _liftFlatResult({
+      caseMetas: [['ok', null, 0, 0, 0, []],['err', null, 0, 0, 0, []],],
+      variantSize32: 1,
+      variantAlign32: 1,
+      variantPayloadOffset32: 1,
+      variantFlatCount: 1,
+      variantPayloadFlatTypes: [],
+    })
+    ],
     resultLowerFns: [],
     hasResultPointer: false,
     funcTypeIsAsync: false,
@@ -16952,25 +17254,8 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline19.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [_lowerFlatOwn({
-      componentIdx: 0,
-      tableIdx: 0,
-      lowerFn: 
-      function lowerImportedOwnedHost_Pollable(obj) {
-        if (!(obj instanceof Pollable)) {
-          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
-        }
-        let handle = obj[symbolRscHandle];
-        if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt0;
-          captureTable0.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable0, rep);
-        }
-        return handle;
-      }
-      ,
-    })],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 0)],
+    resultLowerFns: [],
     hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -16989,25 +17274,8 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline19.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [_lowerFlatOwn({
-      componentIdx: 0,
-      tableIdx: 0,
-      lowerFn: 
-      function lowerImportedOwnedHost_Pollable(obj) {
-        if (!(obj instanceof Pollable)) {
-          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
-        }
-        let handle = obj[symbolRscHandle];
-        if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt0;
-          captureTable0.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable0, rep);
-        }
-        return handle;
-      }
-      ,
-    })],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 0)],
+    resultLowerFns: [],
     hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -17027,20 +17295,20 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline20.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
     resultLowerFns: [_lowerFlatOwn({
       componentIdx: 0,
-      tableIdx: 2,
+      tableIdx: 0,
       lowerFn: 
-      function lowerImportedOwnedHost_InputStream(obj) {
-        if (!(obj instanceof InputStream)) {
-          throw new TypeError('Resource error: Not a valid \"InputStream\" resource.');
+      function lowerImportedOwnedHost_Pollable(obj) {
+        if (!(obj instanceof Pollable)) {
+          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
         }
         let handle = obj[symbolRscHandle];
         if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt2;
-          captureTable2.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable2, rep);
+          const rep = obj[symbolRscRep] || ++captureCnt0;
+          captureTable0.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable0, rep);
         }
         return handle;
       }
@@ -17064,20 +17332,20 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline20.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
     resultLowerFns: [_lowerFlatOwn({
       componentIdx: 0,
-      tableIdx: 2,
+      tableIdx: 0,
       lowerFn: 
-      function lowerImportedOwnedHost_InputStream(obj) {
-        if (!(obj instanceof InputStream)) {
-          throw new TypeError('Resource error: Not a valid \"InputStream\" resource.');
+      function lowerImportedOwnedHost_Pollable(obj) {
+        if (!(obj instanceof Pollable)) {
+          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
         }
         let handle = obj[symbolRscHandle];
         if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt2;
-          captureTable2.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable2, rep);
+          const rep = obj[symbolRscRep] || ++captureCnt0;
+          captureTable0.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable0, rep);
         }
         return handle;
       }
@@ -17105,17 +17373,17 @@ let gen= (function* _initGenerator () {
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatOwn({
       componentIdx: 0,
-      tableIdx: 3,
+      tableIdx: 2,
       lowerFn: 
-      function lowerImportedOwnedHost_OutputStream(obj) {
-        if (!(obj instanceof OutputStream)) {
-          throw new TypeError('Resource error: Not a valid \"OutputStream\" resource.');
+      function lowerImportedOwnedHost_InputStream(obj) {
+        if (!(obj instanceof InputStream)) {
+          throw new TypeError('Resource error: Not a valid \"InputStream\" resource.');
         }
         let handle = obj[symbolRscHandle];
         if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt3;
-          captureTable3.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable3, rep);
+          const rep = obj[symbolRscRep] || ++captureCnt2;
+          captureTable2.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable2, rep);
         }
         return handle;
       }
@@ -17142,17 +17410,17 @@ let gen= (function* _initGenerator () {
     paramLiftFns: [],
     resultLowerFns: [_lowerFlatOwn({
       componentIdx: 0,
-      tableIdx: 3,
+      tableIdx: 2,
       lowerFn: 
-      function lowerImportedOwnedHost_OutputStream(obj) {
-        if (!(obj instanceof OutputStream)) {
-          throw new TypeError('Resource error: Not a valid \"OutputStream\" resource.');
+      function lowerImportedOwnedHost_InputStream(obj) {
+        if (!(obj instanceof InputStream)) {
+          throw new TypeError('Resource error: Not a valid \"InputStream\" resource.');
         }
         let handle = obj[symbolRscHandle];
         if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt3;
-          captureTable3.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable3, rep);
+          const rep = obj[symbolRscRep] || ++captureCnt2;
+          captureTable2.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable2, rep);
         }
         return handle;
       }
@@ -17253,7 +17521,24 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline23.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [_lowerFlatU64],
+    resultLowerFns: [_lowerFlatOwn({
+      componentIdx: 0,
+      tableIdx: 3,
+      lowerFn: 
+      function lowerImportedOwnedHost_OutputStream(obj) {
+        if (!(obj instanceof OutputStream)) {
+          throw new TypeError('Resource error: Not a valid \"OutputStream\" resource.');
+        }
+        let handle = obj[symbolRscHandle];
+        if (!handle) {
+          const rep = obj[symbolRscRep] || ++captureCnt3;
+          captureTable3.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable3, rep);
+        }
+        return handle;
+      }
+      ,
+    })],
     hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -17273,7 +17558,24 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline23.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [_lowerFlatU64],
+    resultLowerFns: [_lowerFlatOwn({
+      componentIdx: 0,
+      tableIdx: 3,
+      lowerFn: 
+      function lowerImportedOwnedHost_OutputStream(obj) {
+        if (!(obj instanceof OutputStream)) {
+          throw new TypeError('Resource error: Not a valid \"OutputStream\" resource.');
+        }
+        let handle = obj[symbolRscHandle];
+        if (!handle) {
+          const rep = obj[symbolRscRep] || ++captureCnt3;
+          captureTable3.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable3, rep);
+        }
+        return handle;
+      }
+      ,
+    })],
     hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -17293,25 +17595,8 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline24.manuallyAsync,
-    paramLiftFns: [_liftFlatU64],
-    resultLowerFns: [_lowerFlatOwn({
-      componentIdx: 0,
-      tableIdx: 0,
-      lowerFn: 
-      function lowerImportedOwnedHost_Pollable(obj) {
-        if (!(obj instanceof Pollable)) {
-          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
-        }
-        let handle = obj[symbolRscHandle];
-        if (!handle) {
-          const rep = obj[symbolRscRep] || ++captureCnt0;
-          captureTable0.set(rep, obj);
-          handle = rscTableCreateOwn(handleTable0, rep);
-        }
-        return handle;
-      }
-      ,
-    })],
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatU64],
     hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -17330,6 +17615,27 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline24.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatU64],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: null,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => null,
+    getReallocFn: undefined,
+    importFn: _trampoline24,
+  },
+  );
+  let trampoline25 = _trampoline25.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 25,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline25.manuallyAsync,
     paramLiftFns: [_liftFlatU64],
     resultLowerFns: [_lowerFlatOwn({
       componentIdx: 0,
@@ -17358,10 +17664,47 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => null,
     getReallocFn: undefined,
-    importFn: _trampoline24,
+    importFn: _trampoline25,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 25,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline25.manuallyAsync,
+    paramLiftFns: [_liftFlatU64],
+    resultLowerFns: [_lowerFlatOwn({
+      componentIdx: 0,
+      tableIdx: 0,
+      lowerFn: 
+      function lowerImportedOwnedHost_Pollable(obj) {
+        if (!(obj instanceof Pollable)) {
+          throw new TypeError('Resource error: Not a valid \"Pollable\" resource.');
+        }
+        let handle = obj[symbolRscHandle];
+        if (!handle) {
+          const rep = obj[symbolRscRep] || ++captureCnt0;
+          captureTable0.set(rep, obj);
+          handle = rscTableCreateOwn(handleTable0, rep);
+        }
+        return handle;
+      }
+      ,
+    })],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: null,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => null,
+    getReallocFn: undefined,
+    importFn: _trampoline25,
   },
   );
-  const trampoline25 = taskReturn.bind(
+  const trampoline26 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17414,10 +17757,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 29,
+    resultTypeIdx: 30,
   },
   );
-  const trampoline26 = taskReturn.bind(
+  const trampoline27 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17479,10 +17822,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 30,
+    resultTypeIdx: 31,
   },
   );
-  const trampoline27 = taskReturn.bind(
+  const trampoline28 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17588,10 +17931,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 184, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 31,
+    resultTypeIdx: 32,
   },
   );
-  const trampoline28 = taskReturn.bind(
+  const trampoline29 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17656,10 +17999,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 136, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 32,
+    resultTypeIdx: 33,
   },
   );
-  const trampoline29 = taskReturn.bind(
+  const trampoline30 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17783,10 +18126,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 168, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 33,
+    resultTypeIdx: 34,
   },
   );
-  const trampoline30 = taskReturn.bind(
+  const trampoline31 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -17926,10 +18269,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 184, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 34,
+    resultTypeIdx: 35,
   },
   );
-  const trampoline31 = taskReturn.bind(
+  const trampoline32 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18051,10 +18394,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 184, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 35,
+    resultTypeIdx: 36,
   },
   );
-  const trampoline32 = taskReturn.bind(
+  const trampoline33 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18119,10 +18462,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 136, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 36,
+    resultTypeIdx: 37,
   },
   );
-  const trampoline33 = taskReturn.bind(
+  const trampoline34 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18203,10 +18546,10 @@ let gen= (function* _initGenerator () {
     })
     , 3, 1 ],], size32: 152, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 37,
+    resultTypeIdx: 38,
   },
   );
-  const trampoline34 = taskReturn.bind(
+  const trampoline35 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18293,10 +18636,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 38,
+    resultTypeIdx: 39,
   },
   );
-  const trampoline35 = taskReturn.bind(
+  const trampoline36 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18367,10 +18710,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 39,
+    resultTypeIdx: 40,
   },
   );
-  const trampoline36 = taskReturn.bind(
+  const trampoline37 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18423,10 +18766,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 40,
+    resultTypeIdx: 41,
   },
   );
-  const trampoline37 = taskReturn.bind(
+  const trampoline38 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18457,10 +18800,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 41,
+    resultTypeIdx: 42,
   },
   );
-  const trampoline38 = taskReturn.bind(
+  const trampoline39 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18569,10 +18912,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 42,
+    resultTypeIdx: 43,
   },
   );
-  const trampoline39 = taskReturn.bind(
+  const trampoline40 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18697,10 +19040,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 43,
+    resultTypeIdx: 44,
   },
   );
-  const trampoline40 = taskReturn.bind(
+  const trampoline41 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18753,10 +19096,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 44,
+    resultTypeIdx: 45,
   },
   );
-  const trampoline41 = taskReturn.bind(
+  const trampoline42 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -18787,10 +19130,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 45,
+    resultTypeIdx: 46,
   },
   );
-  const trampoline42 = taskReturn.bind(
+  const trampoline43 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -20309,10 +20652,10 @@ let gen= (function* _initGenerator () {
     })
     ],
     stringEncoding: 'utf8',
-    resultTypeIdx: 46,
+    resultTypeIdx: 47,
   },
   );
-  const trampoline43 = taskReturn.bind(
+  const trampoline44 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -20414,10 +20757,10 @@ let gen= (function* _initGenerator () {
     })
     , 2, 1 ],], size32: 152, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 47,
+    resultTypeIdx: 48,
   },
   );
-  const trampoline44 = taskReturn.bind(
+  const trampoline45 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -20469,10 +20812,10 @@ let gen= (function* _initGenerator () {
     })
     , 2, 1 ],], size32: 136, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 48,
+    resultTypeIdx: 49,
   },
   );
-  const trampoline45 = taskReturn.bind(
+  const trampoline46 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -20524,10 +20867,10 @@ let gen= (function* _initGenerator () {
     })
     , 2, 1 ],], size32: 136, align32: 8 })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 49,
+    resultTypeIdx: 50,
   },
   );
-  const trampoline46 = taskReturn.bind(
+  const trampoline47 = taskReturn.bind(
   null,
   {
     componentIdx: 0,
@@ -20547,67 +20890,191 @@ let gen= (function* _initGenerator () {
       elemAlign32: 1,
     })],
     stringEncoding: 'utf8',
-    resultTypeIdx: 5,
+    resultTypeIdx: 8,
   },
   );
-  let trampoline47 = _trampoline47.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 47,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline47.manuallyAsync,
-    paramLiftFns: [_liftFlatList({
-      elemLiftFn: _liftFlatU8,
-      elemAlign32: 1,
-      elemSize32: 1,
-      typedArray: Uint8Array,
-    })],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline47,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 47,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline47.manuallyAsync,
-    paramLiftFns: [_liftFlatList({
-      elemLiftFn: _liftFlatU8,
-      elemAlign32: 1,
-      elemSize32: 1,
-      typedArray: Uint8Array,
-    })],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline47,
-  },
-  );
-  let trampoline48 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
+  let trampoline48 = _trampoline48.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
     trampolineIdx: 48,
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline48.manuallyAsync,
+    paramLiftFns: [_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
+    resultLowerFns: [],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline48,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 48,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline48.manuallyAsync,
+    paramLiftFns: [_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
+    resultLowerFns: [],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline48,
+  },
+  );
+  let trampoline49 = _trampoline49.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 49,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline49.manuallyAsync,
+    paramLiftFns: [_liftFlatU64],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatList({
+        elemLowerFn: _lowerFlatU8,
+        elemSize32: 1,
+        elemAlign32: 1,
+      }), 8, 4, 2],
+      ],
+      variantSize32: 12,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 3,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: () => realloc0,
+    importFn: _trampoline49,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 49,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline49.manuallyAsync,
+    paramLiftFns: [_liftFlatU64],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatList({
+        elemLowerFn: _lowerFlatU8,
+        elemSize32: 1,
+        elemAlign32: 1,
+      }), 8, 4, 2],
+      ],
+      variantSize32: 12,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 3,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: () => realloc0,
+    importFn: _trampoline49,
+  },
+  );
+  let trampoline50 = _trampoline50.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 50,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline50.manuallyAsync,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
+    resultLowerFns: [_lowerFlatU64],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline50,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 50,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline50.manuallyAsync,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
+    resultLowerFns: [_lowerFlatU64],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline50,
+  },
+  );
+  let trampoline51 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
+  null,
+  {
+    trampolineIdx: 51,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline51.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [
     _lowerFlatResult({
@@ -20630,16 +21097,16 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
     getReallocFn: undefined,
-    importFn: _trampoline48,
+    importFn: _trampoline51,
   },
   ), false, false, false));
-  let trampoline49 = _trampoline49.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  let trampoline52 = _trampoline52.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 49,
+    trampolineIdx: 52,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline49.manuallyAsync,
+    isManualAsync: _trampoline52.manuallyAsync,
     paramLiftFns: [_liftFlatU64],
     resultLowerFns: [
     _lowerFlatOption({
@@ -20663,15 +21130,15 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
     getReallocFn: undefined,
-    importFn: _trampoline49,
+    importFn: _trampoline52,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
   null,
   {
-    trampolineIdx: 49,
+    trampolineIdx: 52,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline49.manuallyAsync,
+    isManualAsync: _trampoline52.manuallyAsync,
     paramLiftFns: [_liftFlatU64],
     resultLowerFns: [
     _lowerFlatOption({
@@ -20695,127 +21162,9 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
     getReallocFn: undefined,
-    importFn: _trampoline49,
+    importFn: _trampoline52,
   },
   );
-  let trampoline50 = _trampoline50.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 50,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline50.manuallyAsync,
-    paramLiftFns: [_liftFlatU64],
-    resultLowerFns: [
-    _lowerFlatOption({
-      caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatU64, 8, 8, 1],
-      ],
-      variantSize32: 16,
-      variantAlign32: 8,
-      variantPayloadOffset32: 8,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
-    })
-    ],
-    hasResultPointer: true,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline50,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 50,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline50.manuallyAsync,
-    paramLiftFns: [_liftFlatU64],
-    resultLowerFns: [
-    _lowerFlatOption({
-      caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatU64, 8, 8, 1],
-      ],
-      variantSize32: 16,
-      variantAlign32: 8,
-      variantPayloadOffset32: 8,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
-    })
-    ],
-    hasResultPointer: true,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline50,
-  },
-  );
-  let trampoline51 = _trampoline51.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 51,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline51.manuallyAsync,
-    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline51,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 51,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline51.manuallyAsync,
-    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline51,
-  },
-  );
-  
-  const trampoline52 = waitableSetPoll.bind(
-  null,
-  {
-    componentIdx: 0,
-    isAsync: false,
-    isCancellable: false,
-    memoryIdx: 0,
-    getMemoryFn: () => memory0,
-  }
-  );
-  
   let trampoline53 = _trampoline53.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
@@ -20823,8 +21172,20 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline53.manuallyAsync,
-    paramLiftFns: [],
-    resultLowerFns: [_lowerFlatTuple({ elemLowerMetas: [[_lowerFlatU64, 8, 8],[_lowerFlatU64, 8, 8],], size32: 16, align32: 8 })],
+    paramLiftFns: [_liftFlatU64],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatU64, 8, 8, 1],
+      ],
+      variantSize32: 16,
+      variantAlign32: 8,
+      variantPayloadOffset32: 8,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -20843,8 +21204,20 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline53.manuallyAsync,
-    paramLiftFns: [],
-    resultLowerFns: [_lowerFlatTuple({ elemLowerMetas: [[_lowerFlatU64, 8, 8],[_lowerFlatU64, 8, 8],], size32: 16, align32: 8 })],
+    paramLiftFns: [_liftFlatU64],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatU64, 8, 8, 1],
+      ],
+      variantSize32: 16,
+      variantAlign32: 8,
+      variantPayloadOffset32: 8,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -20864,18 +21237,9 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline54.manuallyAsync,
-    paramLiftFns: [_liftFlatList({
-      elemLiftFn: _liftFlatBorrow.bind(null, 0),
-      elemAlign32: 4,
-      elemSize32: 4,
-      typedArray: undefined,
-    })],
-    resultLowerFns: [_lowerFlatList({
-      elemLowerFn: _lowerFlatU32,
-      elemSize32: 4,
-      elemAlign32: 4,
-    })],
-    hasResultPointer: true,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
+    resultLowerFns: [],
+    hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
     getPostReturnFn: () => null,
@@ -20883,7 +21247,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: () => realloc0,
+    getReallocFn: undefined,
     importFn: _trampoline54,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
@@ -20893,18 +21257,9 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline54.manuallyAsync,
-    paramLiftFns: [_liftFlatList({
-      elemLiftFn: _liftFlatBorrow.bind(null, 0),
-      elemAlign32: 4,
-      elemSize32: 4,
-      typedArray: undefined,
-    })],
-    resultLowerFns: [_lowerFlatList({
-      elemLowerFn: _lowerFlatU32,
-      elemSize32: 4,
-      elemAlign32: 4,
-    })],
-    hasResultPointer: true,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
+    resultLowerFns: [],
+    hasResultPointer: false,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
     getPostReturnFn: () => null,
@@ -20912,119 +21267,22 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: () => realloc0,
+    getReallocFn: undefined,
     importFn: _trampoline54,
   },
   );
-  let trampoline55 = _trampoline55.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  
+  const trampoline55 = waitableSetPoll.bind(
   null,
   {
-    trampolineIdx: 55,
     componentIdx: 0,
     isAsync: false,
-    isManualAsync: _trampoline55.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', _lowerFlatU64, 16, 8, 8 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 16, 8, 8 ],
-      ],
-      variantSize32: 16,
-      variantAlign32: 8,
-      variantPayloadOffset32: 8,
-      variantFlatCount: 3,
-    })
-    ],
-    hasResultPointer: true,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
     isCancellable: false,
     memoryIdx: 0,
-    stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline55,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 55,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline55.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', _lowerFlatU64, 16, 8, 8 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 16, 8, 8 ],
-      ],
-      variantSize32: 16,
-      variantAlign32: 8,
-      variantPayloadOffset32: 8,
-      variantFlatCount: 3,
-    })
-    ],
-    hasResultPointer: true,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline55,
-  },
+  }
   );
+  
   let trampoline56 = _trampoline56.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
@@ -21032,47 +21290,8 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline56.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3),_liftFlatList({
-      elemLiftFn: _liftFlatU8,
-      elemAlign32: 1,
-      elemSize32: 1,
-      typedArray: Uint8Array,
-    })],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', null, 12, 4, 4 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 12, 4, 4 ],
-      ],
-      variantSize32: 12,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 3,
-    })
-    ],
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatTuple({ elemLowerMetas: [[_lowerFlatU64, 8, 8],[_lowerFlatU64, 8, 8],], size32: 16, align32: 8 })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21091,47 +21310,8 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline56.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3),_liftFlatList({
-      elemLiftFn: _liftFlatU8,
-      elemAlign32: 1,
-      elemSize32: 1,
-      typedArray: Uint8Array,
-    })],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', null, 12, 4, 4 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 12, 4, 4 ],
-      ],
-      variantSize32: 12,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 3,
-    })
-    ],
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatTuple({ elemLowerMetas: [[_lowerFlatU64, 8, 8],[_lowerFlatU64, 8, 8],], size32: 16, align32: 8 })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21151,42 +21331,17 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline57.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', null, 12, 4, 4 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 12, 4, 4 ],
-      ],
-      variantSize32: 12,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 3,
-    })
-    ],
+    paramLiftFns: [_liftFlatList({
+      elemLiftFn: _liftFlatBorrow.bind(null, 0),
+      elemAlign32: 4,
+      elemSize32: 4,
+      typedArray: undefined,
+    })],
+    resultLowerFns: [_lowerFlatList({
+      elemLowerFn: _lowerFlatU32,
+      elemSize32: 4,
+      elemAlign32: 4,
+    })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21195,7 +21350,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: undefined,
+    getReallocFn: () => realloc0,
     importFn: _trampoline57,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
@@ -21205,42 +21360,17 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline57.manuallyAsync,
-    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
-    resultLowerFns: [
-    _lowerFlatResult({
-      caseMetas: [
-      [ 'ok', null, 12, 4, 4 ],
-      [ 'err', _lowerFlatVariant({
-        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
-          componentIdx: 0,
-          tableIdx: 1,
-          lowerFn: 
-          function lowerImportedOwnedHost_Error$1(obj) {
-            if (!(obj instanceof Error$1)) {
-              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
-            }
-            let handle = obj[symbolRscHandle];
-            if (!handle) {
-              const rep = obj[symbolRscRep] || ++captureCnt1;
-              captureTable1.set(rep, obj);
-              handle = rscTableCreateOwn(handleTable1, rep);
-            }
-            return handle;
-          }
-          ,
-        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
-        variantSize32: 8,
-        variantAlign32: 4,
-        variantPayloadOffset32: 4,
-        variantFlatCount: 2,
-      } ), 12, 4, 4 ],
-      ],
-      variantSize32: 12,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 3,
-    })
-    ],
+    paramLiftFns: [_liftFlatList({
+      elemLiftFn: _liftFlatBorrow.bind(null, 0),
+      elemAlign32: 4,
+      elemSize32: 4,
+      typedArray: undefined,
+    })],
+    resultLowerFns: [_lowerFlatList({
+      elemLowerFn: _lowerFlatU32,
+      elemSize32: 4,
+      elemAlign32: 4,
+    })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21249,7 +21379,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: undefined,
+    getReallocFn: () => realloc0,
     importFn: _trampoline57,
   },
   );
@@ -21260,12 +21390,42 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline58.manuallyAsync,
-    paramLiftFns: [],
-    resultLowerFns: [_lowerFlatList({
-      elemLowerFn: _lowerFlatTuple({ elemLowerMetas: [[_lowerFlatStringAny, 8, 4],[_lowerFlatStringAny, 8, 4],], size32: 16, align32: 4 }),
-      elemSize32: 16,
-      elemAlign32: 4,
-    })],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
+    resultLowerFns: [
+    _lowerFlatResult({
+      caseMetas: [
+      [ 'ok', _lowerFlatU64, 16, 8, 8 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
+          }
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 16, 8, 8 ],
+      ],
+      variantSize32: 16,
+      variantAlign32: 8,
+      variantPayloadOffset32: 8,
+      variantFlatCount: 3,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21274,7 +21434,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: () => realloc0,
+    getReallocFn: undefined,
     importFn: _trampoline58,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
@@ -21284,12 +21444,42 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline58.manuallyAsync,
-    paramLiftFns: [],
-    resultLowerFns: [_lowerFlatList({
-      elemLowerFn: _lowerFlatTuple({ elemLowerMetas: [[_lowerFlatStringAny, 8, 4],[_lowerFlatStringAny, 8, 4],], size32: 16, align32: 4 }),
-      elemSize32: 16,
-      elemAlign32: 4,
-    })],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
+    resultLowerFns: [
+    _lowerFlatResult({
+      caseMetas: [
+      [ 'ok', _lowerFlatU64, 16, 8, 8 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
+          }
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 16, 8, 8 ],
+      ],
+      variantSize32: 16,
+      variantAlign32: 8,
+      variantPayloadOffset32: 8,
+      variantFlatCount: 3,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21298,7 +21488,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: () => realloc0,
+    getReallocFn: undefined,
     importFn: _trampoline58,
   },
   );
@@ -21309,35 +21499,45 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline59.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3),_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
     resultLowerFns: [
-    _lowerFlatOption({
+    _lowerFlatResult({
       caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 4,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalInput(obj) {
-          if (!(obj instanceof TerminalInput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalInput\" resource.');
+      [ 'ok', null, 12, 4, 4 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
           }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt4;
-            captureTable4.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable4, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 12, 4, 4 ],
       ],
-      variantSize32: 8,
+      variantSize32: 12,
       variantAlign32: 4,
       variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
+      variantFlatCount: 3,
     })
     ],
     hasResultPointer: true,
@@ -21358,35 +21558,45 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline59.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3),_liftFlatList({
+      elemLiftFn: _liftFlatU8,
+      elemAlign32: 1,
+      elemSize32: 1,
+      typedArray: Uint8Array,
+    })],
     resultLowerFns: [
-    _lowerFlatOption({
+    _lowerFlatResult({
       caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 4,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalInput(obj) {
-          if (!(obj instanceof TerminalInput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalInput\" resource.');
+      [ 'ok', null, 12, 4, 4 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
           }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt4;
-            captureTable4.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable4, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 12, 4, 4 ],
       ],
-      variantSize32: 8,
+      variantSize32: 12,
       variantAlign32: 4,
       variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
+      variantFlatCount: 3,
     })
     ],
     hasResultPointer: true,
@@ -21408,35 +21618,40 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline60.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
     resultLowerFns: [
-    _lowerFlatOption({
+    _lowerFlatResult({
       caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 5,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalOutput(obj) {
-          if (!(obj instanceof TerminalOutput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+      [ 'ok', null, 12, 4, 4 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
           }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt5;
-            captureTable5.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable5, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 12, 4, 4 ],
       ],
-      variantSize32: 8,
+      variantSize32: 12,
       variantAlign32: 4,
       variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
+      variantFlatCount: 3,
     })
     ],
     hasResultPointer: true,
@@ -21457,35 +21672,40 @@ let gen= (function* _initGenerator () {
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline60.manuallyAsync,
-    paramLiftFns: [],
+    paramLiftFns: [_liftFlatBorrow.bind(null, 3)],
     resultLowerFns: [
-    _lowerFlatOption({
+    _lowerFlatResult({
       caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 5,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalOutput(obj) {
-          if (!(obj instanceof TerminalOutput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+      [ 'ok', null, 12, 4, 4 ],
+      [ 'err', _lowerFlatVariant({
+        caseMetas: [[ 'last-operation-failed', _lowerFlatOwn({
+          componentIdx: 0,
+          tableIdx: 1,
+          lowerFn: 
+          function lowerImportedOwnedHost_Error$1(obj) {
+            if (!(obj instanceof Error$1)) {
+              throw new TypeError('Resource error: Not a valid \"Error$1\" resource.');
+            }
+            let handle = obj[symbolRscHandle];
+            if (!handle) {
+              const rep = obj[symbolRscRep] || ++captureCnt1;
+              captureTable1.set(rep, obj);
+              handle = rscTableCreateOwn(handleTable1, rep);
+            }
+            return handle;
           }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt5;
-            captureTable5.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable5, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
+          ,
+        }), 4, 4, 1 ],[ 'closed', null, 0, 0, 0 ],],
+        variantSize32: 8,
+        variantAlign32: 4,
+        variantPayloadOffset32: 4,
+        variantFlatCount: 2,
+      } ), 12, 4, 4 ],
       ],
-      variantSize32: 8,
+      variantSize32: 12,
       variantAlign32: 4,
       variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
+      variantFlatCount: 3,
     })
     ],
     hasResultPointer: true,
@@ -21508,36 +21728,11 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline61.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [
-    _lowerFlatOption({
-      caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 5,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalOutput(obj) {
-          if (!(obj instanceof TerminalOutput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
-          }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt5;
-            captureTable5.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable5, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
-      ],
-      variantSize32: 8,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
-    })
-    ],
+    resultLowerFns: [_lowerFlatList({
+      elemLowerFn: _lowerFlatTuple({ elemLowerMetas: [[_lowerFlatStringAny, 8, 4],[_lowerFlatStringAny, 8, 4],], size32: 16, align32: 4 }),
+      elemSize32: 16,
+      elemAlign32: 4,
+    })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21546,7 +21741,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: undefined,
+    getReallocFn: () => realloc0,
     importFn: _trampoline61,
   },
   ), false, false, false)) : _lowerImportBackwardsCompat.bind(
@@ -21557,36 +21752,11 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline61.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [
-    _lowerFlatOption({
-      caseMetas: [
-      [ 'none', null, 0, 0, 0 ],
-      [ 'some', _lowerFlatOwn({
-        componentIdx: 0,
-        tableIdx: 5,
-        lowerFn: 
-        function lowerImportedOwnedHost_TerminalOutput(obj) {
-          if (!(obj instanceof TerminalOutput)) {
-            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
-          }
-          let handle = obj[symbolRscHandle];
-          if (!handle) {
-            const rep = obj[symbolRscRep] || ++captureCnt5;
-            captureTable5.set(rep, obj);
-            handle = rscTableCreateOwn(handleTable5, rep);
-          }
-          return handle;
-        }
-        ,
-      }), 4, 4, 1],
-      ],
-      variantSize32: 8,
-      variantAlign32: 4,
-      variantPayloadOffset32: 4,
-      variantFlatCount: 2,
-      payloadMaybeNull: false,
-    })
-    ],
+    resultLowerFns: [_lowerFlatList({
+      elemLowerFn: _lowerFlatTuple({ elemLowerMetas: [[_lowerFlatStringAny, 8, 4],[_lowerFlatStringAny, 8, 4],], size32: 16, align32: 4 }),
+      elemSize32: 16,
+      elemAlign32: 4,
+    })],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21595,7 +21765,7 @@ let gen= (function* _initGenerator () {
     memoryIdx: 0,
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
-    getReallocFn: undefined,
+    getReallocFn: () => realloc0,
     importFn: _trampoline61,
   },
   );
@@ -21607,7 +21777,36 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline62.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [_lowerFlatRecord({ fieldMetas: [['seconds', _lowerFlatU64, 8, 8 ],['nanoseconds', _lowerFlatU32, 4, 4 ],], size32: 16, align32: 8 })],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 4,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalInput(obj) {
+          if (!(obj instanceof TerminalInput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalInput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt4;
+            captureTable4.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable4, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21627,7 +21826,36 @@ let gen= (function* _initGenerator () {
     isAsync: false,
     isManualAsync: _trampoline62.manuallyAsync,
     paramLiftFns: [],
-    resultLowerFns: [_lowerFlatRecord({ fieldMetas: [['seconds', _lowerFlatU64, 8, 8 ],['nanoseconds', _lowerFlatU32, 4, 4 ],], size32: 16, align32: 8 })],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 4,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalInput(obj) {
+          if (!(obj instanceof TerminalInput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalInput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt4;
+            captureTable4.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable4, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
     hasResultPointer: true,
     funcTypeIsAsync: false,
     getCallbackFn: () => null,
@@ -21638,6 +21866,245 @@ let gen= (function* _initGenerator () {
     getMemoryFn: () => memory0,
     getReallocFn: undefined,
     importFn: _trampoline62,
+  },
+  );
+  let trampoline63 = _trampoline63.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 63,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline63.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 5,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalOutput(obj) {
+          if (!(obj instanceof TerminalOutput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt5;
+            captureTable5.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable5, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline63,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 63,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline63.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 5,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalOutput(obj) {
+          if (!(obj instanceof TerminalOutput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt5;
+            captureTable5.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable5, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline63,
+  },
+  );
+  let trampoline64 = _trampoline64.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 64,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline64.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 5,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalOutput(obj) {
+          if (!(obj instanceof TerminalOutput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt5;
+            captureTable5.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable5, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline64,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 64,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline64.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [
+    _lowerFlatOption({
+      caseMetas: [
+      [ 'none', null, 0, 0, 0 ],
+      [ 'some', _lowerFlatOwn({
+        componentIdx: 0,
+        tableIdx: 5,
+        lowerFn: 
+        function lowerImportedOwnedHost_TerminalOutput(obj) {
+          if (!(obj instanceof TerminalOutput)) {
+            throw new TypeError('Resource error: Not a valid \"TerminalOutput\" resource.');
+          }
+          let handle = obj[symbolRscHandle];
+          if (!handle) {
+            const rep = obj[symbolRscRep] || ++captureCnt5;
+            captureTable5.set(rep, obj);
+            handle = rscTableCreateOwn(handleTable5, rep);
+          }
+          return handle;
+        }
+        ,
+      }), 4, 4, 1],
+      ],
+      variantSize32: 8,
+      variantAlign32: 4,
+      variantPayloadOffset32: 4,
+      variantFlatCount: 2,
+      payloadMaybeNull: false,
+    })
+    ],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline64,
+  },
+  );
+  let trampoline65 = _trampoline65.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 65,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline65.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatRecord({ fieldMetas: [['seconds', _lowerFlatU64, 8, 8 ],['nanoseconds', _lowerFlatU32, 4, 4 ],], size32: 16, align32: 8 })],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline65,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 65,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline65.manuallyAsync,
+    paramLiftFns: [],
+    resultLowerFns: [_lowerFlatRecord({ fieldMetas: [['seconds', _lowerFlatU64, 8, 8 ],['nanoseconds', _lowerFlatU32, 4, 4 ],], size32: 16, align32: 8 })],
+    hasResultPointer: true,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline65,
   },
   );
   let _initTaskID0;
@@ -21653,47 +22120,50 @@ let gen= (function* _initGenerator () {
     
     Promise.all([module0, module1, module2]).catch(() => {});
     ({ exports: exports0 } = yield instantiateCore(yield module1));
-    if (operationFinish[symbolCabiLower]) {
-      trampoline1 = operationFinish[symbolCabiLower]({});
-    }
     if (operationProgress[symbolCabiLower]) {
-      trampoline2 = operationProgress[symbolCabiLower]({});
+      trampoline1 = operationProgress[symbolCabiLower]({});
+    }
+    if (offloadCapacity[symbolCabiLower]) {
+      trampoline2 = offloadCapacity[symbolCabiLower]({});
+    }
+    if (operationFinish[symbolCabiLower]) {
+      trampoline3 = operationFinish[symbolCabiLower]({});
     }
     if (operationAllocation[symbolCabiLower]) {
-      trampoline3 = operationAllocation[symbolCabiLower]({});
+      trampoline4 = operationAllocation[symbolCabiLower]({});
     }
     if (operationReserveReturn[symbolCabiLower]) {
-      trampoline4 = operationReserveReturn[symbolCabiLower]({});
+      trampoline5 = operationReserveReturn[symbolCabiLower]({});
     }
     if (nowMs[symbolCabiLower]) {
-      trampoline5 = nowMs[symbolCabiLower]({});
+      trampoline6 = nowMs[symbolCabiLower]({});
     }
     if (getRandomU64[symbolCabiLower]) {
-      trampoline10 = getRandomU64[symbolCabiLower]({});
+      trampoline11 = getRandomU64[symbolCabiLower]({});
     }
     if (exit[symbolCabiLower]) {
-      trampoline17 = exit[symbolCabiLower]({});
+      trampoline18 = exit[symbolCabiLower]({});
     }
     if (Pollable.prototype.block[symbolCabiLower]) {
-      trampoline18 = Pollable.prototype.block[symbolCabiLower]({ resourceTables: [handleTable0],});
+      trampoline19 = Pollable.prototype.block[symbolCabiLower]({ resourceTables: [handleTable0],});
     }
     if (OutputStream.prototype.subscribe[symbolCabiLower]) {
-      trampoline19 = OutputStream.prototype.subscribe[symbolCabiLower]({ resourceTables: [handleTable0, handleTable3],});
+      trampoline20 = OutputStream.prototype.subscribe[symbolCabiLower]({ resourceTables: [handleTable0, handleTable3],});
     }
     if (getStdin[symbolCabiLower]) {
-      trampoline20 = getStdin[symbolCabiLower]({ resourceTables: [handleTable2],});
+      trampoline21 = getStdin[symbolCabiLower]({ resourceTables: [handleTable2],});
     }
     if (getStdout[symbolCabiLower]) {
-      trampoline21 = getStdout[symbolCabiLower]({ resourceTables: [handleTable3],});
+      trampoline22 = getStdout[symbolCabiLower]({ resourceTables: [handleTable3],});
     }
     if (getStderr[symbolCabiLower]) {
-      trampoline22 = getStderr[symbolCabiLower]({ resourceTables: [handleTable3],});
+      trampoline23 = getStderr[symbolCabiLower]({ resourceTables: [handleTable3],});
     }
     if (now[symbolCabiLower]) {
-      trampoline23 = now[symbolCabiLower]({});
+      trampoline24 = now[symbolCabiLower]({});
     }
     if (subscribeDuration[symbolCabiLower]) {
-      trampoline24 = subscribeDuration[symbolCabiLower]({ resourceTables: [handleTable0],});
+      trampoline25 = subscribeDuration[symbolCabiLower]({ resourceTables: [handleTable0],});
     }
     ({ exports: exports1 } = yield instantiateCore(yield module0, (_setGlobalCurrentTaskMeta({ componentIdx: 0, taskID: _initTaskID0 }), {
       $root: {
@@ -21702,10 +22172,10 @@ let gen= (function* _initGenerator () {
         '[waitable-join]': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline7), true), { _jcoMaySuspend: false }),
         '[waitable-set-drop]': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline9), true), { _jcoMaySuspend: false }),
         '[waitable-set-new]': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline8), true), { _jcoMaySuspend: false }),
-        '[waitable-set-poll]': exports0['37'],
+        '[waitable-set-poll]': exports0['39'],
       },
       '[export]$root': {
-        '[task-cancel]': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline6), true), { _jcoMaySuspend: false }),
+        '[task-cancel]': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline10), true), { _jcoMaySuspend: false }),
       },
       '[export]semio:framework/checkpoint@1.0.0': {
         '[task-return]checkpoint': exports0['1'],
@@ -21751,75 +22221,78 @@ let gen= (function* _initGenerator () {
         '[task-return]stage-command-page': exports0['28'],
       },
       'semio:framework/pure@1.0.0': {
-        'actor-execution-clock-us': exports0['35'],
-        log: exports0['36'],
-        'now-ms': Object.assign(_guardTrap(0, trampoline5, false), { _jcoMaySuspend: false }),
-        'operation-allocation': trampoline3,
-        'operation-begin': exports0['33'],
-        'operation-clock-us': exports0['34'],
-        'operation-finish': trampoline1,
-        'operation-progress': trampoline2,
-        'operation-reserve-return': trampoline4,
+        'actor-execution-clock-us': exports0['37'],
+        log: exports0['38'],
+        'now-ms': Object.assign(_guardTrap(0, trampoline6, false), { _jcoMaySuspend: false }),
+        'offload-capacity': Object.assign(_guardTrap(0, trampoline2, false), { _jcoMaySuspend: false }),
+        'offload-poll': exports0['33'],
+        'offload-submit': exports0['34'],
+        'operation-allocation': trampoline4,
+        'operation-begin': exports0['35'],
+        'operation-clock-us': exports0['36'],
+        'operation-finish': trampoline3,
+        'operation-progress': trampoline1,
+        'operation-reserve-return': trampoline5,
         'report-fault': exports0['32'],
       },
       'wasi:cli/environment@0.2.0': {
-        'get-environment': exports0['43'],
+        'get-environment': exports0['45'],
       },
       'wasi:cli/exit@0.2.0': {
-        exit: Object.assign(_guardTrap(0, trampoline17, false), { _jcoMaySuspend: false }),
+        exit: Object.assign(_guardTrap(0, trampoline18, false), { _jcoMaySuspend: false }),
       },
       'wasi:cli/stderr@0.2.0': {
-        'get-stderr': Object.assign(_guardTrap(0, trampoline22, false), { _jcoMaySuspend: false }),
+        'get-stderr': Object.assign(_guardTrap(0, trampoline23, false), { _jcoMaySuspend: false }),
       },
       'wasi:cli/stdin@0.2.0': {
-        'get-stdin': Object.assign(_guardTrap(0, trampoline20, false), { _jcoMaySuspend: false }),
+        'get-stdin': Object.assign(_guardTrap(0, trampoline21, false), { _jcoMaySuspend: false }),
       },
       'wasi:cli/stdout@0.2.0': {
-        'get-stdout': Object.assign(_guardTrap(0, trampoline21, false), { _jcoMaySuspend: false }),
+        'get-stdout': Object.assign(_guardTrap(0, trampoline22, false), { _jcoMaySuspend: false }),
       },
       'wasi:cli/terminal-input@0.2.0': {
-        '[resource-drop]terminal-input': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline15), true), { _jcoMaySuspend: false }),
+        '[resource-drop]terminal-input': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline16), true), { _jcoMaySuspend: false }),
       },
       'wasi:cli/terminal-output@0.2.0': {
-        '[resource-drop]terminal-output': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline16), true), { _jcoMaySuspend: false }),
+        '[resource-drop]terminal-output': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline17), true), { _jcoMaySuspend: false }),
       },
       'wasi:cli/terminal-stderr@0.2.0': {
-        'get-terminal-stderr': exports0['46'],
+        'get-terminal-stderr': exports0['48'],
       },
       'wasi:cli/terminal-stdin@0.2.0': {
-        'get-terminal-stdin': exports0['44'],
+        'get-terminal-stdin': exports0['46'],
       },
       'wasi:cli/terminal-stdout@0.2.0': {
-        'get-terminal-stdout': exports0['45'],
+        'get-terminal-stdout': exports0['47'],
       },
       'wasi:clocks/monotonic-clock@0.2.0': {
-        now: Object.assign(_guardTrap(0, trampoline23, false), { _jcoMaySuspend: false }),
-        'subscribe-duration': Object.assign(_guardTrap(0, trampoline24, false), { _jcoMaySuspend: false }),
+        now: Object.assign(_guardTrap(0, trampoline24, false), { _jcoMaySuspend: false }),
+        'subscribe-duration': Object.assign(_guardTrap(0, trampoline25, false), { _jcoMaySuspend: false }),
       },
       'wasi:clocks/wall-clock@0.2.0': {
-        now: exports0['47'],
+        now: exports0['49'],
       },
       'wasi:io/error@0.2.0': {
-        '[resource-drop]error': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline11), true), { _jcoMaySuspend: false }),
+        '[resource-drop]error': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline12), true), { _jcoMaySuspend: false }),
       },
       'wasi:io/poll@0.2.0': {
-        '[method]pollable.block': Object.assign(_guardTrap(0, trampoline18, false), { _jcoMaySuspend: false }),
-        '[resource-drop]pollable': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline12), true), { _jcoMaySuspend: false }),
-        poll: exports0['39'],
+        '[method]pollable.block': Object.assign(_guardTrap(0, trampoline19, false), { _jcoMaySuspend: false }),
+        '[resource-drop]pollable': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline13), true), { _jcoMaySuspend: false }),
+        poll: exports0['41'],
       },
       'wasi:io/streams@0.2.0': {
-        '[method]output-stream.blocking-flush': exports0['42'],
-        '[method]output-stream.check-write': exports0['40'],
-        '[method]output-stream.subscribe': Object.assign(_guardTrap(0, trampoline19, false), { _jcoMaySuspend: false }),
-        '[method]output-stream.write': exports0['41'],
-        '[resource-drop]input-stream': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline13), true), { _jcoMaySuspend: false }),
-        '[resource-drop]output-stream': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline14), true), { _jcoMaySuspend: false }),
+        '[method]output-stream.blocking-flush': exports0['44'],
+        '[method]output-stream.check-write': exports0['42'],
+        '[method]output-stream.subscribe': Object.assign(_guardTrap(0, trampoline20, false), { _jcoMaySuspend: false }),
+        '[method]output-stream.write': exports0['43'],
+        '[resource-drop]input-stream': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline14), true), { _jcoMaySuspend: false }),
+        '[resource-drop]output-stream': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline15), true), { _jcoMaySuspend: false }),
       },
       'wasi:random/insecure-seed@0.2.9': {
-        'insecure-seed': exports0['38'],
+        'insecure-seed': exports0['40'],
       },
       'wasi:random/random@0.2.9': {
-        'get-random-u64': Object.assign(_guardTrap(0, trampoline10, false), { _jcoMaySuspend: false }),
+        'get-random-u64': Object.assign(_guardTrap(0, trampoline11, false), { _jcoMaySuspend: false }),
       },
     })));
     memory0 = exports1.memory;
@@ -21833,101 +22306,109 @@ let gen= (function* _initGenerator () {
     }
     
     if (reportFault[symbolCabiLower]) {
-      trampoline47 = reportFault[symbolCabiLower]({ memory: memory0,});
+      trampoline48 = reportFault[symbolCabiLower]({ memory: memory0,});
+    }
+    if (offloadPoll[symbolCabiLower]) {
+      trampoline49 = offloadPoll[symbolCabiLower]({ memory: memory0, realloc: realloc0,});
+    }
+    if (offloadSubmit[symbolCabiLower]) {
+      trampoline50 = offloadSubmit[symbolCabiLower]({ memory: memory0,});
     }
     if (operationBegin[symbolCabiLower]) {
-      trampoline48 = operationBegin[symbolCabiLower]({ memory: memory0,});
+      trampoline51 = operationBegin[symbolCabiLower]({ memory: memory0,});
     }
     if (operationClockUs[symbolCabiLower]) {
-      trampoline49 = operationClockUs[symbolCabiLower]({ memory: memory0,});
+      trampoline52 = operationClockUs[symbolCabiLower]({ memory: memory0,});
     }
     if (actorExecutionClockUs[symbolCabiLower]) {
-      trampoline50 = actorExecutionClockUs[symbolCabiLower]({ memory: memory0,});
+      trampoline53 = actorExecutionClockUs[symbolCabiLower]({ memory: memory0,});
     }
     if (log[symbolCabiLower]) {
-      trampoline51 = log[symbolCabiLower]({ memory: memory0,});
+      trampoline54 = log[symbolCabiLower]({ memory: memory0,});
     }
     if (insecureSeed[symbolCabiLower]) {
-      trampoline53 = insecureSeed[symbolCabiLower]({ memory: memory0,});
+      trampoline56 = insecureSeed[symbolCabiLower]({ memory: memory0,});
     }
     if (poll[symbolCabiLower]) {
-      trampoline54 = poll[symbolCabiLower]({ memory: memory0, realloc: realloc0, resourceTables: [handleTable0],});
+      trampoline57 = poll[symbolCabiLower]({ memory: memory0, realloc: realloc0, resourceTables: [handleTable0],});
     }
     if (OutputStream.prototype.checkWrite[symbolCabiLower]) {
-      trampoline55 = OutputStream.prototype.checkWrite[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
+      trampoline58 = OutputStream.prototype.checkWrite[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
     }
     if (OutputStream.prototype.write[symbolCabiLower]) {
-      trampoline56 = OutputStream.prototype.write[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
+      trampoline59 = OutputStream.prototype.write[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
     }
     if (OutputStream.prototype.blockingFlush[symbolCabiLower]) {
-      trampoline57 = OutputStream.prototype.blockingFlush[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
+      trampoline60 = OutputStream.prototype.blockingFlush[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable1, handleTable3],});
     }
     if (getEnvironment[symbolCabiLower]) {
-      trampoline58 = getEnvironment[symbolCabiLower]({ memory: memory0, realloc: realloc0,});
+      trampoline61 = getEnvironment[symbolCabiLower]({ memory: memory0, realloc: realloc0,});
     }
     if (getTerminalStdin[symbolCabiLower]) {
-      trampoline59 = getTerminalStdin[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable4],});
+      trampoline62 = getTerminalStdin[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable4],});
     }
     if (getTerminalStdout[symbolCabiLower]) {
-      trampoline60 = getTerminalStdout[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable5],});
+      trampoline63 = getTerminalStdout[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable5],});
     }
     if (getTerminalStderr[symbolCabiLower]) {
-      trampoline61 = getTerminalStderr[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable5],});
+      trampoline64 = getTerminalStderr[symbolCabiLower]({ memory: memory0, resourceTables: [handleTable5],});
     }
     if (now$1[symbolCabiLower]) {
-      trampoline62 = now$1[symbolCabiLower]({ memory: memory0,});
+      trampoline65 = now$1[symbolCabiLower]({ memory: memory0,});
     }
     ({ exports: exports2 } = yield instantiateCore(yield module2, (_setGlobalCurrentTaskMeta({ componentIdx: 0, taskID: _initTaskID0 }), {
       '': {
         $imports: exports0.$imports,
-        '0': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline25), true), { _jcoMaySuspend: false }),
-        '1': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline26), true), { _jcoMaySuspend: false }),
-        '10': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline33), true), { _jcoMaySuspend: false }),
-        '11': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline25), true), { _jcoMaySuspend: false }),
-        '12': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline34), true), { _jcoMaySuspend: false }),
-        '13': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
-        '14': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
-        '15': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline36), true), { _jcoMaySuspend: false }),
-        '16': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline37), true), { _jcoMaySuspend: false }),
-        '17': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline38), true), { _jcoMaySuspend: false }),
-        '18': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline39), true), { _jcoMaySuspend: false }),
-        '19': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline40), true), { _jcoMaySuspend: false }),
-        '2': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline27), true), { _jcoMaySuspend: false }),
-        '20': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline26), true), { _jcoMaySuspend: false }),
-        '21': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
-        '22': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline38), true), { _jcoMaySuspend: false }),
-        '23': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline41), true), { _jcoMaySuspend: false }),
-        '24': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline39), true), { _jcoMaySuspend: false }),
-        '25': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline42), true), { _jcoMaySuspend: false }),
-        '26': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline43), true), { _jcoMaySuspend: false }),
-        '27': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline44), true), { _jcoMaySuspend: false }),
-        '28': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline25), true), { _jcoMaySuspend: false }),
-        '29': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline45), true), { _jcoMaySuspend: false }),
-        '3': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline28), true), { _jcoMaySuspend: false }),
-        '30': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline44), true), { _jcoMaySuspend: false }),
-        '31': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline46), true), { _jcoMaySuspend: false }),
-        '32': Object.assign(_guardTrap(0, trampoline47, false), { _jcoMaySuspend: false }),
-        '33': trampoline48,
-        '34': Object.assign(_guardTrap(0, trampoline49, false), { _jcoMaySuspend: false }),
-        '35': Object.assign(_guardTrap(0, trampoline50, false), { _jcoMaySuspend: false }),
-        '36': Object.assign(_guardTrap(0, trampoline51, false), { _jcoMaySuspend: false }),
-        '37': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline52), true), { _jcoMaySuspend: false }),
-        '38': Object.assign(_guardTrap(0, trampoline53, false), { _jcoMaySuspend: false }),
-        '39': Object.assign(_guardTrap(0, trampoline54, false), { _jcoMaySuspend: false }),
-        '4': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline28), true), { _jcoMaySuspend: false }),
-        '40': Object.assign(_guardTrap(0, trampoline55, false), { _jcoMaySuspend: false }),
-        '41': Object.assign(_guardTrap(0, trampoline56, false), { _jcoMaySuspend: false }),
-        '42': Object.assign(_guardTrap(0, trampoline57, false), { _jcoMaySuspend: false }),
-        '43': Object.assign(_guardTrap(0, trampoline58, false), { _jcoMaySuspend: false }),
-        '44': Object.assign(_guardTrap(0, trampoline59, false), { _jcoMaySuspend: false }),
-        '45': Object.assign(_guardTrap(0, trampoline60, false), { _jcoMaySuspend: false }),
-        '46': Object.assign(_guardTrap(0, trampoline61, false), { _jcoMaySuspend: false }),
-        '47': Object.assign(_guardTrap(0, trampoline62, false), { _jcoMaySuspend: false }),
-        '5': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline28), true), { _jcoMaySuspend: false }),
-        '6': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline29), true), { _jcoMaySuspend: false }),
-        '7': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline30), true), { _jcoMaySuspend: false }),
-        '8': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline31), true), { _jcoMaySuspend: false }),
-        '9': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline32), true), { _jcoMaySuspend: false }),
+        '0': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline26), true), { _jcoMaySuspend: false }),
+        '1': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline27), true), { _jcoMaySuspend: false }),
+        '10': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline34), true), { _jcoMaySuspend: false }),
+        '11': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline26), true), { _jcoMaySuspend: false }),
+        '12': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
+        '13': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline36), true), { _jcoMaySuspend: false }),
+        '14': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline36), true), { _jcoMaySuspend: false }),
+        '15': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline37), true), { _jcoMaySuspend: false }),
+        '16': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline38), true), { _jcoMaySuspend: false }),
+        '17': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline39), true), { _jcoMaySuspend: false }),
+        '18': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline40), true), { _jcoMaySuspend: false }),
+        '19': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline41), true), { _jcoMaySuspend: false }),
+        '2': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline28), true), { _jcoMaySuspend: false }),
+        '20': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline27), true), { _jcoMaySuspend: false }),
+        '21': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline36), true), { _jcoMaySuspend: false }),
+        '22': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline39), true), { _jcoMaySuspend: false }),
+        '23': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline42), true), { _jcoMaySuspend: false }),
+        '24': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline40), true), { _jcoMaySuspend: false }),
+        '25': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline43), true), { _jcoMaySuspend: false }),
+        '26': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline44), true), { _jcoMaySuspend: false }),
+        '27': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline45), true), { _jcoMaySuspend: false }),
+        '28': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline26), true), { _jcoMaySuspend: false }),
+        '29': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline46), true), { _jcoMaySuspend: false }),
+        '3': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline29), true), { _jcoMaySuspend: false }),
+        '30': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline45), true), { _jcoMaySuspend: false }),
+        '31': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline47), true), { _jcoMaySuspend: false }),
+        '32': Object.assign(_guardTrap(0, trampoline48, false), { _jcoMaySuspend: false }),
+        '33': Object.assign(_guardTrap(0, trampoline49, false), { _jcoMaySuspend: false }),
+        '34': Object.assign(_guardTrap(0, trampoline50, false), { _jcoMaySuspend: false }),
+        '35': trampoline51,
+        '36': Object.assign(_guardTrap(0, trampoline52, false), { _jcoMaySuspend: false }),
+        '37': Object.assign(_guardTrap(0, trampoline53, false), { _jcoMaySuspend: false }),
+        '38': Object.assign(_guardTrap(0, trampoline54, false), { _jcoMaySuspend: false }),
+        '39': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline55), true), { _jcoMaySuspend: false }),
+        '4': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline29), true), { _jcoMaySuspend: false }),
+        '40': Object.assign(_guardTrap(0, trampoline56, false), { _jcoMaySuspend: false }),
+        '41': Object.assign(_guardTrap(0, trampoline57, false), { _jcoMaySuspend: false }),
+        '42': Object.assign(_guardTrap(0, trampoline58, false), { _jcoMaySuspend: false }),
+        '43': Object.assign(_guardTrap(0, trampoline59, false), { _jcoMaySuspend: false }),
+        '44': Object.assign(_guardTrap(0, trampoline60, false), { _jcoMaySuspend: false }),
+        '45': Object.assign(_guardTrap(0, trampoline61, false), { _jcoMaySuspend: false }),
+        '46': Object.assign(_guardTrap(0, trampoline62, false), { _jcoMaySuspend: false }),
+        '47': Object.assign(_guardTrap(0, trampoline63, false), { _jcoMaySuspend: false }),
+        '48': Object.assign(_guardTrap(0, trampoline64, false), { _jcoMaySuspend: false }),
+        '49': Object.assign(_guardTrap(0, trampoline65, false), { _jcoMaySuspend: false }),
+        '5': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline29), true), { _jcoMaySuspend: false }),
+        '6': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline30), true), { _jcoMaySuspend: false }),
+        '7': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline31), true), { _jcoMaySuspend: false }),
+        '8': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline32), true), { _jcoMaySuspend: false }),
+        '9': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline33), true), { _jcoMaySuspend: false }),
       },
     })));
     

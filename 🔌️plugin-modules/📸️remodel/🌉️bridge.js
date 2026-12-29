@@ -1,5 +1,5 @@
 /** @generated semio actor jco component bridge */
-const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":64};const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER=4;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
+const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":64};const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER=2;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
   if (!Number.isSafeInteger(value) || value < 0)
     throw Error("original-turn.invalid-amount");
   return value;
@@ -616,7 +616,7 @@ class OriginalStockSuccession {
   }
   async advance() {
     const source = this.#source;
-    if (!(source.lowWater || this.starved) || source.cancelled || source.outstanding || this.#held.size > 0 || this.#jobs.size > 0)
+    if (!(source.lowWater || this.starved) || source.cancelled || source.outstanding || this.#held.size > 0)
       return;
     if (this.#wait > 0) {
       this.#wait -= 1;
@@ -878,7 +878,7 @@ const {admitActorCodecRequestV1,admitActorCodecAnswerV1,actorCodecAnswer:codecAn
   }
   return { admitActorCodecRequestV1, admitActorCodecAnswerV1, actorCodecAnswer };
 })();
-const HOST_CHANNEL = 26;
+const HOST_CHANNEL = 28;
 const admitGuestChannelVersion = function admitGuestChannelVersion(guest, host) {
   if (guest === host)
     return null;
@@ -1099,6 +1099,8 @@ export async function createActorApi(actorId, activationGeneration, originalAdmi
     await prepareExclusive(cleanup);
     return run();
   });
+  const PENDING_STARVATION_PERIOD = 264, PENDING_STARVATION_AFTER = 256;
+  let pendingTurns = 0;
   let contextReady = false;
   let jobsStarted = false;
   const runFundedJob = (budget, run, cleanup = false) => originalSourceJob(originalSource, (receipt) => originalReturn.receipt(receipt), originalJobWallUs(budget), run, cleanup);
@@ -1210,7 +1212,11 @@ export async function createActorApi(actorId, activationGeneration, originalAdmi
       try { receiveOriginal(result.retainedReceipt, result.retainedReceipt.workUnitsSpent); }
       finally { raw = hostShim.__returnOriginal(turn); if (raw !== undefined) { originalSource.holdProducerRefusal(raw); originalReturn.hold(raw); } }
       if (raw !== undefined) throw Object.assign(new Error("original-turn.producer-held"), { originalProducer: raw });
-      succession.observeTurn(result.status?.tag === "more-work" && Object.values(result.retainedReceipt.spent).every((amount) => amount === 0n) && result.effects.length === 0 && result.uiPatches.length === 0 && optionValue(result.lifecycleReceipt) === undefined && normalizeCommandIngress(result.commandIngress).tag === "idle");
+      const ingress = normalizeCommandIngress(result.commandIngress).tag;
+      pendingTurns = ingress === "command-pending" ? pendingTurns + 1 : 0;
+      const waiting = pendingTurns > 0 && (pendingTurns - 1) % PENDING_STARVATION_PERIOD >= PENDING_STARVATION_AFTER;
+      const idle = ingress === "idle" && Object.values(result.retainedReceipt.spent).every((amount) => amount === 0n);
+      succession.observeTurn(result.status?.tag === "more-work" && (waiting || idle) && result.effects.length === 0 && result.uiPatches.length === 0 && optionValue(result.lifecycleReceipt) === undefined);
       return { ...result, nextWake: optionValue(result.nextWake) ?? null, lifecycleReceipt: lifecycleReceipt(result.lifecycleReceipt, activationGeneration), uiPatchReceipt: uiPatchReceipt(result, activationGeneration), commandIngress: normalizeCommandIngress(result.commandIngress) };
     }),
     startJob: async (job, kind, input) => fundedJob(undefined, async (funds) => { jobsStarted = true; await funds.start({ reactor, jobs }, job, kind, input); succession.started(job); }),

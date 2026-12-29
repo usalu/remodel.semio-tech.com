@@ -17,7 +17,7 @@ Error.stackTraceLimit = 200;
 // gets redacted to `"undefined undefined undefined"` (also reproduced by the spike) — `actorId: "*"`
 // is a worker-wide sentinel, not a real actor, since no actor has activated yet at this point.
 if (typeof WebAssembly === "undefined" || typeof WebAssembly.Suspending !== "function" || typeof WebAssembly.promising !== "function") {
-  const message = "semio shard worker: this browser/engine lacks JavaScript Promise Integration (JSPI) — WebAssembly.Suspending/WebAssembly.promising are required to run semio's async-lifted plugin components and there is no fallback. Chrome/Edge/Chromium-based browsers ship JSPI on by default; Firefox needs the javascript.options.wasm_js_promise_integration flag in about:config; Node.js needs --experimental-wasm-jspi.";
+  const message = "semio shard worker: this browser/engine lacks JavaScript Promise Integration (JSPI) — WebAssembly.Suspending/WebAssembly.promising are required to run semio's async-lifted plugin components and there is no fallback. Use Chrome or Edge 137, Firefox 153, Safari or iOS 27, or newer; Node.js needs --experimental-wasm-jspi.";
   self.postMessage({ kind: "trap", actorId: "*", activationGeneration: null, message });
   throw new Error(message);
 }
@@ -212,7 +212,7 @@ function shardTurnStatusTag(result) {
 // (`🔌️plugin/🧬️schema/📜️reactor.wit`) is named here on purpose — a carrier this predicate forgot would be
 // DROPPED by the drive below, so the list is exhaustive by construction and asserted as such by
 // `🎭️actor/🖼️wire-turn/🟦️.ts`'s law. `fuelUsed` is the one field with no host reader.
-function shardTurnCarriesNothing(result) {
+function shardTurnCarriesNothing(result, heldCommand) {
   if (!result || typeof result !== "object") return false;
   if (!Array.isArray(result.uiPatches) || result.uiPatches.length !== 0) return false;
   if (!Array.isArray(result.effects) || result.effects.length !== 0) return false;
@@ -221,7 +221,7 @@ function shardTurnCarriesNothing(result) {
   if (result.lifecycleReceipt !== undefined && result.lifecycleReceipt !== null) return false;
   if (result.uiPatchReceipt !== undefined && result.uiPatchReceipt !== null) return false;
   if (result.surfaceViewReceipt !== undefined && result.surfaceViewReceipt !== null) return false;
-  if (!result.commandIngress || result.commandIngress.tag !== "idle") return false;
+  if (!result.commandIngress || (result.commandIngress.tag !== "idle" && !(heldCommand && result.commandIngress.tag === "command-pending"))) return false;
   if (!result.coldPairIngress || result.coldPairIngress.tag !== "idle") return false;
   return true;
 }
@@ -328,11 +328,14 @@ let guestRuntimeDiagnostics = null;
 async function armGuestRuntimeDiagnostics() {
   if (guestRuntimeDiagnostics !== null) return guestRuntimeDiagnostics;
   guestRuntimeDiagnostics = (async () => {
-    if (new URL(self.location.href).searchParams.get("diagnostics") !== "1") return false;
+    const params = new URL(self.location.href).searchParams;
+    const armed = params.get("diagnostics") === "1";
+    const injection = params.get("faultInjection");
+    if (!armed && !injection) return false;
     try {
       const { _setEnv } = await import(/* @vite-ignore */ "../🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/cli.js");
-      _setEnv({ "SEMIO_RUNTIME_DIAGNOSTICS": "1" });
-      return true;
+      _setEnv({ ...(armed ? { "SEMIO_RUNTIME_DIAGNOSTICS": "1" } : {}), ...(injection ? { "SEMIO_FAULT_INJECTION": injection } : {}) });
+      return armed;
     } catch {
       return false;
     }
@@ -408,6 +411,42 @@ class ShardCoreModules {
     return this.entries.get(url)?.holders.size ?? 0;
   }
 }
+async function trackBootDownload(url, request, channel) {
+  if (typeof BroadcastChannel !== "function" || typeof ReadableStream !== "function")
+    return request;
+  const report = (message) => {
+    const port = new BroadcastChannel(channel);
+    port.postMessage({ url, ...message });
+    port.close();
+  }, failing = (error) => {
+    report({ failed: !0 });
+    throw error;
+  }, response = await Promise.resolve(request).catch(failing);
+  if (!response.ok)
+    report({ failed: !0 });
+  if (!response.ok || !response.body)
+    return response;
+  const reader = response.body.getReader();
+  let loaded = 0, reported = 0;
+  const counted = new ReadableStream({
+    async pull(controller) {
+      const chunk = await reader.read().catch(failing);
+      if (chunk.done) {
+        report({ loaded });
+        controller.close();
+        return;
+      }
+      loaded += chunk.value.byteLength;
+      if (loaded - reported >= 131072) {
+        reported = loaded;
+        report({ loaded });
+      }
+      controller.enqueue(chunk.value);
+    },
+    cancel: (reason) => reader.cancel(reason)
+  });
+  return new Response(counted, { status: response.status, statusText: response.statusText, headers: response.headers });
+}
 const setWasmMemoryMaximum = function setWasmMemoryMaximumV1(module, maximumBytes) {
   const pages = maximumBytes / 65536;
   if (!Number.isSafeInteger(pages) || pages < 1 || pages > 65536)
@@ -462,14 +501,419 @@ const setWasmMemoryMaximum = function setWasmMemoryMaximumV1(module, maximumByte
   return module;
 };
 const coreMemoryGrants = new Map();
+function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
+  const running = new Set;
+  let channel, pruning = !1;
+  const writes = new Set, manifests = new Map;
+  function fault(code, part, cause) {
+    return Object.assign(Error("packed-core." + code + (part ? ": " + part : ""), { cause }), { code, part });
+  }
+  async function readManifest(url) {
+    if (url.protocol !== "http:" && url.protocol !== "https:")
+      return null;
+    const signal = AbortSignal.timeout(policy.stallMs);
+    try {
+      const response = await fetch(url.href, { cache: "no-cache", signal });
+      if (response.status === 404)
+        return null;
+      if (!response.ok)
+        throw fault("network", policy.manifestFile);
+      if (!(response.headers.get("content-type") ?? "").includes("json"))
+        return null;
+      const value = await response.json();
+      if (value?.schema !== policy.manifestSchema || !Array.isArray(value.files))
+        throw fault("corrupt", policy.manifestFile);
+      return value.files;
+    } catch (error) {
+      if (signal.aborted)
+        throw fault("network", policy.manifestFile, error);
+      throw error;
+    }
+  }
+  function interruptible(work, signal, timeout) {
+    return new Promise((resolve, reject) => {
+      let timer;
+      const finish = () => {
+        signal.removeEventListener("abort", abort);
+        if (timer !== void 0)
+          clearTimeout(timer);
+      }, abort = () => {
+        finish();
+        reject(signal.reason);
+      };
+      if (signal.aborted) {
+        work.catch(() => {
+          return;
+        });
+        abort();
+        return;
+      }
+      signal.addEventListener("abort", abort, { once: !0 });
+      if (timeout !== void 0)
+        timer = setTimeout(() => {
+          finish();
+          reject(Error("cache timeout"));
+        }, timeout);
+      work.then((value) => {
+        finish();
+        resolve(value);
+      }, (error) => {
+        finish();
+        reject(error);
+      });
+    });
+  }
+  async function verified(bytes, part) {
+    if (!globalThis.crypto?.subtle)
+      throw fault("insecure", part.path);
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("") === part.sha256;
+  }
+  async function storePart(cache, key, bytes, signal) {
+    const deadline = Date.now() + Math.min(policy.stallMs, policy.cacheReadMs);
+    while (writes.size >= policy.parallelParts) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0)
+        return !1;
+      try {
+        await interruptible(Promise.race(writes), signal, remaining);
+      } catch {
+        signal.throwIfAborted();
+        return !1;
+      }
+    }
+    signal.throwIfAborted();
+    const write = cache.put(key, new Response(bytes)).catch(() => {
+      return;
+    }).finally(() => {
+      writes.delete(write);
+    });
+    writes.add(write);
+    return !0;
+  }
+  function listen() {
+    if (channel || !scope || typeof BroadcastChannel !== "function")
+      return;
+    channel = new BroadcastChannel(policy.channel + ":" + scope);
+    channel.onmessage = (event) => {
+      if (event.data?.kind === "cancel")
+        for (const controller of running)
+          controller.abort();
+    };
+  }
+  async function compileEntry(base, entry, controller, compile, collected) {
+    const { signal } = controller;
+    let cacheUsable = !0, cacheWritesUsable = !0;
+    const optional = async (work) => {
+      try {
+        return await interruptible(work, signal, Math.min(policy.stallMs, policy.cacheReadMs));
+      } catch (error) {
+        signal.throwIfAborted();
+        cacheUsable = !1;
+        return;
+      }
+    };
+    let cache, stage = "loading", loadedBytes = 0, unpackedBytes = 0, reportedAt = 0, failure;
+    const report = (force, code, part) => {
+      if (signal.aborted && stage !== "cancelled" || !force && Date.now() - reportedAt < 100)
+        return;
+      reportedAt = Date.now();
+      channel?.postMessage({ kind: "load", file: entry.path, stage, loadedBytes, totalBytes: entry.encodedBytes, unpackedBytes, sizeBytes: entry.bytes, code, part });
+    }, unpack = async (use) => {
+      const halt = new AbortController, stopped = halt.signal, drop = () => halt.abort();
+      signal.addEventListener("abort", drop);
+      stage = "loading";
+      loadedBytes = unpackedBytes = 0;
+      failure = void 0;
+      const pause = (milliseconds) => new Promise((resolve, reject) => {
+        const wake = () => {
+          clearTimeout(timer);
+          reject(stopped.reason);
+        }, timer = setTimeout(() => {
+          stopped.removeEventListener("abort", wake);
+          resolve();
+        }, milliseconds);
+        stopped.addEventListener("abort", wake, { once: !0 });
+      }), readPart = async (part) => {
+        const url = new URL(part.path.split("/").map(encodeURIComponent).join("/"), base);
+        url.searchParams.set("h", part.sha256.slice(0, 32));
+        const cacheKey = new URL("/" + policy.cachePrefix + encodeURIComponent(part.sha256), base).href, hit = cache && cacheUsable ? await optional(cache.match(cacheKey)) : void 0;
+        if (hit) {
+          const held = await optional(hit.arrayBuffer());
+          if (held?.byteLength === part.bytes) {
+            const kept = new Uint8Array(held);
+            if (await verified(kept, part)) {
+              loadedBytes += kept.length;
+              report(!1);
+              return kept;
+            }
+          }
+        }
+        const bytes = new Uint8Array(part.bytes);
+        let filled = 0, reached = 0, idle = 0, refetched = !1;
+        const restart = () => {
+          loadedBytes -= filled;
+          filled = 0;
+        };
+        for (;; ) {
+          stopped.throwIfAborted();
+          const attempt = new AbortController, drop = () => attempt.abort();
+          stopped.addEventListener("abort", drop);
+          let stall = setTimeout(drop, policy.stallMs), overflow = !1, status = 0, broken;
+          try {
+            const response = await fetch(url.href, { signal: attempt.signal, cache: filled ? "no-store" : refetched ? "reload" : "default", headers: filled ? { Range: `bytes=${filled}-` } : {} });
+            status = response.status;
+            if (response.status === 404)
+              throw fault("missing", part.path);
+            if (response.status === 206 ? !response.headers.get("content-range")?.startsWith(`bytes ${filled}-`) : response.status !== 200) {
+              restart();
+              throw Error("status " + response.status);
+            }
+            if (response.status === 200)
+              restart();
+            const reader = response.body.getReader();
+            for (let read = await reader.read();!read.done; read = await reader.read()) {
+              clearTimeout(stall);
+              stall = setTimeout(drop, policy.stallMs);
+              if (filled + read.value.length > part.bytes) {
+                overflow = !0;
+                await reader.cancel();
+                break;
+              }
+              bytes.set(read.value, filled);
+              filled += read.value.length;
+              loadedBytes += read.value.length;
+              report(!1);
+            }
+          } catch (error) {
+            stopped.throwIfAborted();
+            if (error.code === "missing")
+              throw error;
+            broken = status === 416 ? void 0 : error;
+          } finally {
+            clearTimeout(stall);
+            stopped.removeEventListener("abort", drop);
+          }
+          if (overflow || filled === part.bytes) {
+            if (!overflow && await verified(bytes, part)) {
+              if (cache && cacheUsable && cacheWritesUsable && !await storePart(cache, cacheKey, bytes, stopped))
+                cacheWritesUsable = !1;
+              return bytes;
+            }
+            if (refetched)
+              throw fault("corrupt", part.path);
+            refetched = !0;
+            restart();
+            reached = 0;
+            continue;
+          }
+          if (filled > reached) {
+            reached = filled;
+            idle = 0;
+          } else if ((idle += 1) >= policy.attempts)
+            throw fault(broken ? "network" : "incomplete", part.path, broken);
+          await pause(policy.retryDelayMs * 2 ** idle);
+        }
+      };
+      report(!0);
+      const ahead = [];
+      let next = 0;
+      const unpacked = new ReadableStream({
+        async pull(stream) {
+          try {
+            signal.throwIfAborted();
+            while (next < entry.parts.length && ahead.length < policy.parallelParts) {
+              const read = readPart(entry.parts[next++]);
+              read.catch(() => {
+                return;
+              });
+              ahead.push(read);
+            }
+            if (!ahead.length) {
+              stage = "unpacking";
+              report(!0);
+              stream.close();
+              return;
+            }
+            stream.enqueue(await ahead.shift());
+          } catch (error) {
+            failure = error;
+            throw error;
+          }
+        }
+      }, { highWaterMark: 0 }).pipeThrough(new DecompressionStream("gzip")).pipeThrough(new TransformStream({
+        transform(chunk, stream) {
+          unpackedBytes += chunk.byteLength;
+          report(!1);
+          stream.enqueue(chunk);
+        },
+        flush() {
+          if (unpackedBytes !== entry.bytes)
+            throw failure = fault("corrupt", entry.path);
+          stage = "preparing";
+          report(!0);
+        }
+      }));
+      try {
+        return await interruptible(use(unpacked), signal);
+      } finally {
+        halt.abort();
+        signal.removeEventListener("abort", drop);
+      }
+    }, collect = async (unpacked) => {
+      const bytes = new Uint8Array(entry.bytes), reader = unpacked.getReader();
+      let filled = 0;
+      for (let read = await reader.read();!read.done; read = await reader.read()) {
+        if (filled + read.value.length > bytes.length)
+          throw failure = fault("corrupt", entry.path);
+        bytes.set(read.value, filled);
+        filled += read.value.length;
+      }
+      return bytes;
+    };
+    try {
+      cache = typeof caches > "u" ? void 0 : await optional(caches.open(policy.cachePrefix + entry.sha256));
+      let module;
+      try {
+        module = await unpack((unpacked) => compile(new Response(unpacked, { headers: { "Content-Type": "application/wasm" } })));
+      } catch (error) {
+        if (!collected || failure || signal.aborted)
+          throw error;
+        module = await interruptible(collected(await unpack(collect)), signal);
+      }
+      signal.throwIfAborted();
+      stage = "ready";
+      report(!0);
+      return module;
+    } catch (error) {
+      const found = signal.aborted ? fault("cancelled") : failure ?? error, typed = found.code ? found : fault("compile", void 0, found);
+      stage = typed.code === "cancelled" ? "cancelled" : "failed";
+      report(!0, typed.code, typed.part);
+      throw typed;
+    }
+  }
+  async function prune(files) {
+    if (typeof caches > "u")
+      return;
+    const kept = new Set(files.map((file) => policy.cachePrefix + file.sha256));
+    for (const name of await caches.keys())
+      if (name.startsWith(policy.cachePrefix) && !kept.has(name))
+        await caches.delete(name);
+  }
+  return {
+    async load(coreUrl, compile, collected) {
+      const core = new URL(coreUrl), base = new URL(assetRoot, core), directory = decodeURIComponent(base.pathname), path = decodeURIComponent(core.pathname);
+      if (!path.startsWith(directory))
+        return null;
+      listen();
+      const controller = new AbortController;
+      running.add(controller);
+      let started = !1, entry;
+      try {
+        const url = new URL(policy.manifestFile, base), key = url.href;
+        let manifest = manifests.get(key);
+        if (!manifest) {
+          manifest = readManifest(url).catch((error) => {
+            manifests.delete(key);
+            throw error;
+          });
+          manifests.set(key, manifest);
+        }
+        const files = await interruptible(manifest, controller.signal).catch((error) => {
+          if (!controller.signal.aborted) {
+            const failure = error;
+            try {
+              channel?.postMessage({ kind: "load", file: path.slice(directory.length), stage: "failed", loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0, code: failure?.code ?? "network", part: failure?.part });
+            } catch {}
+          }
+          throw error;
+        });
+        if (!files)
+          return null;
+        entry = files.find((file) => file.path === path.slice(directory.length));
+        if (!entry)
+          return null;
+        const found = entry, run = () => {
+          started = !0;
+          return compileEntry(url, found, controller, compile, collected);
+        }, unguarded = (refusal) => !controller.signal.aborted && refusal.name === "SecurityError" ? run() : Promise.reject(refusal);
+        channel?.postMessage({ kind: "load", file: entry.path, stage: "loading", loadedBytes: 0, totalBytes: entry.encodedBytes, unpackedBytes: 0, sizeBytes: entry.bytes });
+        const module = typeof navigator < "u" && navigator.locks ? await navigator.locks.request(policy.cachePrefix + entry.sha256, { signal: controller.signal }, run).catch(unguarded) : await run();
+        if (!pruning) {
+          pruning = !0;
+          prune(files).catch(() => {
+            return;
+          }).finally(() => {
+            pruning = !1;
+          });
+        }
+        return module;
+      } catch (error) {
+        if (!started && controller.signal.aborted) {
+          if (entry)
+            channel?.postMessage({ kind: "load", file: entry.path, stage: "cancelled", loadedBytes: 0, totalBytes: entry.encodedBytes, unpackedBytes: 0, sizeBytes: entry.bytes, code: "cancelled" });
+          throw fault("cancelled");
+        }
+        throw error;
+      } finally {
+        running.delete(controller);
+      }
+    },
+    close() {
+      channel?.close();
+    }
+  };
+}
+const shardLocation = self.location?.href;
+const shardAssetRoot = shardLocation && /^https?:/.test(shardLocation) ? new URL("../../", shardLocation).pathname : "/";
+const packedCores = createPackedCoreLoaderV1({"manifestFile":"🧾️packed.json","manifestSchema":"semio.web.packed-files/v1","channel":"semio.packed-load.v1","cachePrefix":"semio-packed/","partBytes":8388608,"parallelParts":3,"attempts":5,"retryDelayMs":500,"stallMs":30000,"cacheReadMs":100,"minimumPackedBytes":1048576,"hostFileBytes":100000000,"hostSiteBytes":1000000000}, self.name?.startsWith("semio-packed:") ? self.name.slice("semio-packed:".length) : undefined, shardAssetRoot);
 const coreModules = new ShardCoreModules(async (url) => {
-  const response = await fetch(url);
-  const gzipped = new URL(url).pathname.endsWith(".wasm.gz.bin"), memoryBytes = coreMemoryGrants.get(url);
+  const memoryBytes = coreMemoryGrants.get(url);
+  const compile = memoryBytes === undefined ? (bytes) => WebAssembly.compileStreaming(bytes) : async (bytes) => WebAssembly.compile(setWasmMemoryMaximum(new Uint8Array(await bytes.arrayBuffer()), memoryBytes));
+  const address = new URL(url);
+  const packed = self.__semioRoutes?.(address) ? null : await packedCores.load(url, compile, memoryBytes === undefined ? (bytes) => WebAssembly.compile(bytes) : undefined);
+  if (packed !== null) return packed;
+  const response = await trackBootDownload(url, fetch(url), "semio.boot-progress");
+  const gzipped = address.pathname.endsWith(".wasm.gz.bin");
   if (!gzipped && memoryBytes === undefined) return WebAssembly.compileStreaming(response);
   if (!response.ok || !response.body) throw new Error("Component core fetch failed (" + response.status + "): " + url);
-  const bytes = new Response(gzipped ? response.body.pipeThrough(new DecompressionStream("gzip")) : response.body, { headers: { "Content-Type": "application/wasm" } });
-  if (memoryBytes === undefined) return WebAssembly.compileStreaming(bytes);
-  return WebAssembly.compile(setWasmMemoryMaximum(new Uint8Array(await bytes.arrayBuffer()), memoryBytes));
+  const bytes = new Response(gzipped ? (function boundedCoreInputV1(input) {
+  const reader = input.getReader();
+  let remainder = new Uint8Array, cancelled = !1;
+  return new ReadableStream({
+    async pull(controller) {
+      if (remainder.byteLength === 0)
+        try {
+          const next = await reader.read();
+          if (cancelled)
+            return;
+          if (next.done) {
+            reader.releaseLock();
+            controller.close();
+            return;
+          }
+          remainder = next.value;
+        } catch (error) {
+          if (!cancelled)
+            reader.releaseLock();
+          throw error;
+        }
+      const count = Math.min(16384, remainder.byteLength);
+      controller.enqueue(remainder.subarray(0, count));
+      remainder = count < remainder.byteLength ? remainder.subarray(count) : new Uint8Array;
+    },
+    async cancel(reason) {
+      cancelled = !0;
+      remainder = new Uint8Array;
+      try {
+        await reader.cancel(reason);
+      } finally {
+        reader.releaseLock();
+      }
+    }
+  }, { highWaterMark: 0 });
+})(response.body).pipeThrough(new DecompressionStream("gzip")) : response.body, { headers: { "Content-Type": "application/wasm" } });
+  return compile(bytes);
 });
 const coreModuleHolder = (actorId, activationGeneration) => actorId + "#" + activationGeneration;
 function actorCoreModules(actorId, activationGeneration, seeds, memoryBytes) {
@@ -539,7 +983,7 @@ async function closeOriginalActor(actorId, activationGeneration) {
   } catch (failure) {
     closed = { operation: actor.api.originalSource.operation, generation: actor.api.originalSource.generation, sourceClosed: false };
   }
-  if (closed.sourceClosed === true) {
+  if (closed.sourceClosed === true || actor.trapped) {
     if (actors.get(actorId) === actor) { actors.delete(actorId); grantedBudgets.delete(actorId); }
     coreModules.release(coreModuleHolder(actorId, activationGeneration));
   }
@@ -724,7 +1168,8 @@ self.addEventListener("message", async (event) => {
         const driveExpectedSteps = shardTurnDriveSteps(grantWallMs, GUEST_TURN_COST_MS);
         const driveDeadline = originalDriveSource.deadlineUs;
         let drivePolls = 0;
-        let driveStopped = shardTurnStatusTag(result) === "more-work" ? (shardTurnCarriesNothing(result) ? (msg.batched === true ? "batched" : "") : "carried") : "idle";
+        const heldCommand = !msg.commandPage;
+        let driveStopped = shardTurnStatusTag(result) === "more-work" ? (shardTurnCarriesNothing(result, heldCommand) ? (msg.batched === true ? "batched" : "") : "carried") : "idle";
         while (driveStopped === "") {
           if (hostInputMoved(inputMark, actorId)) { driveStopped = "input"; break; }
           if (actors.get(actorId) !== actor || actor.activationGeneration !== msg.activationGeneration) { driveStopped = "closed"; break; }
@@ -739,7 +1184,7 @@ self.addEventListener("message", async (event) => {
           if (actors.get(actorId) !== actor || actor.activationGeneration !== msg.activationGeneration) { driveStopped = "closed"; break; }
           result = await actor.api.poll([], undefined, undefined, msg.budget);
           drivePolls += 1;
-          driveStopped = shardTurnStatusTag(result) === "more-work" ? (shardTurnCarriesNothing(result) ? "" : "carried") : "idle";
+          driveStopped = shardTurnStatusTag(result) === "more-work" ? (shardTurnCarriesNothing(result, heldCommand) ? "" : "carried") : "idle";
         }
         timings.guestLeftAtEpochMs = hopEpochNow();
         timings.drivePolls = drivePolls;
@@ -843,7 +1288,7 @@ self.addEventListener("message", async (event) => {
       : undefined;
     if (terminalActor) requestActor.terminalPoll = true;
     replyError(requestId, error, msg.events, retryableLifecycle, terminalActor);
-    if ((terminalActor || isGuestTrap(error)) && requestActor && actors.get(actorId) === requestActor && !requestActor.trapped) {
+    if ((terminalActor || isGuestTrap(error) || (!requestActor?.disposeRequested && requestActor?.api.originalSource?.nativeRefusal !== undefined)) && requestActor && actors.get(actorId) === requestActor && !requestActor.trapped) {
       requestActor.trapped = true;
       self.postMessage({ kind: "trap", actorId, activationGeneration: requestActor.activationGeneration, message: String(error.message) });
     }

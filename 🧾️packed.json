@@ -1,0 +1,34 @@
+{
+ "schema": "semio.web.packed-files/v1",
+ "files": [
+  {
+   "path": "🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin",
+   "bytes": 115356736,
+   "sha256": "76e97869ac69b26e3a99810142194c939a6d295b028e4f7c14858b15214a9d7e",
+   "encoding": "gzip",
+   "encodedBytes": 29980889,
+   "parts": [
+    {
+     "path": "🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin.gz.000",
+     "bytes": 8388608,
+     "sha256": "b65b43447bcc82107a26352aaf7ef8a11cb2c8bc83f867628d57cb1fb3db2832"
+    },
+    {
+     "path": "🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin.gz.001",
+     "bytes": 8388608,
+     "sha256": "4723e2df70cb97077480f0d061fe43c64b8869b38818f07d54c9cf37249413ce"
+    },
+    {
+     "path": "🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin.gz.002",
+     "bytes": 8388608,
+     "sha256": "ef2298180ee8e8b5d585944da556951fd8ab3c25680833b722d64224663c9768"
+    },
+    {
+     "path": "🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin.gz.003",
+     "bytes": 4815065,
+     "sha256": "f75663ddbe3100585cdb1234521467d6cff4b9052bac88834e8e7c0b36f0612b"
+    }
+   ]
+  }
+ ]
+}

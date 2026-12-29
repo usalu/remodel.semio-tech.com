@@ -23,212 +23,340 @@
   "contributions": {
     "ioEntries": [
       {
-        "counterpart": {
+        "fidelity": "Exact",
+        "from": {
           "artifactKind": "framework.io.text",
           "standard": "utf-8",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Exact",
+        "from": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "into": {
           "artifactKind": "framework.io.text",
           "standard": "utf-8",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "into": {
+          "artifactKind": "s.stdio.dwg",
+          "standard": "ac1024",
+          "subset": "*"
+        },
+        "sniffs": false
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "into": {
+          "artifactKind": "s.stdio.dxf",
+          "standard": "r12",
+          "subset": "*"
+        },
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "into": {
           "artifactKind": "s.stdio.gltf",
           "standard": "2.0",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Exact",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
-      },
-      {
-        "counterpart": {
+        },
+        "into": {
           "artifactKind": "s.stdio.json",
           "standard": "rfc8259",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
-      },
-      {
-        "counterpart": {
+        },
+        "into": {
           "artifactKind": "s.stdio.las",
           "standard": "1.0",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
-      },
-      {
-        "counterpart": {
+        },
+        "into": {
           "artifactKind": "s.stdio.obj",
           "standard": "3.0",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
-      },
-      {
-        "counterpart": {
+        },
+        "into": {
           "artifactKind": "s.stdio.ply",
           "standard": "1.0",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
-      },
-      {
-        "counterpart": {
+        },
+        "into": {
           "artifactKind": "s.stdio.png",
           "standard": "1.2",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "into": {
+          "artifactKind": "s.stdio.semio",
+          "standard": "v1",
+          "subset": "image"
+        },
+        "sniffs": false
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "into": {
+          "artifactKind": "s.stdio.semio",
+          "standard": "v1",
+          "subset": "mesh"
+        },
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "into": {
           "artifactKind": "s.stdio.stl",
           "standard": "ascii",
           "subset": "*"
         },
-        "direction": "export",
-        "owner": {
+        "sniffs": false
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.stdio.dwg",
+          "standard": "ac1024",
+          "subset": "*"
+        },
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.stdio.dxf",
+          "standard": "r12",
+          "subset": "*"
+        },
+        "into": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "sniffs": true
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.gltf",
           "standard": "2.0",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Exact",
+        "from": {
           "artifactKind": "s.stdio.json",
           "standard": "rfc8259",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.las",
           "standard": "1.0",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.obj",
           "standard": "3.0",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.ply",
           "standard": "1.0",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.png",
           "standard": "1.2",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       },
       {
-        "counterpart": {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.stdio.semio",
+          "standard": "v1",
+          "subset": "image"
+        },
+        "into": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "sniffs": true
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
+          "artifactKind": "s.stdio.semio",
+          "standard": "v1",
+          "subset": "mesh"
+        },
+        "into": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "sniffs": true
+      },
+      {
+        "fidelity": "Lossy",
+        "from": {
           "artifactKind": "s.stdio.stl",
           "standard": "ascii",
           "subset": "*"
         },
-        "direction": "import",
-        "owner": {
+        "into": {
           "artifactKind": "s.remodel.remodeling",
           "standard": "1",
           "subset": "*"
-        }
+        },
+        "sniffs": true
       }
     ],
     "panels": [
@@ -309,6 +437,44 @@
         }
       },
       {
+        "bodyKey": "remodeling.play.mesh",
+        "children": [],
+        "group": "details",
+        "kind": {
+          "id": "remodeling.mesh",
+          "kind": "app"
+        },
+        "label": {
+          "native": {
+            "de": "Netz",
+            "en": "Mesh"
+          },
+          "reuse": {
+            "de": "Netz",
+            "en": "Mesh"
+          }
+        }
+      },
+      {
+        "bodyKey": "remodeling.play.align",
+        "children": [],
+        "group": "details",
+        "kind": {
+          "id": "remodeling.align",
+          "kind": "app"
+        },
+        "label": {
+          "native": {
+            "de": "Ausrichten und Bereich",
+            "en": "Align and region"
+          },
+          "reuse": {
+            "de": "Ausrichten und Bereich",
+            "en": "Align and region"
+          }
+        }
+      },
+      {
         "bodyKey": "remodeling.play.parameters",
         "children": [],
         "group": "details",
@@ -385,6 +551,25 @@
         }
       },
       {
+        "bodyKey": "remodeling.play.export",
+        "children": [],
+        "group": "workbench",
+        "kind": {
+          "id": "remodeling.export",
+          "kind": "app"
+        },
+        "label": {
+          "native": {
+            "de": "Export",
+            "en": "Export"
+          },
+          "reuse": {
+            "de": "Export",
+            "en": "Export"
+          }
+        }
+      },
+      {
         "bodyKey": "framework.body.history",
         "children": [],
         "group": "settings",
@@ -446,7 +631,7 @@
   "descriptorVersion": 1,
   "execution": "isolated",
   "executionProtocol": {
-    "appChannelVersion": 26
+    "appChannelVersion": 28
   },
   "manifest": {
     "apps": [
@@ -514,11 +699,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Video-Frame-Payload importieren",
+                "de": "Videobild-Daten importieren",
                 "en": "Import Video Frame Payload"
               },
               "reuse": {
-                "de": "Video-Frame-Payload importieren",
+                "de": "Videobild-Daten importieren",
                 "en": "Import Video Frame Payload"
               }
             },
@@ -618,7 +803,7 @@
             "args": [],
             "iconId": "sparkles",
             "id": "importAbort",
-            "inPalette": true,
+            "inPalette": false,
             "kind": "mutation",
             "label": {
               "native": {
@@ -761,16 +946,1255 @@
           {
             "args": [],
             "iconId": "eye",
+            "id": "setMeshEdit",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Netzbearbeitung festlegen",
+                "en": "Set Mesh Edit"
+              },
+              "reuse": {
+                "de": "Netzbearbeitung festlegen",
+                "en": "Set Mesh Edit"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt eine Einstellung der Netzbearbeitung fest: den Vorgang (vereinfachen, glätten, Löcher schließen, kleine Teile entfernen, größtes Teil behalten, Normalen umkehren, auf den Arbeitsbereich zuschneiden) oder einen seiner Werte, als Feld und Wert.",
+                  "en": "Sets one setting of the mesh editing tool: the operation (simplify, smooth, fill holes, remove small parts, keep the largest part, flip normals, crop to the region) or one of its values, given as field and value."
+                },
+                "reuse": {
+                  "de": "Legt eine Einstellung der Netzbearbeitung fest: den Vorgang (vereinfachen, glätten, Löcher schließen, kleine Teile entfernen, größtes Teil behalten, Normalen umkehren, auf den Arbeitsbereich zuschneiden) oder einen seiner Werte, als Feld und Wert.",
+                  "en": "Sets one setting of the mesh editing tool: the operation (simplify, smooth, fill holes, remove small parts, keep the largest part, flip normals, crop to the region) or one of its values, given as field and value."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setDisplayMode",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Darstellung festlegen",
+                "en": "Set Display Mode"
+              },
+              "reuse": {
+                "de": "Darstellung festlegen",
+                "en": "Set Display Mode"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "worldPick",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "In der Modellansicht wählen",
+                "en": "Pick in the Model View"
+              },
+              "reuse": {
+                "de": "In der Modellansicht wählen",
+                "en": "Pick in the Model View"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "previousCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Vorherige Kamera",
+                "en": "Previous Camera"
+              },
+              "reuse": {
+                "de": "Vorherige Kamera",
+                "en": "Previous Camera"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt die rekonstruierte Kamera vor der gewählten in Aufnahmereihenfolge; das Modellfenster zeigt ihr Bild.",
+                  "en": "Selects the recovered camera before the selected one in capture order; the Model window shows its frame."
+                },
+                "reuse": {
+                  "de": "Wählt die rekonstruierte Kamera vor der gewählten in Aufnahmereihenfolge; das Modellfenster zeigt ihr Bild.",
+                  "en": "Selects the recovered camera before the selected one in capture order; the Model window shows its frame."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "nextCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Nächste Kamera",
+                "en": "Next Camera"
+              },
+              "reuse": {
+                "de": "Nächste Kamera",
+                "en": "Next Camera"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt die rekonstruierte Kamera nach der gewählten in Aufnahmereihenfolge; das Modellfenster zeigt ihr Bild.",
+                  "en": "Selects the recovered camera after the selected one in capture order; the Model window shows its frame."
+                },
+                "reuse": {
+                  "de": "Wählt die rekonstruierte Kamera nach der gewählten in Aufnahmereihenfolge; das Modellfenster zeigt ihr Bild.",
+                  "en": "Selects the recovered camera after the selected one in capture order; the Model window shows its frame."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "viewCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Aus der Kamera ansehen",
+                "en": "View from Camera"
+              },
+              "reuse": {
+                "de": "Aus der Kamera ansehen",
+                "en": "View from Camera"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Blickt durch die gewählte rekonstruierte Kamera oder kehrt zur freien Ansicht zurück; ohne Auswahl wird die erste Kamera gewählt.",
+                  "en": "Looks through the selected recovered camera, or returns to the free view; selects the first camera when none is selected."
+                },
+                "reuse": {
+                  "de": "Blickt durch die gewählte rekonstruierte Kamera oder kehrt zur freien Ansicht zurück; ohne Auswahl wird die erste Kamera gewählt.",
+                  "en": "Looks through the selected recovered camera, or returns to the free view; selects the first camera when none is selected."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "faceSelection",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Flächenauswahl bearbeiten",
+                "en": "Edit Face Selection"
+              },
+              "reuse": {
+                "de": "Flächenauswahl bearbeiten",
+                "en": "Edit Face Selection"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wirkt auf die im Modellfenster gewählten Flächen: der Schritt delete entfernt sie als eine rückgängig machbare Netzbearbeitung, grow nimmt die Nachbarflächen hinzu, connected den Rest der berührten Teile, invert wählt genau die anderen Flächen.",
+                  "en": "Acts on the faces picked in the Model window: verb delete removes them as one undoable mesh edit, grow adds the neighbouring faces, connected adds the rest of the touched parts, invert picks exactly the other faces."
+                },
+                "reuse": {
+                  "de": "Wirkt auf die im Modellfenster gewählten Flächen: der Schritt delete entfernt sie als eine rückgängig machbare Netzbearbeitung, grow nimmt die Nachbarflächen hinzu, connected den Rest der berührten Teile, invert wählt genau die anderen Flächen.",
+                  "en": "Acts on the faces picked in the Model window: verb delete removes them as one undoable mesh edit, grow adds the neighbouring faces, connected adds the rest of the touched parts, invert picks exactly the other faces."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "worldPointerDown",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Zeiger gedrückt",
+                "en": "Pointer Down"
+              },
+              "reuse": {
+                "de": "Zeiger gedrückt",
+                "en": "Pointer Down"
+              }
+            },
+            "semantics": {
+              "audience": "input",
+              "description": {
+                "native": {
+                  "de": "Beginnt eine Flächenauswahl im Modellfenster.",
+                  "en": "Starts a face selection gesture in the Model window."
+                },
+                "reuse": {
+                  "de": "Beginnt eine Flächenauswahl im Modellfenster.",
+                  "en": "Starts a face selection gesture in the Model window."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "worldPointerMove",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Zeiger bewegt",
+                "en": "Pointer Move"
+              },
+              "reuse": {
+                "de": "Zeiger bewegt",
+                "en": "Pointer Move"
+              }
+            },
+            "semantics": {
+              "audience": "input",
+              "description": {
+                "native": {
+                  "de": "Erweitert die Geste der Flächenauswahl.",
+                  "en": "Extends the face selection gesture."
+                },
+                "reuse": {
+                  "de": "Erweitert die Geste der Flächenauswahl.",
+                  "en": "Extends the face selection gesture."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "worldPointerUp",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Zeiger losgelassen",
+                "en": "Pointer Up"
+              },
+              "reuse": {
+                "de": "Zeiger losgelassen",
+                "en": "Pointer Up"
+              }
+            },
+            "semantics": {
+              "audience": "input",
+              "description": {
+                "native": {
+                  "de": "Beendet die Geste und wählt die überdeckten Flächen; Umschalt fügt hinzu, Strg entfernt.",
+                  "en": "Ends the gesture and selects the faces it covers; Shift adds, Ctrl removes."
+                },
+                "reuse": {
+                  "de": "Beendet die Geste und wählt die überdeckten Flächen; Umschalt fügt hinzu, Strg entfernt.",
+                  "en": "Ends the gesture and selects the faces it covers; Shift adds, Ctrl removes."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setInspection",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Prüfansicht wählen",
+                "en": "Choose What to Inspect"
+              },
+              "reuse": {
+                "de": "Prüfansicht wählen",
+                "en": "Choose What to Inspect"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt, was die Fenster prüfen, als Feld und Wert: die Punktfärbung (photo, error, views), das Bild (photo, depth, confidence, matches), das Bildpaar oder die näher betrachtete Zuordnung.",
+                  "en": "Chooses what the windows inspect, given as field and value: the point colouring (photo, error, views), the frame picture (photo, depth, confidence, matches), the matched pair or the match looked at closely."
+                },
+                "reuse": {
+                  "de": "Wählt, was die Fenster prüfen, als Feld und Wert: die Punktfärbung (photo, error, views), das Bild (photo, depth, confidence, matches), das Bildpaar oder die näher betrachtete Zuordnung.",
+                  "en": "Chooses what the windows inspect, given as field and value: the point colouring (photo, error, views), the frame picture (photo, depth, confidence, matches), the matched pair or the match looked at closely."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "alignTool",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Ausrichtwerkzeug wählen",
+                "en": "Choose Alignment Tool"
+              },
+              "reuse": {
+                "de": "Ausrichtwerkzeug wählen",
+                "en": "Choose Alignment Tool"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt, was die nächsten Klicks in der Modellansicht festlegen: Maßstab, Boden, Ursprung oder Griffe des Arbeitsbereichs; erneutes Wählen bricht ab.",
+                  "en": "Chooses what the next clicks in the Model view set: scale, ground, origin or region handles; choosing it again cancels."
+                },
+                "reuse": {
+                  "de": "Wählt, was die nächsten Klicks in der Modellansicht festlegen: Maßstab, Boden, Ursprung oder Griffe des Arbeitsbereichs; erneutes Wählen bricht ab.",
+                  "en": "Chooses what the next clicks in the Model view set: scale, ground, origin or region handles; choosing it again cancels."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "worldToolPick",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Punkt auf dem Netz wählen",
+                "en": "Pick a Point on the Mesh"
+              },
+              "reuse": {
+                "de": "Punkt auf dem Netz wählen",
+                "en": "Pick a Point on the Mesh"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Übernimmt einen auf dem Netz angeklickten Punkt für das aktive Ausrichtwerkzeug.",
+                  "en": "Takes a point clicked on the mesh for the active alignment tool."
+                },
+                "reuse": {
+                  "de": "Übernimmt einen auf dem Netz angeklickten Punkt für das aktive Ausrichtwerkzeug.",
+                  "en": "Takes a point clicked on the mesh for the active alignment tool."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "alignScale",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Maßstab aus gewählten Punkten",
+                "en": "Set Scale from Picked Points"
+              },
+              "reuse": {
+                "de": "Maßstab aus gewählten Punkten",
+                "en": "Set Scale from Picked Points"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Skaliert das Modell so, dass die zwei gewählten Punkte den eingegebenen Abstand haben.",
+                  "en": "Scales the model so that the two picked points are the typed distance apart."
+                },
+                "reuse": {
+                  "de": "Skaliert das Modell so, dass die zwei gewählten Punkte den eingegebenen Abstand haben.",
+                  "en": "Scales the model so that the two picked points are the typed distance apart."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setExportOption",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Exportoption wählen",
+                "en": "Choose an Export Option"
+              },
+              "reuse": {
+                "de": "Exportoption wählen",
+                "en": "Choose an Export Option"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt Einheit, Hochachse oder Texturgröße für die Zeilen des Export-Panels.",
+                  "en": "Chooses the unit, up axis or texture size the rows of the Export panel use."
+                },
+                "reuse": {
+                  "de": "Wählt Einheit, Hochachse oder Texturgröße für die Zeilen des Export-Panels.",
+                  "en": "Chooses the unit, up axis or texture size the rows of the Export panel use."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "alignUnit",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Abstandseinheit festlegen",
+                "en": "Set Distance Unit"
+              },
+              "reuse": {
+                "de": "Abstandseinheit festlegen",
+                "en": "Set Distance Unit"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Wählt die Einheit des eingegebenen Abstands: Meter, Zentimeter oder Millimeter.",
+                  "en": "Chooses the unit of the typed distance: metres, centimetres or millimetres."
+                },
+                "reuse": {
+                  "de": "Wählt die Einheit des eingegebenen Abstands: Meter, Zentimeter oder Millimeter.",
+                  "en": "Chooses the unit of the typed distance: metres, centimetres or millimetres."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "alignGround",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Boden erkennen",
+                "en": "Detect Ground"
+              },
+              "reuse": {
+                "de": "Boden erkennen",
+                "en": "Detect Ground"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Dreht und verschiebt das Modell, sodass die größte Ebene unter den Kameras der Boden ist.",
+                  "en": "Turns and moves the model so the dominant plane below the cameras is the ground."
+                },
+                "reuse": {
+                  "de": "Dreht und verschiebt das Modell, sodass die größte Ebene unter den Kameras der Boden ist.",
+                  "en": "Turns and moves the model so the dominant plane below the cameras is the ground."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "resetPlacement",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Maßstab und Lage zurücksetzen",
+                "en": "Reset Scale and Position"
+              },
+              "reuse": {
+                "de": "Maßstab und Lage zurücksetzen",
+                "en": "Reset Scale and Position"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Setzt das Modell dorthin zurück, wo die Rekonstruktion es abgelegt hat.",
+                  "en": "Returns the model to where the reconstruction put it."
+                },
+                "reuse": {
+                  "de": "Setzt das Modell dorthin zurück, wo die Rekonstruktion es abgelegt hat.",
+                  "en": "Returns the model to where the reconstruction put it."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "setPlacement",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Maßstab, Lage oder Drehung eingeben",
+                "en": "Type Scale, Position or Rotation"
+              },
+              "reuse": {
+                "de": "Maßstab, Lage oder Drehung eingeben",
+                "en": "Type Scale, Position or Rotation"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Setzt einen Wert der Lage: scale, x, y, z in Metern oder rx, ry, rz in Grad.",
+                  "en": "Sets one value of the placement: scale, x, y, z in metres or rx, ry, rz in degrees."
+                },
+                "reuse": {
+                  "de": "Setzt einen Wert der Lage: scale, x, y, z in Metern oder rx, ry, rz in Grad.",
+                  "en": "Sets one value of the placement: scale, x, y, z in metres or rx, ry, rz in degrees."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "proposeRegion",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Arbeitsbereich vorschlagen",
+                "en": "Propose Region"
+              },
+              "reuse": {
+                "de": "Arbeitsbereich vorschlagen",
+                "en": "Propose Region"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt einen Quader um die dünne Punktwolke ohne Ausreißer.",
+                  "en": "Fits a box around the sparse cloud without stray points."
+                },
+                "reuse": {
+                  "de": "Legt einen Quader um die dünne Punktwolke ohne Ausreißer.",
+                  "en": "Fits a box around the sparse cloud without stray points."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "clearRegion",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Arbeitsbereich entfernen",
+                "en": "Remove Region"
+              },
+              "reuse": {
+                "de": "Arbeitsbereich entfernen",
+                "en": "Remove Region"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Entfernt den Arbeitsbereich, sodass die ganze Szene verwendet wird.",
+                  "en": "Removes the region so the whole scene is used."
+                },
+                "reuse": {
+                  "de": "Entfernt den Arbeitsbereich, sodass die ganze Szene verwendet wird.",
+                  "en": "Removes the region so the whole scene is used."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "setRegion",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Arbeitsbereich eingeben",
+                "en": "Type Region Values"
+              },
+              "reuse": {
+                "de": "Arbeitsbereich eingeben",
+                "en": "Type Region Values"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Setzt einen Wert des Arbeitsbereichs: Mitte cx, cy, cz und Größe wx, wy, wz in Metern oder Drehung rx, ry, rz in Grad.",
+                  "en": "Sets one value of the region box: centre cx, cy, cz and size wx, wy, wz in metres or rotation rx, ry, rz in degrees."
+                },
+                "reuse": {
+                  "de": "Setzt einen Wert des Arbeitsbereichs: Mitte cx, cy, cz und Größe wx, wy, wz in Metern oder Drehung rx, ry, rz in Grad.",
+                  "en": "Sets one value of the region box: centre cx, cy, cz and size wx, wy, wz in metres or rotation rx, ry, rz in degrees."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "relocateTargetVolume",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Arbeitsbereich verschieben",
+                "en": "Move Region"
+              },
+              "reuse": {
+                "de": "Arbeitsbereich verschieben",
+                "en": "Move Region"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Verschiebt, dreht oder skaliert den Arbeitsbereich an seinen Griffen.",
+                  "en": "Moves, turns or resizes the region box by its handles."
+                },
+                "reuse": {
+                  "de": "Verschiebt, dreht oder skaliert den Arbeitsbereich an seinen Griffen.",
+                  "en": "Moves, turns or resizes the region box by its handles."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
             "id": "setFrameCursor",
             "inPalette": false,
             "kind": "view",
             "label": {
               "native": {
-                "de": "Frame-Cursor festlegen",
+                "de": "Bildzeiger festlegen",
                 "en": "Set Frame Cursor"
               },
               "reuse": {
-                "de": "Frame-Cursor festlegen",
+                "de": "Bildzeiger festlegen",
                 "en": "Set Frame Cursor"
               }
             },
@@ -889,6 +2313,60 @@
                 "scopes": [
                   "artifacts.read",
                   "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "sparkles",
+            "id": "importModelFile",
+            "inPalette": false,
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Modelldatei importieren",
+                "en": "Import Model File"
+              },
+              "reuse": {
+                "de": "Modelldatei importieren",
+                "en": "Import Model File"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Macht Netz oder Punkte einer geöffneten oder abgelegten Modelldatei zum Ergebnis des Dokuments, oder lädt ein JSON- oder DSL-Dokument.",
+                  "en": "Makes the mesh or points of an opened or dropped model file the document's result, or loads a JSON or DSL document."
+                },
+                "reuse": {
+                  "de": "Macht Netz oder Punkte einer geöffneten oder abgelegten Modelldatei zum Ergebnis des Dokuments, oder lädt ein JSON- oder DSL-Dokument.",
+                  "en": "Makes the mesh or points of an opened or dropped model file the document's result, or loads a JSON or DSL document."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
                 ]
               }
             }
@@ -3342,19 +4820,20 @@
           },
           {
             "args": [],
-            "iconId": "mouse-pointer-2",
-            "id": "clearSelection",
+            "category": "selection",
+            "iconId": "maximize-2",
+            "id": "selectAll",
             "inPalette": true,
-            "keys": "escape",
+            "keys": "mod+a",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               },
               "reuse": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               }
             },
             "semantics": {
@@ -3388,19 +4867,20 @@
           },
           {
             "args": [],
-            "iconId": "maximize-2",
-            "id": "selectAll",
+            "category": "selection",
+            "iconId": "mouse-pointer-2",
+            "id": "clearSelection",
             "inPalette": true,
-            "keys": "mod+a",
+            "keys": "escape",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               },
               "reuse": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               }
             },
             "semantics": {
@@ -4466,6 +5946,8 @@
             "dimension": "3d",
             "exportFormats": [],
             "exportStdioKinds": [
+              "stdio.dwg",
+              "stdio.dxf",
               "stdio.gltf",
               "stdio.json",
               "stdio.las",
@@ -4478,6 +5960,8 @@
             "id": "3d.remodeling",
             "importFormats": [],
             "importStdioKinds": [
+              "stdio.dwg",
+              "stdio.dxf",
               "stdio.gltf",
               "stdio.json",
               "stdio.las",
@@ -4782,11 +6266,11 @@
             "kind": "shell",
             "label": {
               "native": {
-                "de": "Frames importieren",
+                "de": "Bilder importieren",
                 "en": "Import Frames"
               },
               "reuse": {
-                "de": "Frames importieren",
+                "de": "Bilder importieren",
                 "en": "Import Frames"
               }
             },
@@ -5027,11 +6511,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Stream hinzufügen",
+                "de": "Datenstrom hinzufügen",
                 "en": "Add Stream"
               },
               "reuse": {
-                "de": "Stream hinzufügen",
+                "de": "Datenstrom hinzufügen",
                 "en": "Add Stream"
               }
             },
@@ -5101,11 +6585,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Stream entfernen",
+                "de": "Datenstrom entfernen",
                 "en": "Remove Stream"
               },
               "reuse": {
-                "de": "Stream entfernen",
+                "de": "Datenstrom entfernen",
                 "en": "Remove Stream"
               }
             },
@@ -5118,6 +6602,188 @@
                 "reuse": {
                   "de": "Entfernt einen Medien-Stream anhand seiner Id samt aller seiner Einzelbilder.",
                   "en": "Removes one media stream by id together with all of its frames."
+                }
+              },
+              "effects": {
+                "destructive": true,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "streamId",
+                "label": {
+                  "native": {
+                    "de": "Stream-Id",
+                    "en": "Stream Id"
+                  },
+                  "reuse": {
+                    "de": "Stream-Id",
+                    "en": "Stream Id"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "assetId",
+                "label": {
+                  "native": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  },
+                  "reuse": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "togglePhoto",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Foto ein- oder ausschließen",
+                "en": "Include or Exclude Photo"
+              },
+              "reuse": {
+                "de": "Foto ein- oder ausschließen",
+                "en": "Include or Exclude Photo"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Lässt ein Foto beim nächsten Lauf aus oder nimmt es wieder auf.",
+                  "en": "Leaves one photo out of the next run, or takes it back in."
+                },
+                "reuse": {
+                  "de": "Lässt ein Foto beim nächsten Lauf aus oder nimmt es wieder auf.",
+                  "en": "Leaves one photo out of the next run, or takes it back in."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "streamId",
+                "label": {
+                  "native": {
+                    "de": "Stream-Id",
+                    "en": "Stream Id"
+                  },
+                  "reuse": {
+                    "de": "Stream-Id",
+                    "en": "Stream Id"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "assetId",
+                "label": {
+                  "native": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  },
+                  "reuse": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "removePhoto",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Foto entfernen",
+                "en": "Remove Photo"
+              },
+              "reuse": {
+                "de": "Foto entfernen",
+                "en": "Remove Photo"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Entfernt ein Foto aus seinem Stream.",
+                  "en": "Removes one photo from its stream."
+                },
+                "reuse": {
+                  "de": "Entfernt ein Foto aus seinem Stream.",
+                  "en": "Removes one photo from its stream."
                 }
               },
               "effects": {
@@ -5193,11 +6859,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Stream-Synchronisation festlegen",
+                "de": "Datenstrom-Synchronisation festlegen",
                 "en": "Set Stream Sync"
               },
               "reuse": {
-                "de": "Stream-Synchronisation festlegen",
+                "de": "Datenstrom-Synchronisation festlegen",
                 "en": "Set Stream Sync"
               }
             },
@@ -5888,11 +7554,11 @@
                 "id": "frameIndex",
                 "label": {
                   "native": {
-                    "de": "Frame-Index",
+                    "de": "Bildnummer",
                     "en": "Frame Index"
                   },
                   "reuse": {
-                    "de": "Frame-Index",
+                    "de": "Bildnummer",
                     "en": "Frame Index"
                   }
                 },
@@ -5996,14 +7662,130 @@
           {
             "args": [
               {
+                "default": "balanced",
+                "id": "preset",
+                "label": {
+                  "native": {
+                    "de": "Voreinstellung",
+                    "en": "Preset"
+                  },
+                  "reuse": {
+                    "de": "Voreinstellung",
+                    "en": "Preset"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Schnelle Vorschau",
+                          "en": "Fast preview"
+                        },
+                        "reuse": {
+                          "de": "Schnelle Vorschau",
+                          "en": "Fast preview"
+                        }
+                      },
+                      "value": "fast"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Ausgewogen",
+                          "en": "Balanced"
+                        },
+                        "reuse": {
+                          "de": "Ausgewogen",
+                          "en": "Balanced"
+                        }
+                      },
+                      "value": "balanced"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Detailliert",
+                          "en": "Detailed"
+                        },
+                        "reuse": {
+                          "de": "Detailliert",
+                          "en": "Detailed"
+                        }
+                      },
+                      "value": "detailed"
+                    }
+                  ]
+                }
+              }
+            ],
+            "category": "settings",
+            "iconId": "sparkles",
+            "id": "applyPreset",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Voreinstellung anwenden",
+                "en": "Apply Preset"
+              },
+              "reuse": {
+                "de": "Voreinstellung anwenden",
+                "en": "Apply Preset"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Setzt mehrere Parameter auf einmal für eine schnelle Vorschau, ein ausgewogenes oder ein detailliertes Ergebnis; ein Rückgängig stellt sie wieder her.",
+                  "en": "Sets several parameters at once for a fast preview, a balanced or a detailed result; one undo restores them."
+                },
+                "reuse": {
+                  "de": "Setzt mehrere Parameter auf einmal für eine schnelle Vorschau, ein ausgewogenes oder ein detailliertes Ergebnis; ein Rückgängig stellt sie wieder her.",
+                  "en": "Sets several parameters at once for a fast preview, a balanced or a detailed result; one undo restores them."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
                 "id": "frameSampleStride",
                 "label": {
                   "native": {
-                    "de": "Frame-Abtastschrittweite",
+                    "de": "Jedes n-te Bild",
                     "en": "Frame Sample Stride"
                   },
                   "reuse": {
-                    "de": "Frame-Abtastschrittweite",
+                    "de": "Jedes n-te Bild",
                     "en": "Frame Sample Stride"
                   }
                 },
@@ -6020,11 +7802,11 @@
                 "id": "maxFrames",
                 "label": {
                   "native": {
-                    "de": "Max. Frames",
+                    "de": "Max. Bilder",
                     "en": "Max Frames"
                   },
                   "reuse": {
-                    "de": "Max. Frames",
+                    "de": "Max. Bilder",
                     "en": "Max Frames"
                   }
                 },
@@ -6041,11 +7823,11 @@
                 "id": "downscaleLongEdgePx",
                 "label": {
                   "native": {
-                    "de": "Verkleinerung lange Kante (px)",
+                    "de": "Längste Kante (px)",
                     "en": "Downscale Long Edge (px)"
                   },
                   "reuse": {
-                    "de": "Verkleinerung lange Kante (px)",
+                    "de": "Längste Kante (px)",
                     "en": "Downscale Long Edge (px)"
                   }
                 },
@@ -6378,11 +8160,11 @@
                 "id": "maxPairsPerFrame",
                 "label": {
                   "native": {
-                    "de": "Max. Paare pro Frame",
+                    "de": "Max. Paare je Bild",
                     "en": "Max Pairs Per Frame"
                   },
                   "reuse": {
-                    "de": "Max. Paare pro Frame",
+                    "de": "Max. Paare je Bild",
                     "en": "Max Pairs Per Frame"
                   }
                 },
@@ -7102,11 +8884,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Mesh-Parameter festlegen",
+                "de": "Netz-Parameter festlegen",
                 "en": "Set Mesh Params"
               },
               "reuse": {
-                "de": "Mesh-Parameter festlegen",
+                "de": "Netz-Parameter festlegen",
                 "en": "Set Mesh Params"
               }
             },
@@ -7413,11 +9195,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Platzhalter-Mesh zurücksetzen",
+                "de": "Platzhalter-Netz zurücksetzen",
                 "en": "Reset Placeholder Mesh"
               },
               "reuse": {
-                "de": "Platzhalter-Mesh zurücksetzen",
+                "de": "Platzhalter-Netz zurücksetzen",
                 "en": "Reset Placeholder Mesh"
               }
             },
@@ -7581,11 +9363,11 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Mesh löschen",
+                "de": "Netz löschen",
                 "en": "Clear Mesh"
               },
               "reuse": {
-                "de": "Mesh löschen",
+                "de": "Netz löschen",
                 "en": "Clear Mesh"
               }
             },
@@ -7798,6 +9580,263 @@
           {
             "args": [],
             "category": "transfer",
+            "iconId": "hard-drive",
+            "id": "importModel",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Modell importieren…",
+                "en": "Import Model…"
+              },
+              "reuse": {
+                "de": "Modell importieren…",
+                "en": "Import Model…"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Öffnet die Dateiauswahl des Hosts für ein 3D-Modell oder ein Remodeling-Dokument.",
+                  "en": "Opens the host's file picker for a 3D model or a remodeling document."
+                },
+                "reuse": {
+                  "de": "Öffnet die Dateiauswahl des Hosts für ein 3D-Modell oder ein Remodeling-Dokument.",
+                  "en": "Opens the host's file picker for a 3D model or a remodeling document."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "glb",
+                "id": "format",
+                "label": {
+                  "native": {
+                    "de": "Format",
+                    "en": "Format"
+                  },
+                  "reuse": {
+                    "de": "Format",
+                    "en": "Format"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "GLB (glTF 2.0)",
+                          "en": "GLB (glTF 2.0)"
+                        },
+                        "reuse": {
+                          "de": "GLB (glTF 2.0)",
+                          "en": "GLB (glTF 2.0)"
+                        }
+                      },
+                      "value": "glb"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "OBJ",
+                          "en": "OBJ"
+                        },
+                        "reuse": {
+                          "de": "OBJ",
+                          "en": "OBJ"
+                        }
+                      },
+                      "value": "obj"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "STL",
+                          "en": "STL"
+                        },
+                        "reuse": {
+                          "de": "STL",
+                          "en": "STL"
+                        }
+                      },
+                      "value": "stl"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "PLY",
+                          "en": "PLY"
+                        },
+                        "reuse": {
+                          "de": "PLY",
+                          "en": "PLY"
+                        }
+                      },
+                      "value": "ply"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "LAS",
+                          "en": "LAS"
+                        },
+                        "reuse": {
+                          "de": "LAS",
+                          "en": "LAS"
+                        }
+                      },
+                      "value": "las"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "DWG",
+                          "en": "DWG"
+                        },
+                        "reuse": {
+                          "de": "DWG",
+                          "en": "DWG"
+                        }
+                      },
+                      "value": "dwg"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "DXF",
+                          "en": "DXF"
+                        },
+                        "reuse": {
+                          "de": "DXF",
+                          "en": "DXF"
+                        }
+                      },
+                      "value": "dxf"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "JSON",
+                          "en": "JSON"
+                        },
+                        "reuse": {
+                          "de": "JSON",
+                          "en": "JSON"
+                        }
+                      },
+                      "value": "json"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "TXT",
+                          "en": "TXT"
+                        },
+                        "reuse": {
+                          "de": "TXT",
+                          "en": "TXT"
+                        }
+                      },
+                      "value": "txt"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "PNG",
+                          "en": "PNG"
+                        },
+                        "reuse": {
+                          "de": "PNG",
+                          "en": "PNG"
+                        }
+                      },
+                      "value": "png"
+                    }
+                  ]
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "code",
+            "id": "exportModel",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Exportieren als…",
+                "en": "Export As…"
+              },
+              "reuse": {
+                "de": "Exportieren als…",
+                "en": "Export As…"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Lädt das Dokument im gewählten Format herunter und nennt, was das Format nicht aufnehmen kann.",
+                  "en": "Downloads the document in the chosen format and names what that format cannot hold."
+                },
+                "reuse": {
+                  "de": "Lädt das Dokument im gewählten Format herunter und nennt, was das Format nicht aufnehmen kann.",
+                  "en": "Downloads the document in the chosen format and names what that format cannot hold."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "transfer",
             "iconId": "code",
             "id": "exportQcReport",
             "inPalette": true,
@@ -7822,6 +9861,400 @@
                 "reuse": {
                   "de": "Schreibt den Qualitätsbericht der Rekonstruktion in eine heruntergeladene Datei remodeling-qc-report.json auf dem Rechner des Nutzers; ohne Bericht geschieht nichts.",
                   "en": "Writes the reconstruction's quality-control report to a downloaded remodeling-qc-report.json file on the user's machine; without a report nothing happens."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "shell.navigate"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "obj",
+                "id": "format",
+                "label": {
+                  "native": {
+                    "de": "Format",
+                    "en": "Format"
+                  },
+                  "reuse": {
+                    "de": "Format",
+                    "en": "Format"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "OBJ mit Material und Textur (zip)",
+                          "en": "OBJ with material and texture (zip)"
+                        },
+                        "reuse": {
+                          "de": "OBJ mit Material und Textur (zip)",
+                          "en": "OBJ with material and texture (zip)"
+                        }
+                      },
+                      "value": "obj"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "STL (binär)",
+                          "en": "STL (binary)"
+                        },
+                        "reuse": {
+                          "de": "STL (binär)",
+                          "en": "STL (binary)"
+                        }
+                      },
+                      "value": "stl"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "PLY-Netz",
+                          "en": "PLY mesh"
+                        },
+                        "reuse": {
+                          "de": "PLY-Netz",
+                          "en": "PLY mesh"
+                        }
+                      },
+                      "value": "ply"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Farbige PLY-Punktwolke",
+                          "en": "PLY coloured point cloud"
+                        },
+                        "reuse": {
+                          "de": "Farbige PLY-Punktwolke",
+                          "en": "PLY coloured point cloud"
+                        }
+                      },
+                      "value": "ply-cloud"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "3MF",
+                          "en": "3MF"
+                        },
+                        "reuse": {
+                          "de": "3MF",
+                          "en": "3MF"
+                        }
+                      },
+                      "value": "3mf"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "GLB mit Textur (binäres glTF)",
+                          "en": "GLB with texture (binary glTF)"
+                        },
+                        "reuse": {
+                          "de": "GLB mit Textur (binäres glTF)",
+                          "en": "GLB with texture (binary glTF)"
+                        }
+                      },
+                      "value": "glb"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "USDZ mit Textur (Ansicht auf Telefonen)",
+                          "en": "USDZ with texture (view on phones)"
+                        },
+                        "reuse": {
+                          "de": "USDZ mit Textur (Ansicht auf Telefonen)",
+                          "en": "USDZ with texture (view on phones)"
+                        }
+                      },
+                      "value": "usdz"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Farbige LAS-Punktwolke (nur Z oben)",
+                          "en": "LAS coloured point cloud (Z up only)"
+                        },
+                        "reuse": {
+                          "de": "Farbige LAS-Punktwolke (nur Z oben)",
+                          "en": "LAS coloured point cloud (Z up only)"
+                        }
+                      },
+                      "value": "las"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Kamerapositionen und dünne Punkte, COLMAP (zip)",
+                          "en": "Camera positions and sparse points, COLMAP (zip)"
+                        },
+                        "reuse": {
+                          "de": "Kamerapositionen und dünne Punkte, COLMAP (zip)",
+                          "en": "Camera positions and sparse points, COLMAP (zip)"
+                        }
+                      },
+                      "value": "colmap"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "auto",
+                "id": "unit",
+                "label": {
+                  "native": {
+                    "de": "Einheit",
+                    "en": "Unit"
+                  },
+                  "reuse": {
+                    "de": "Einheit",
+                    "en": "Unit"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Standard des Formats",
+                          "en": "Format default"
+                        },
+                        "reuse": {
+                          "de": "Standard des Formats",
+                          "en": "Format default"
+                        }
+                      },
+                      "value": "auto"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "m",
+                          "en": "m"
+                        },
+                        "reuse": {
+                          "de": "m",
+                          "en": "m"
+                        }
+                      },
+                      "value": "m"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "cm",
+                          "en": "cm"
+                        },
+                        "reuse": {
+                          "de": "cm",
+                          "en": "cm"
+                        }
+                      },
+                      "value": "cm"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "mm",
+                          "en": "mm"
+                        },
+                        "reuse": {
+                          "de": "mm",
+                          "en": "mm"
+                        }
+                      },
+                      "value": "mm"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "auto",
+                "id": "up",
+                "label": {
+                  "native": {
+                    "de": "Hochachse",
+                    "en": "Up Axis"
+                  },
+                  "reuse": {
+                    "de": "Hochachse",
+                    "en": "Up Axis"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Standard des Formats",
+                          "en": "Format default"
+                        },
+                        "reuse": {
+                          "de": "Standard des Formats",
+                          "en": "Format default"
+                        }
+                      },
+                      "value": "auto"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Z oben",
+                          "en": "Z up"
+                        },
+                        "reuse": {
+                          "de": "Z oben",
+                          "en": "Z up"
+                        }
+                      },
+                      "value": "z"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Y oben",
+                          "en": "Y up"
+                        },
+                        "reuse": {
+                          "de": "Y oben",
+                          "en": "Y up"
+                        }
+                      },
+                      "value": "y"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "original",
+                "id": "texture",
+                "label": {
+                  "native": {
+                    "de": "Texturgröße (OBJ, GLB)",
+                    "en": "Texture Size (OBJ, GLB)"
+                  },
+                  "reuse": {
+                    "de": "Texturgröße (OBJ, GLB)",
+                    "en": "Texture Size (OBJ, GLB)"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Original",
+                          "en": "Original"
+                        },
+                        "reuse": {
+                          "de": "Original",
+                          "en": "Original"
+                        }
+                      },
+                      "value": "original"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "4096",
+                          "en": "4096"
+                        },
+                        "reuse": {
+                          "de": "4096",
+                          "en": "4096"
+                        }
+                      },
+                      "value": "4096"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "2048",
+                          "en": "2048"
+                        },
+                        "reuse": {
+                          "de": "2048",
+                          "en": "2048"
+                        }
+                      },
+                      "value": "2048"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "1024",
+                          "en": "1024"
+                        },
+                        "reuse": {
+                          "de": "1024",
+                          "en": "1024"
+                        }
+                      },
+                      "value": "1024"
+                    }
+                  ]
+                }
+              }
+            ],
+            "category": "transfer",
+            "iconId": "code",
+            "id": "exportMeshFile",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "shell",
+            "label": {
+              "native": {
+                "de": "Netzdatei exportieren",
+                "en": "Export Mesh File"
+              },
+              "reuse": {
+                "de": "Netzdatei exportieren",
+                "en": "Export Mesh File"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Lädt das rekonstruierte Netz als OBJ-Zip, binäre STL-, PLY-Netz-, 3MF-, GLB- oder USDZ-Datei, die Punktwolke als PLY oder LAS (nur Z oben) oder die Kamerapositionen und dünnen Punkte als COLMAP-Zip in der gewählten Einheit, Hochachse und Texturgröße herunter; läuft im Hintergrund und kann abgebrochen werden.",
+                  "en": "Downloads the reconstructed mesh as an OBJ zip, binary STL, PLY mesh, 3MF, GLB or USDZ file, the point cloud as PLY or LAS (Z up only), or the camera positions and sparse points as a COLMAP zip, in the chosen unit, up axis and texture size; runs in the background and can be cancelled."
+                },
+                "reuse": {
+                  "de": "Lädt das rekonstruierte Netz als OBJ-Zip, binäre STL-, PLY-Netz-, 3MF-, GLB- oder USDZ-Datei, die Punktwolke als PLY oder LAS (nur Z oben) oder die Kamerapositionen und dünnen Punkte als COLMAP-Zip in der gewählten Einheit, Hochachse und Texturgröße herunter; läuft im Hintergrund und kann abgebrochen werden.",
+                  "en": "Downloads the reconstructed mesh as an OBJ zip, binary STL, PLY mesh, 3MF, GLB or USDZ file, the point cloud as PLY or LAS (Z up only), or the camera positions and sparse points as a COLMAP zip, in the chosen unit, up axis and texture size; runs in the background and can be cancelled."
                 }
               },
               "effects": {
@@ -8093,34 +10526,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "copy",
-            "id": "copy",
+            "iconId": "scissors",
+            "id": "cut",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+c"
+                "chord": "mod+x"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               },
               "reuse": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 }
               },
               "effects": {
@@ -8150,34 +10583,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "scissors",
-            "id": "cut",
+            "iconId": "copy",
+            "id": "copy",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+x"
+                "chord": "mod+c"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               },
               "reuse": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 }
               },
               "effects": {
@@ -8668,6 +11101,227 @@
             }
           },
           {
+            "code": "remodeling.mesh-file.empty",
+            "label": {
+              "native": {
+                "de": "Noch kein Netz zum Exportieren. Zuerst eine Rekonstruktion starten.",
+                "en": "There is no mesh to export yet. Run a reconstruction first."
+              },
+              "reuse": {
+                "de": "Noch kein Netz zum Exportieren. Zuerst eine Rekonstruktion starten.",
+                "en": "There is no mesh to export yet. Run a reconstruction first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.mesh-file.too-large",
+            "label": {
+              "native": {
+                "de": "Diese Datei wäre größer als ein Download (32 MiB). Die Ziel-Dreiecks- oder Punktzahl senken.",
+                "en": "This file would be larger than one download (32 MiB). Lower the target triangle or point count."
+              },
+              "reuse": {
+                "de": "Diese Datei wäre größer als ein Download (32 MiB). Die Ziel-Dreiecks- oder Punktzahl senken.",
+                "en": "This file would be larger than one download (32 MiB). Lower the target triangle or point count."
+              }
+            }
+          },
+          {
+            "code": "remodeling.mesh-file.texture-too-large",
+            "label": {
+              "native": {
+                "de": "Diese Datei wäre größer als ein Download (32 MiB). Eine kleinere Texturgröße wählen, etwa 2048 oder 1024.",
+                "en": "This file would be larger than one download (32 MiB). Choose a smaller texture size, such as 2048 or 1024."
+              },
+              "reuse": {
+                "de": "Diese Datei wäre größer als ein Download (32 MiB). Eine kleinere Texturgröße wählen, etwa 2048 oder 1024.",
+                "en": "This file would be larger than one download (32 MiB). Choose a smaller texture size, such as 2048 or 1024."
+              }
+            }
+          },
+          {
+            "code": "remodeling.mesh-file.no-cloud",
+            "label": {
+              "native": {
+                "de": "Noch keine Punktwolke zum Exportieren. Zuerst eine Rekonstruktion starten.",
+                "en": "There is no point cloud to export yet. Run a reconstruction first."
+              },
+              "reuse": {
+                "de": "Noch keine Punktwolke zum Exportieren. Zuerst eine Rekonstruktion starten.",
+                "en": "There is no point cloud to export yet. Run a reconstruction first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.mesh-file.texture",
+            "label": {
+              "native": {
+                "de": "Die Textur lässt sich nicht verkleinern. In Originalgröße exportieren.",
+                "en": "The texture cannot be resized. Export it at its original size."
+              },
+              "reuse": {
+                "de": "Die Textur lässt sich nicht verkleinern. In Originalgröße exportieren.",
+                "en": "The texture cannot be resized. Export it at its original size."
+              }
+            }
+          },
+          {
+            "code": "remodeling.mesh-file.options",
+            "label": {
+              "native": {
+                "de": "Diese Dateiart bietet die gewählte Option nicht.",
+                "en": "This file kind does not offer the chosen option."
+              },
+              "reuse": {
+                "de": "Diese Dateiart bietet die gewählte Option nicht.",
+                "en": "This file kind does not offer the chosen option."
+              }
+            }
+          },
+          {
+            "code": "remodeling.faces.none",
+            "label": {
+              "native": {
+                "de": "Keine Fläche ausgewählt. Zuerst Flächen anklicken oder ein Rechteck aufziehen.",
+                "en": "No face is selected. Click faces or draw a rectangle first."
+              },
+              "reuse": {
+                "de": "Keine Fläche ausgewählt. Zuerst Flächen anklicken oder ein Rechteck aufziehen.",
+                "en": "No face is selected. Click faces or draw a rectangle first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.faces.utility",
+            "label": {
+              "native": {
+                "de": "Zuerst im Modellfenster Flächen wählen aktivieren.",
+                "en": "Choose Select faces in the Model window first."
+              },
+              "reuse": {
+                "de": "Zuerst im Modellfenster Flächen wählen aktivieren.",
+                "en": "Choose Select faces in the Model window first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.no-mesh",
+            "label": {
+              "native": {
+                "de": "Punkte werden auf dem Netz gewählt. Zuerst ein Netz rekonstruieren oder importieren.",
+                "en": "Points are picked on the mesh. Reconstruct or import a mesh first."
+              },
+              "reuse": {
+                "de": "Punkte werden auf dem Netz gewählt. Zuerst ein Netz rekonstruieren oder importieren.",
+                "en": "Points are picked on the mesh. Reconstruct or import a mesh first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.no-cloud",
+            "label": {
+              "native": {
+                "de": "Ein Arbeitsbereich braucht eine dünne Punktwolke. Zuerst eine Rekonstruktion starten.",
+                "en": "A region needs a sparse point cloud. Run a reconstruction first."
+              },
+              "reuse": {
+                "de": "Ein Arbeitsbereich braucht eine dünne Punktwolke. Zuerst eine Rekonstruktion starten.",
+                "en": "A region needs a sparse point cloud. Run a reconstruction first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.no-region",
+            "label": {
+              "native": {
+                "de": "Noch kein Arbeitsbereich. Zuerst einen vorschlagen lassen.",
+                "en": "There is no region yet. Propose one first."
+              },
+              "reuse": {
+                "de": "Noch kein Arbeitsbereich. Zuerst einen vorschlagen lassen.",
+                "en": "There is no region yet. Propose one first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.no-ground",
+            "label": {
+              "native": {
+                "de": "Keine Bodenebene gefunden. Stattdessen drei Punkte auf dem Boden wählen.",
+                "en": "No ground plane was found automatically. Pick three points on the ground instead."
+              },
+              "reuse": {
+                "de": "Keine Bodenebene gefunden. Stattdessen drei Punkte auf dem Boden wählen.",
+                "en": "No ground plane was found automatically. Pick three points on the ground instead."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.collinear",
+            "label": {
+              "native": {
+                "de": "Die drei Punkte liegen auf einer Geraden. Bitte neu wählen.",
+                "en": "The three points lie on one line. Pick them again."
+              },
+              "reuse": {
+                "de": "Die drei Punkte liegen auf einer Geraden. Bitte neu wählen.",
+                "en": "The three points lie on one line. Pick them again."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.no-points",
+            "label": {
+              "native": {
+                "de": "Zuerst die zwei Punkte wählen.",
+                "en": "Pick the two points first."
+              },
+              "reuse": {
+                "de": "Zuerst die zwei Punkte wählen.",
+                "en": "Pick the two points first."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.number",
+            "label": {
+              "native": {
+                "de": "Das ist keine Zahl.",
+                "en": "This is not a number."
+              },
+              "reuse": {
+                "de": "Das ist keine Zahl.",
+                "en": "This is not a number."
+              }
+            }
+          },
+          {
+            "code": "remodeling.align.value",
+            "label": {
+              "native": {
+                "de": "Dieser Wert ist hier nicht erlaubt.",
+                "en": "This value is not allowed here."
+              },
+              "reuse": {
+                "de": "Dieser Wert ist hier nicht erlaubt.",
+                "en": "This value is not allowed here."
+              }
+            }
+          },
+          {
+            "code": "remodeling.faces.too-many",
+            "label": {
+              "native": {
+                "de": "Mehr als 131.072 Flächen sind ausgewählt. Einen kleineren Bereich wählen oder das Netz zuerst vereinfachen.",
+                "en": "More than 131,072 faces are selected. Select a smaller area or simplify the mesh first."
+              },
+              "reuse": {
+                "de": "Mehr als 131.072 Flächen sind ausgewählt. Einen kleineren Bereich wählen oder das Netz zuerst vereinfachen.",
+                "en": "More than 131,072 faces are selected. Select a smaller area or simplify the mesh first."
+              }
+            }
+          },
+          {
             "code": "remodeling.retained.extent",
             "label": {
               "native": {
@@ -8825,6 +11479,107 @@
         "keybindings": [
           {
             "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "cancel"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "escape"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "delete"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "delete"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "delete"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "backspace"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "grow"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "shift+g"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "connected"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "l"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "invert"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "mod+i"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "all"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "mod+a"
+          },
+          {
+            "action": {
+              "action": "faceSelection",
+              "args": {
+                "verb": "clear"
+              },
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "alt+a"
+          },
+          {
+            "action": {
+              "action": "previousCamera",
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "["
+          },
+          {
+            "action": {
+              "action": "nextCamera",
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "]"
+          },
+          {
+            "action": {
+              "action": "viewCamera",
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "shift+c"
+          },
+          {
+            "action": {
               "action": "undo",
               "controllerId": "s.remodel.remodeling@1/*#editor"
             },
@@ -8846,13 +11601,6 @@
           },
           {
             "action": {
-              "action": "copy",
-              "controllerId": "s.remodel.remodeling@1/*#editor"
-            },
-            "keys": "mod+c"
-          },
-          {
-            "action": {
               "action": "cut",
               "controllerId": "s.remodel.remodeling@1/*#editor"
             },
@@ -8860,24 +11608,17 @@
           },
           {
             "action": {
+              "action": "copy",
+              "controllerId": "s.remodel.remodeling@1/*#editor"
+            },
+            "keys": "mod+c"
+          },
+          {
+            "action": {
               "action": "paste",
               "controllerId": "s.remodel.remodeling@1/*#editor"
             },
             "keys": "mod+v"
-          },
-          {
-            "action": {
-              "action": "clearSelection",
-              "controllerId": "s.remodel.remodeling@1/*#editor"
-            },
-            "keys": "escape"
-          },
-          {
-            "action": {
-              "action": "selectAll",
-              "controllerId": "s.remodel.remodeling@1/*#editor"
-            },
-            "keys": "mod+a"
           },
           {
             "action": {
@@ -9026,7 +11767,8 @@
               }
             },
             "tools": [
-              "reconstruction"
+              "reconstruction",
+              "meshEdit"
             ]
           },
           {
@@ -9053,7 +11795,16 @@
           {
             "iconId": "camera",
             "id": "remodeling-capture",
-            "label": "Capture",
+            "label": {
+              "native": {
+                "de": "Aufnahme",
+                "en": "Capture"
+              },
+              "reuse": {
+                "de": "Aufnahme",
+                "en": "Capture"
+              }
+            },
             "layout": {
               "root": {
                 "axis": "horizontal",
@@ -9089,7 +11840,16 @@
           {
             "iconId": "table-2",
             "id": "remodeling-analyze",
-            "label": "Analyze",
+            "label": {
+              "native": {
+                "de": "Analyse",
+                "en": "Analyze"
+              },
+              "reuse": {
+                "de": "Analyse",
+                "en": "Analyze"
+              }
+            },
             "layout": {
               "root": {
                 "axis": "horizontal",
@@ -9201,6 +11961,44 @@
             }
           },
           {
+            "bodyKey": "remodeling.play.mesh",
+            "children": [],
+            "group": "details",
+            "kind": {
+              "id": "remodeling.mesh",
+              "kind": "app"
+            },
+            "label": {
+              "native": {
+                "de": "Netz",
+                "en": "Mesh"
+              },
+              "reuse": {
+                "de": "Netz",
+                "en": "Mesh"
+              }
+            }
+          },
+          {
+            "bodyKey": "remodeling.play.align",
+            "children": [],
+            "group": "details",
+            "kind": {
+              "id": "remodeling.align",
+              "kind": "app"
+            },
+            "label": {
+              "native": {
+                "de": "Ausrichten und Bereich",
+                "en": "Align and region"
+              },
+              "reuse": {
+                "de": "Ausrichten und Bereich",
+                "en": "Align and region"
+              }
+            }
+          },
+          {
             "bodyKey": "remodeling.play.parameters",
             "children": [],
             "group": "details",
@@ -9273,6 +12071,25 @@
               "reuse": {
                 "de": "Qualität",
                 "en": "Quality"
+              }
+            }
+          },
+          {
+            "bodyKey": "remodeling.play.export",
+            "children": [],
+            "group": "workbench",
+            "kind": {
+              "id": "remodeling.export",
+              "kind": "app"
+            },
+            "label": {
+              "native": {
+                "de": "Export",
+                "en": "Export"
+              },
+              "reuse": {
+                "de": "Export",
+                "en": "Export"
               }
             }
           },
@@ -9437,8 +12254,35 @@
                       "en": "Dense points"
                     }
                   }
+                },
+                {
+                  "id": "elapsedSeconds",
+                  "label": {
+                    "native": {
+                      "de": "Vergangene Sekunden",
+                      "en": "Seconds elapsed"
+                    },
+                    "reuse": {
+                      "de": "Vergangene Sekunden",
+                      "en": "Seconds elapsed"
+                    }
+                  }
+                },
+                {
+                  "id": "percent",
+                  "label": {
+                    "native": {
+                      "de": "Prozent erledigt",
+                      "en": "Percent done"
+                    },
+                    "reuse": {
+                      "de": "Prozent erledigt",
+                      "en": "Percent done"
+                    }
+                  }
                 }
               ],
+              "finalization": "automatic",
               "mutating": true,
               "reasons": [
                 {
@@ -9506,12 +12350,12 @@
                   "id": "featuresExtracted",
                   "template": {
                     "native": {
-                      "de": "Schlüsselpunkte gefunden[ in Bild {0}: {1}]",
-                      "en": "Keypoints extracted[ from frame {0}: {1}]"
+                      "de": "Details gefunden[ in Bild {0}: {1}]",
+                      "en": "Details found[ in picture {0}: {1}]"
                     },
                     "reuse": {
-                      "de": "Schlüsselpunkte gefunden[ in Bild {0}: {1}]",
-                      "en": "Keypoints extracted[ from frame {0}: {1}]"
+                      "de": "Details gefunden[ in Bild {0}: {1}]",
+                      "en": "Details found[ in picture {0}: {1}]"
                     }
                   },
                   "verdict": "success"
@@ -9536,12 +12380,12 @@
                   "id": "matchAmbiguous",
                   "template": {
                     "native": {
-                      "de": "Zuordnung[ zwischen Bild {0} und {1}] durch den Verhältnistest verworfen",
-                      "en": "Match[ between frames {0} and {1}] rejected by the ratio test"
+                      "de": "Zuordnung[ zwischen Bild {0} und {1}] als mehrdeutig verworfen",
+                      "en": "Match[ between frames {0} and {1}] dropped as ambiguous"
                     },
                     "reuse": {
-                      "de": "Zuordnung[ zwischen Bild {0} und {1}] durch den Verhältnistest verworfen",
-                      "en": "Match[ between frames {0} and {1}] rejected by the ratio test"
+                      "de": "Zuordnung[ zwischen Bild {0} und {1}] als mehrdeutig verworfen",
+                      "en": "Match[ between frames {0} and {1}] dropped as ambiguous"
                     }
                   },
                   "verdict": "warning"
@@ -9551,12 +12395,12 @@
                   "id": "matchAsymmetric",
                   "template": {
                     "native": {
-                      "de": "Zuordnung[ zwischen Bild {0} und {1}] durch die Kreuzprüfung verworfen",
-                      "en": "Match[ between frames {0} and {1}] rejected by the cross check"
+                      "de": "Zuordnung[ zwischen Bild {0} und {1}] als einseitig verworfen",
+                      "en": "Match[ between frames {0} and {1}] dropped as one-sided"
                     },
                     "reuse": {
-                      "de": "Zuordnung[ zwischen Bild {0} und {1}] durch die Kreuzprüfung verworfen",
-                      "en": "Match[ between frames {0} and {1}] rejected by the cross check"
+                      "de": "Zuordnung[ zwischen Bild {0} und {1}] als einseitig verworfen",
+                      "en": "Match[ between frames {0} and {1}] dropped as one-sided"
                     }
                   },
                   "verdict": "danger"
@@ -9581,12 +12425,12 @@
                   "id": "tracksBuilt",
                   "template": {
                     "native": {
-                      "de": "{0} Merkmalsspuren gebildet",
-                      "en": "{0} feature tracks built"
+                      "de": "{0} Details über mehrere Bilder verfolgt",
+                      "en": "{0} details followed across pictures"
                     },
                     "reuse": {
-                      "de": "{0} Merkmalsspuren gebildet",
-                      "en": "{0} feature tracks built"
+                      "de": "{0} Details über mehrere Bilder verfolgt",
+                      "en": "{0} details followed across pictures"
                     }
                   },
                   "verdict": "success"
@@ -9626,12 +12470,12 @@
                   "id": "pointsTriangulated",
                   "template": {
                     "native": {
-                      "de": "Punkte trianguliert[: {0}]",
-                      "en": "Points triangulated[: {0}]"
+                      "de": "Punkte bestimmt[: {0}]",
+                      "en": "Points located[: {0}]"
                     },
                     "reuse": {
-                      "de": "Punkte trianguliert[: {0}]",
-                      "en": "Points triangulated[: {0}]"
+                      "de": "Punkte bestimmt[: {0}]",
+                      "en": "Points located[: {0}]"
                     }
                   },
                   "verdict": "success"
@@ -9641,12 +12485,12 @@
                   "id": "pointsPruned",
                   "template": {
                     "native": {
-                      "de": "Punkte wegen ihres Reprojektionsfehlers entfernt[: {0}]",
-                      "en": "Points pruned by their reprojection error[: {0}]"
+                      "de": "Ungenaue Punkte entfernt[: {0}]",
+                      "en": "Inaccurate points removed[: {0}]"
                     },
                     "reuse": {
-                      "de": "Punkte wegen ihres Reprojektionsfehlers entfernt[: {0}]",
-                      "en": "Points pruned by their reprojection error[: {0}]"
+                      "de": "Ungenaue Punkte entfernt[: {0}]",
+                      "en": "Inaccurate points removed[: {0}]"
                     }
                   },
                   "verdict": "danger"
@@ -9671,12 +12515,12 @@
                   "id": "denseCloudFused",
                   "template": {
                     "native": {
-                      "de": "Dichte Punkte fusioniert[: {0}]",
-                      "en": "Dense points fused[: {0}]"
+                      "de": "Oberflächenpunkte zusammengefügt[: {0}]",
+                      "en": "Surface points combined[: {0}]"
                     },
                     "reuse": {
-                      "de": "Dichte Punkte fusioniert[: {0}]",
-                      "en": "Dense points fused[: {0}]"
+                      "de": "Oberflächenpunkte zusammengefügt[: {0}]",
+                      "en": "Surface points combined[: {0}]"
                     }
                   },
                   "verdict": "success"
@@ -9746,12 +12590,12 @@
                   "id": "contentPrepared",
                   "template": {
                     "native": {
-                      "de": "Inhalt aus {0} Blättern ({1} Bytes) vorbereitet",
-                      "en": "Content of {0} leaves ({1} bytes) prepared"
+                      "de": "Ergebnisdaten vorbereitet ({0} Teile, {1} Bytes)",
+                      "en": "Result data prepared ({0} parts, {1} bytes)"
                     },
                     "reuse": {
-                      "de": "Inhalt aus {0} Blättern ({1} Bytes) vorbereitet",
-                      "en": "Content of {0} leaves ({1} bytes) prepared"
+                      "de": "Ergebnisdaten vorbereitet ({0} Teile, {1} Bytes)",
+                      "en": "Result data prepared ({0} parts, {1} bytes)"
                     }
                   },
                   "verdict": "success"
@@ -9761,12 +12605,12 @@
                   "id": "resultReady",
                   "template": {
                     "native": {
-                      "de": "Ergebnis bereit: {0} vorläufige Änderungen",
-                      "en": "Result ready: {0} provisional changes"
+                      "de": "Ergebnis bereit: {0} Änderungen",
+                      "en": "Result ready: {0} changes"
                     },
                     "reuse": {
-                      "de": "Ergebnis bereit: {0} vorläufige Änderungen",
-                      "en": "Result ready: {0} provisional changes"
+                      "de": "Ergebnis bereit: {0} Änderungen",
+                      "en": "Result ready: {0} changes"
                     }
                   },
                   "verdict": "success"
@@ -9851,12 +12695,12 @@
                   "id": "pairGeometryRejected",
                   "template": {
                     "native": {
-                      "de": "Bilder {0} und {1}: {2} Zuordnungen ohne epipolare Konsistenz verworfen",
-                      "en": "Frames {0} and {1}: {2} matches inconsistent with the pair's epipolar geometry dropped"
+                      "de": "Bilder {0} und {1}: {2} unpassende Zuordnungen verworfen",
+                      "en": "Pictures {0} and {1}: {2} matches that do not fit together dropped"
                     },
                     "reuse": {
-                      "de": "Bilder {0} und {1}: {2} Zuordnungen ohne epipolare Konsistenz verworfen",
-                      "en": "Frames {0} and {1}: {2} matches inconsistent with the pair's epipolar geometry dropped"
+                      "de": "Bilder {0} und {1}: {2} unpassende Zuordnungen verworfen",
+                      "en": "Pictures {0} and {1}: {2} matches that do not fit together dropped"
                     }
                   },
                   "verdict": "warning"
@@ -9926,12 +12770,12 @@
                   "id": "surfaceLattice",
                   "template": {
                     "native": {
-                      "de": "Oberflächengitter mit {0} Voxeln quer über das Objekt (verlangte Voxelgröße: {1} quer)",
-                      "en": "Surface lattice of {0} voxels across the object (voxel size asked for: {1} across)"
+                      "de": "Oberflächendetail: {0} Schritte quer über das Objekt (verlangt: {1})",
+                      "en": "Surface detail: {0} steps across the object (asked for: {1})"
                     },
                     "reuse": {
-                      "de": "Oberflächengitter mit {0} Voxeln quer über das Objekt (verlangte Voxelgröße: {1} quer)",
-                      "en": "Surface lattice of {0} voxels across the object (voxel size asked for: {1} across)"
+                      "de": "Oberflächendetail: {0} Schritte quer über das Objekt (verlangt: {1})",
+                      "en": "Surface detail: {0} steps across the object (asked for: {1})"
                     }
                   },
                   "verdict": "success"
@@ -10046,12 +12890,12 @@
                   "id": "bundleIteration",
                   "template": {
                     "native": {
-                      "de": "Bündelausgleich Durchgang {0}, Iteration {1}: Reprojektionsfehler {2} px",
-                      "en": "Bundle adjustment pass {0}, iteration {1}: reprojection error {2} px"
+                      "de": "Kamerapositionen verfeinert, Durchgang {0}, Runde {1}: mittlerer Fehler {2} px",
+                      "en": "Camera positions refined, pass {0}, round {1}: average error {2} px"
                     },
                     "reuse": {
-                      "de": "Bündelausgleich Durchgang {0}, Iteration {1}: Reprojektionsfehler {2} px",
-                      "en": "Bundle adjustment pass {0}, iteration {1}: reprojection error {2} px"
+                      "de": "Kamerapositionen verfeinert, Durchgang {0}, Runde {1}: mittlerer Fehler {2} px",
+                      "en": "Camera positions refined, pass {0}, round {1}: average error {2} px"
                     }
                   },
                   "verdict": "success"
@@ -10175,6 +13019,21 @@
                     }
                   },
                   "verdict": "danger"
+                },
+                {
+                  "code": 49,
+                  "id": "memoryCeiling",
+                  "template": {
+                    "native": {
+                      "de": "Angehalten: {0} von {1} MB Arbeitsspeicher sind belegt, zu viel zum Weiterrechnen. Nichts wurde geändert. Die Seite neu laden, dann weniger Fotos oder eine kleinere Bildgröße verwenden.",
+                      "en": "Stopped: {0} of {1} MB of memory are in use, too much to go on. Nothing was changed. Reload the page, then use fewer photos or a smaller image size."
+                    },
+                    "reuse": {
+                      "de": "Angehalten: {0} von {1} MB Arbeitsspeicher sind belegt, zu viel zum Weiterrechnen. Nichts wurde geändert. Die Seite neu laden, dann weniger Fotos oder eine kleinere Bildgröße verwenden.",
+                      "en": "Stopped: {0} of {1} MB of memory are in use, too much to go on. Nothing was changed. Reload the page, then use fewer photos or a smaller image size."
+                    }
+                  },
+                  "verdict": "danger"
                 }
               ],
               "rebase": "revalidate",
@@ -10222,12 +13081,12 @@
                   "id": "ingest",
                   "label": {
                     "native": {
-                      "de": "Bilder werden eingelesen",
-                      "en": "Ingesting frames"
+                      "de": "Bilder werden gelesen",
+                      "en": "Reading your pictures"
                     },
                     "reuse": {
-                      "de": "Bilder werden eingelesen",
-                      "en": "Ingesting frames"
+                      "de": "Bilder werden gelesen",
+                      "en": "Reading your pictures"
                     }
                   }
                 },
@@ -10235,12 +13094,12 @@
                   "id": "features",
                   "label": {
                     "native": {
-                      "de": "Merkmale werden extrahiert",
-                      "en": "Extracting features"
+                      "de": "Details in den Bildern werden gesucht",
+                      "en": "Finding details in the pictures"
                     },
                     "reuse": {
-                      "de": "Merkmale werden extrahiert",
-                      "en": "Extracting features"
+                      "de": "Details in den Bildern werden gesucht",
+                      "en": "Finding details in the pictures"
                     }
                   }
                 },
@@ -10248,12 +13107,12 @@
                   "id": "matching",
                   "label": {
                     "native": {
-                      "de": "Merkmale werden zugeordnet",
-                      "en": "Matching features"
+                      "de": "Bilder werden verglichen",
+                      "en": "Comparing the pictures"
                     },
                     "reuse": {
-                      "de": "Merkmale werden zugeordnet",
-                      "en": "Matching features"
+                      "de": "Bilder werden verglichen",
+                      "en": "Comparing the pictures"
                     }
                   }
                 },
@@ -10261,12 +13120,12 @@
                   "id": "poses",
                   "label": {
                     "native": {
-                      "de": "Kameraposen werden geschätzt",
-                      "en": "Estimating camera poses"
+                      "de": "Kameras werden eingeordnet",
+                      "en": "Placing the cameras"
                     },
                     "reuse": {
-                      "de": "Kameraposen werden geschätzt",
-                      "en": "Estimating camera poses"
+                      "de": "Kameras werden eingeordnet",
+                      "en": "Placing the cameras"
                     }
                   }
                 },
@@ -10274,12 +13133,12 @@
                   "id": "bundle",
                   "label": {
                     "native": {
-                      "de": "Bündelausgleich",
-                      "en": "Bundle adjusting"
+                      "de": "Kamerapositionen werden verfeinert",
+                      "en": "Refining the camera positions"
                     },
                     "reuse": {
-                      "de": "Bündelausgleich",
-                      "en": "Bundle adjusting"
+                      "de": "Kamerapositionen werden verfeinert",
+                      "en": "Refining the camera positions"
                     }
                   }
                 },
@@ -10300,12 +13159,12 @@
                   "id": "dense",
                   "label": {
                     "native": {
-                      "de": "Dichtes Stereo",
-                      "en": "Dense stereo"
+                      "de": "Tiefe wird gemessen",
+                      "en": "Measuring depth"
                     },
                     "reuse": {
-                      "de": "Dichtes Stereo",
-                      "en": "Dense stereo"
+                      "de": "Tiefe wird gemessen",
+                      "en": "Measuring depth"
                     }
                   }
                 },
@@ -10313,12 +13172,12 @@
                   "id": "fusion",
                   "label": {
                     "native": {
-                      "de": "Volumen wird fusioniert",
-                      "en": "Fusing the volume"
+                      "de": "Tiefen werden zusammengefügt",
+                      "en": "Combining the depth"
                     },
                     "reuse": {
-                      "de": "Volumen wird fusioniert",
-                      "en": "Fusing the volume"
+                      "de": "Tiefen werden zusammengefügt",
+                      "en": "Combining the depth"
                     }
                   }
                 },
@@ -10326,12 +13185,12 @@
                   "id": "surface",
                   "label": {
                     "native": {
-                      "de": "Oberfläche wird extrahiert",
-                      "en": "Extracting the surface"
+                      "de": "Oberfläche wird aufgebaut",
+                      "en": "Building the surface"
                     },
                     "reuse": {
-                      "de": "Oberfläche wird extrahiert",
-                      "en": "Extracting the surface"
+                      "de": "Oberfläche wird aufgebaut",
+                      "en": "Building the surface"
                     }
                   }
                 },
@@ -10339,12 +13198,12 @@
                   "id": "texturing",
                   "label": {
                     "native": {
-                      "de": "Texturierung",
-                      "en": "Texturing"
+                      "de": "Oberfläche wird eingefärbt",
+                      "en": "Colouring the surface"
                     },
                     "reuse": {
-                      "de": "Texturierung",
-                      "en": "Texturing"
+                      "de": "Oberfläche wird eingefärbt",
+                      "en": "Colouring the surface"
                     }
                   }
                 },
@@ -10352,16 +13211,17 @@
                   "id": "products",
                   "label": {
                     "native": {
-                      "de": "Ergebnis wird vorbereitet",
-                      "en": "Preparing the result"
+                      "de": "Ergebnis wird gespeichert",
+                      "en": "Saving the result"
                     },
                     "reuse": {
-                      "de": "Ergebnis wird vorbereitet",
-                      "en": "Preparing the result"
+                      "de": "Ergebnis wird gespeichert",
+                      "en": "Saving the result"
                     }
                   }
                 }
               ],
+              "surface": "windows",
               "trace": "instance3d",
               "unit": {
                 "native": {
@@ -10376,6 +13236,359 @@
               "windows": [
                 "remodeling-main",
                 "remodeling-frames"
+              ]
+            }
+          },
+          {
+            "iconId": "remodeling-app",
+            "id": "meshEdit",
+            "label": {
+              "native": {
+                "de": "Netzbearbeitung",
+                "en": "Mesh editing"
+              },
+              "reuse": {
+                "de": "Netzbearbeitung",
+                "en": "Mesh editing"
+              }
+            },
+            "run": {
+              "counters": [
+                {
+                  "id": "trianglesBefore",
+                  "label": {
+                    "native": {
+                      "de": "Dreiecke vorher",
+                      "en": "Triangles before"
+                    },
+                    "reuse": {
+                      "de": "Dreiecke vorher",
+                      "en": "Triangles before"
+                    }
+                  }
+                },
+                {
+                  "id": "trianglesAfter",
+                  "label": {
+                    "native": {
+                      "de": "Dreiecke nachher",
+                      "en": "Triangles after"
+                    },
+                    "reuse": {
+                      "de": "Dreiecke nachher",
+                      "en": "Triangles after"
+                    }
+                  }
+                },
+                {
+                  "id": "holesFilled",
+                  "label": {
+                    "native": {
+                      "de": "Geschlossene Löcher",
+                      "en": "Holes filled"
+                    },
+                    "reuse": {
+                      "de": "Geschlossene Löcher",
+                      "en": "Holes filled"
+                    }
+                  }
+                },
+                {
+                  "id": "holesSkipped",
+                  "label": {
+                    "native": {
+                      "de": "Offen gelassene Löcher",
+                      "en": "Holes left open"
+                    },
+                    "reuse": {
+                      "de": "Offen gelassene Löcher",
+                      "en": "Holes left open"
+                    }
+                  }
+                },
+                {
+                  "id": "componentsRemoved",
+                  "label": {
+                    "native": {
+                      "de": "Entfernte Teile",
+                      "en": "Parts removed"
+                    },
+                    "reuse": {
+                      "de": "Entfernte Teile",
+                      "en": "Parts removed"
+                    }
+                  }
+                }
+              ],
+              "mutating": true,
+              "reasons": [
+                {
+                  "code": 0,
+                  "id": "meshLoaded",
+                  "template": {
+                    "native": {
+                      "de": "Netz mit {0} Eckpunkten und {1} Dreiecken gelesen",
+                      "en": "Mesh with {0} vertices and {1} triangles read"
+                    },
+                    "reuse": {
+                      "de": "Netz mit {0} Eckpunkten und {1} Dreiecken gelesen",
+                      "en": "Mesh with {0} vertices and {1} triangles read"
+                    }
+                  },
+                  "verdict": "success"
+                },
+                {
+                  "code": 1,
+                  "id": "edited",
+                  "template": {
+                    "native": {
+                      "de": "Bearbeitetes Netz hat {0} Eckpunkte und {1} Dreiecke",
+                      "en": "Edited mesh has {0} vertices and {1} triangles"
+                    },
+                    "reuse": {
+                      "de": "Bearbeitetes Netz hat {0} Eckpunkte und {1} Dreiecke",
+                      "en": "Edited mesh has {0} vertices and {1} triangles"
+                    }
+                  },
+                  "verdict": "success"
+                },
+                {
+                  "code": 2,
+                  "id": "holesSkipped",
+                  "template": {
+                    "native": {
+                      "de": "{0} Öffnungen blieben offen (zu groß oder ein einzelnes Dreieck)",
+                      "en": "{0} openings were left open (too large, or a lone triangle)"
+                    },
+                    "reuse": {
+                      "de": "{0} Öffnungen blieben offen (zu groß oder ein einzelnes Dreieck)",
+                      "en": "{0} openings were left open (too large, or a lone triangle)"
+                    }
+                  },
+                  "verdict": "warning"
+                },
+                {
+                  "code": 3,
+                  "id": "unchanged",
+                  "template": {
+                    "native": {
+                      "de": "Mit diesen Einstellungen hat sich nichts geändert",
+                      "en": "Nothing changed with these settings"
+                    },
+                    "reuse": {
+                      "de": "Mit diesen Einstellungen hat sich nichts geändert",
+                      "en": "Nothing changed with these settings"
+                    }
+                  },
+                  "verdict": "warning"
+                },
+                {
+                  "code": 4,
+                  "id": "noMesh",
+                  "template": {
+                    "native": {
+                      "de": "Es gibt kein Netz zum Bearbeiten. Zuerst rekonstruieren oder ein Netz importieren.",
+                      "en": "There is no mesh to edit. Run a reconstruction or import a mesh first."
+                    },
+                    "reuse": {
+                      "de": "Es gibt kein Netz zum Bearbeiten. Zuerst rekonstruieren oder ein Netz importieren.",
+                      "en": "There is no mesh to edit. Run a reconstruction or import a mesh first."
+                    }
+                  },
+                  "verdict": "danger"
+                },
+                {
+                  "code": 5,
+                  "id": "meshUnreadable",
+                  "template": {
+                    "native": {
+                      "de": "Das gespeicherte Netz konnte nicht gelesen werden",
+                      "en": "The stored mesh could not be read"
+                    },
+                    "reuse": {
+                      "de": "Das gespeicherte Netz konnte nicht gelesen werden",
+                      "en": "The stored mesh could not be read"
+                    }
+                  },
+                  "verdict": "danger"
+                },
+                {
+                  "code": 6,
+                  "id": "invalidSettings",
+                  "template": {
+                    "native": {
+                      "de": "Diese Einstellungen der Netzbearbeitung sind ungültig",
+                      "en": "These mesh edit settings are not valid"
+                    },
+                    "reuse": {
+                      "de": "Diese Einstellungen der Netzbearbeitung sind ungültig",
+                      "en": "These mesh edit settings are not valid"
+                    }
+                  },
+                  "verdict": "danger"
+                },
+                {
+                  "code": 7,
+                  "id": "nothingLeft",
+                  "template": {
+                    "native": {
+                      "de": "Die Bearbeitung würde alle Dreiecke entfernen; das Netz bleibt erhalten",
+                      "en": "The edit would remove every triangle; the mesh was kept"
+                    },
+                    "reuse": {
+                      "de": "Die Bearbeitung würde alle Dreiecke entfernen; das Netz bleibt erhalten",
+                      "en": "The edit would remove every triangle; the mesh was kept"
+                    }
+                  },
+                  "verdict": "danger"
+                },
+                {
+                  "code": 8,
+                  "id": "meshNotStored",
+                  "template": {
+                    "native": {
+                      "de": "Das bearbeitete Netz ist zu groß zum Speichern",
+                      "en": "The edited mesh is too large to store"
+                    },
+                    "reuse": {
+                      "de": "Das bearbeitete Netz ist zu groß zum Speichern",
+                      "en": "The edited mesh is too large to store"
+                    }
+                  },
+                  "verdict": "danger"
+                },
+                {
+                  "code": 9,
+                  "id": "resultReady",
+                  "template": {
+                    "native": {
+                      "de": "Vorschau bereit; zum Behalten abschließen",
+                      "en": "Preview ready; finalize to keep it"
+                    },
+                    "reuse": {
+                      "de": "Vorschau bereit; zum Behalten abschließen",
+                      "en": "Preview ready; finalize to keep it"
+                    }
+                  },
+                  "verdict": "success"
+                },
+                {
+                  "code": 10,
+                  "id": "inputsChanged",
+                  "template": {
+                    "native": {
+                      "de": "Das Netz hat sich seit dem Start geändert; die Bearbeitung wurde zurückgezogen",
+                      "en": "The mesh changed since the run started; the edit was withdrawn"
+                    },
+                    "reuse": {
+                      "de": "Das Netz hat sich seit dem Start geändert; die Bearbeitung wurde zurückgezogen",
+                      "en": "The mesh changed since the run started; the edit was withdrawn"
+                    }
+                  },
+                  "verdict": "danger"
+                }
+              ],
+              "rebase": "revalidate",
+              "receiving": {
+                "history": {
+                  "fileBytes": 67108864,
+                  "frameBodyBytes": 1048576,
+                  "maximumBinaryBytes": 1048576,
+                  "maximumFields": 128,
+                  "maximumJsonAllocationBytes": 8388608,
+                  "maximumJsonBytes": 1048576,
+                  "maximumJsonDepth": 64,
+                  "maximumJsonItems": 65536,
+                  "maximumTextBytes": 1048576,
+                  "records": 8192
+                },
+                "recordBody": {
+                  "maximumCursorAllocationBytes": 16777216,
+                  "maximumDepth": 64,
+                  "maximumFileBytes": 1048576,
+                  "maximumItems": 1048576,
+                  "maximumSegmentBytes": 1048576,
+                  "maximumSymbolScalars": 1048576,
+                  "maximumSymbolUtf8Bytes": 1048576,
+                  "maximumSymbols": 16384,
+                  "maximumTotalAllocationBytes": 67108864
+                },
+                "tick": {
+                  "maximumCursorAllocationBytes": 4194304,
+                  "maximumDepth": 64,
+                  "maximumFileBytes": 262144,
+                  "maximumItems": 262144,
+                  "maximumSegmentBytes": 262144,
+                  "maximumSymbolScalars": 262144,
+                  "maximumSymbolUtf8Bytes": 262144,
+                  "maximumSymbols": 4096,
+                  "maximumTotalAllocationBytes": 16777216
+                }
+              },
+              "reconfigure": "restart",
+              "revalidateJob": "remodeling.mesh-edit.revalidate",
+              "runJob": "remodeling.mesh-edit.run",
+              "settings": {
+                "windowConfig": {
+                  "remodeling-main": [
+                    "/meshEdit"
+                  ]
+                }
+              },
+              "stages": [
+                {
+                  "id": "load",
+                  "label": {
+                    "native": {
+                      "de": "Netz wird gelesen",
+                      "en": "Reading the mesh"
+                    },
+                    "reuse": {
+                      "de": "Netz wird gelesen",
+                      "en": "Reading the mesh"
+                    }
+                  }
+                },
+                {
+                  "id": "edit",
+                  "label": {
+                    "native": {
+                      "de": "Netz wird bearbeitet",
+                      "en": "Editing the mesh"
+                    },
+                    "reuse": {
+                      "de": "Netz wird bearbeitet",
+                      "en": "Editing the mesh"
+                    }
+                  }
+                },
+                {
+                  "id": "store",
+                  "label": {
+                    "native": {
+                      "de": "Ergebnis wird vorbereitet",
+                      "en": "Preparing the result"
+                    },
+                    "reuse": {
+                      "de": "Ergebnis wird vorbereitet",
+                      "en": "Preparing the result"
+                    }
+                  }
+                }
+              ],
+              "trace": "none",
+              "unit": {
+                "native": {
+                  "de": "Schritte",
+                  "en": "steps"
+                },
+                "reuse": {
+                  "de": "Schritte",
+                  "en": "steps"
+                }
+              },
+              "windows": [
+                "remodeling-main"
               ]
             }
           }
@@ -10395,6 +13608,38 @@
               "reuse": {
                 "de": "Auswählen",
                 "en": "Select"
+              }
+            }
+          },
+          {
+            "allowsActionsWhileActive": false,
+            "category": "selection",
+            "iconId": "square-dashed",
+            "id": "selectMarquee",
+            "label": {
+              "native": {
+                "de": "Flächen wählen",
+                "en": "Select faces"
+              },
+              "reuse": {
+                "de": "Flächen wählen",
+                "en": "Select faces"
+              }
+            }
+          },
+          {
+            "allowsActionsWhileActive": false,
+            "category": "selection",
+            "iconId": "lasso",
+            "id": "selectLasso",
+            "label": {
+              "native": {
+                "de": "Flächen mit Lasso wählen",
+                "en": "Lasso faces"
+              },
+              "reuse": {
+                "de": "Flächen mit Lasso wählen",
+                "en": "Lasso faces"
               }
             }
           },
@@ -10475,6 +13720,8 @@
             "surfaceKind": "world-3d",
             "utilities": [
               "select",
+              "selectMarquee",
+              "selectLasso",
               "measure",
               "sculpt"
             ]
@@ -10490,11 +13737,11 @@
             ],
             "label": {
               "native": {
-                "de": "Frames",
+                "de": "Bilder",
                 "en": "Frames"
               },
               "reuse": {
-                "de": "Frames",
+                "de": "Bilder",
                 "en": "Frames"
               }
             },
@@ -10538,6 +13785,328 @@
       },
       {
         "actions": [
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setDisplayMode",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Darstellung festlegen",
+                "en": "Set Display Mode"
+              },
+              "reuse": {
+                "de": "Darstellung festlegen",
+                "en": "Set Display Mode"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setLayerVisibility",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Ebenensichtbarkeit festlegen",
+                "en": "Set Layer Visibility"
+              },
+              "reuse": {
+                "de": "Ebenensichtbarkeit festlegen",
+                "en": "Set Layer Visibility"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "worldPick",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "In der Modellansicht wählen",
+                "en": "Pick in the Model View"
+              },
+              "reuse": {
+                "de": "In der Modellansicht wählen",
+                "en": "Pick in the Model View"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "previousCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Vorherige Kamera",
+                "en": "Previous Camera"
+              },
+              "reuse": {
+                "de": "Vorherige Kamera",
+                "en": "Previous Camera"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "nextCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Nächste Kamera",
+                "en": "Next Camera"
+              },
+              "reuse": {
+                "de": "Nächste Kamera",
+                "en": "Next Camera"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "viewCamera",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Aus der Kamera ansehen",
+                "en": "View from Camera"
+              },
+              "reuse": {
+                "de": "Aus der Kamera ansehen",
+                "en": "View from Camera"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "eye",
+            "id": "setInspection",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Prüfansicht wählen",
+                "en": "Choose What to Inspect"
+              },
+              "reuse": {
+                "de": "Prüfansicht wählen",
+                "en": "Choose What to Inspect"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
           {
             "args": [],
             "iconId": "eye",
@@ -11200,6 +14769,27 @@
         "keybindings": [
           {
             "action": {
+              "action": "previousCamera",
+              "controllerId": "s.remodel.remodeling@1/*#viewer"
+            },
+            "keys": "["
+          },
+          {
+            "action": {
+              "action": "nextCamera",
+              "controllerId": "s.remodel.remodeling@1/*#viewer"
+            },
+            "keys": "]"
+          },
+          {
+            "action": {
+              "action": "viewCamera",
+              "controllerId": "s.remodel.remodeling@1/*#viewer"
+            },
+            "keys": "shift+c"
+          },
+          {
+            "action": {
               "action": "copy",
               "controllerId": "s.remodel.remodeling@1/*#viewer"
             },
@@ -11380,6 +14970,9 @@
       }
     },
     "pluginId": "remodel",
+    "tags": [
+      "3d-artifacts"
+    ],
     "topicContributions": [],
     "version": "0.1.0"
   },

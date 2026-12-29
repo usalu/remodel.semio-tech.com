@@ -12,9 +12,134 @@ const guestFaultError = function guestFaultError(bytes) {
   } catch {
     fault = { origin: "plugin", code: "plugin.guest-panic", message: "the guest reported an unreadable fault", params: { export: "none" }, retryable: !1 };
   }
-  const params = fault.params ?? {}, where = params.file ? ` at ${params.file}:${params.line ?? "?"}:${params.column ?? "?"}` : "", during = `${params.export ?? "none"}${params.event ? ` handling ${params.event}` : ""}`;
-  return Object.assign(Error(`${fault.code}: ${fault.message} (${during}${where})`), { fault });
+  const params = fault.params ?? {}, where = params.file ? ` at ${params.file}:${params.line ?? "?"}:${params.column ?? "?"}` : "", during = `${params.export ?? "none"}${params.event ? ` handling ${params.event}` : ""}`, trap = fault.code === "plugin.guest-panic" ? { cause: new WebAssembly.RuntimeError(fault.message) } : void 0;
+  return Object.assign(Error(`${fault.code}: ${fault.message} (${during}${where})`, trap), { fault });
 };
+function offloadWorker(scope) {
+  let instance;
+  scope.onmessage = async (event) => {
+    const { module, task, input } = event.data;
+    let answer = new Uint8Array(0);
+    try {
+      instance ??= (async () => {
+        const imports = {};
+        for (const row of WebAssembly.Module.imports(module))
+          (imports[row.module] ??= {})[row.name] = () => {
+            throw Error(`offload.import ${row.name}`);
+          };
+        const exports = (await WebAssembly.instantiate(module, imports)).exports;
+        exports._initialize?.();
+        return exports;
+      })();
+      const exports = await instance, name = new TextEncoder().encode(task), at = exports.offload_reserve(name.length + input.length) >>> 0, view = new Uint8Array(exports.memory.buffer, at, name.length + input.length);
+      view.set(name);
+      view.set(input, name.length);
+      const held = BigInt.asUintN(64, exports.offload_run(name.length));
+      answer = new Uint8Array(exports.memory.buffer, Number(held >> 32n), Number(held & 0xffffffffn)).slice();
+    } catch (error) {
+      instance = void 0;
+      console.warn(`[offload] ${error}`);
+    }
+    scope.postMessage(answer, [answer.buffer]);
+  };
+}
+function createOffload(url, worker, scope = globalThis, abandonMs = 1e4) {
+  const helpers = [], answers = new Map, asked = new Map;
+  let module, loading = !1, failures = 0, next = 0n, script, sweeper;
+  const size = () => {
+    const cores = scope.navigator?.hardwareConcurrency ?? 1, memory = scope.navigator?.deviceMemory ?? 8;
+    return Math.max(0, Math.min(cores - 2, memory >= 8 ? 4 : memory >= 4 ? 2 : 0));
+  }, load = () => {
+    loading = !0;
+    Promise.resolve(scope.fetch(url)).then(async (response) => {
+      if (!response.ok)
+        throw Error(`${response.status}`);
+      module = await scope.WebAssembly.compile(await response.arrayBuffer());
+    }).catch((error) => {
+      failures = 1 / 0;
+      console.info(`[offload] unavailable: ${error}`);
+    });
+  }, retire = (helper) => {
+    helper.worker.terminate();
+    helpers.splice(helpers.indexOf(helper), 1);
+    if (helpers.length === 0 && sweeper !== void 0) {
+      scope.clearInterval(sweeper);
+      sweeper = void 0;
+    }
+  }, settle = (helper, answer) => {
+    if (answers.has(helper.ticket))
+      answers.set(helper.ticket, answer);
+    helper.ticket = 0n;
+    helper.used = scope.Date.now();
+  }, sweep = () => {
+    const now = scope.Date.now();
+    for (const helper of [...helpers]) {
+      if (now - (helper.ticket === 0n ? helper.used : asked.get(helper.ticket) ?? 0) < abandonMs)
+        continue;
+      answers.delete(helper.ticket);
+      asked.delete(helper.ticket);
+      retire(helper);
+    }
+  }, spawn = () => {
+    script ??= scope.URL.createObjectURL(new scope.Blob([`(${worker.toString()})(self);`], { type: "text/javascript" }));
+    const helper = { worker: new scope.Worker(script), ticket: 0n, used: scope.Date.now() };
+    helper.worker.onmessage = (event) => settle(helper, event.data);
+    helper.worker.onerror = () => {
+      failures += 1;
+      settle(helper, new Uint8Array(0));
+      retire(helper);
+    };
+    helpers.push(helper);
+    sweeper ??= scope.setInterval(sweep, abandonMs / 5);
+    return helper;
+  };
+  return {
+    capacity() {
+      if (typeof scope.Worker !== "function" || failures > 1 || size() === 0)
+        return 0;
+      if (module === void 0) {
+        if (!loading)
+          load();
+        return 0;
+      }
+      return size();
+    },
+    submit(task, input) {
+      if (module === void 0 || failures > 1)
+        return 0n;
+      const idle = helpers.find((helper) => helper.ticket === 0n);
+      if (!idle && helpers.length >= size())
+        return 0n;
+      try {
+        const helper = idle ?? spawn(), owned = input.slice(), ticket = ++next;
+        helper.ticket = ticket;
+        answers.set(ticket, void 0);
+        asked.set(ticket, scope.Date.now());
+        helper.worker.postMessage({ module, task, input: owned }, [owned.buffer]);
+        return ticket;
+      } catch (error) {
+        failures = 1 / 0;
+        console.info(`[offload] unavailable: ${error}`);
+        return 0n;
+      }
+    },
+    poll(ticket) {
+      if (!answers.has(ticket))
+        return new Uint8Array(0);
+      const answer = answers.get(ticket);
+      if (answer === void 0) {
+        asked.set(ticket, scope.Date.now());
+        return;
+      }
+      if (answer.length === 0)
+        failures += 1;
+      answers.delete(ticket);
+      asked.delete(ticket);
+      return answer;
+    }
+  };
+}
+const offload = createOffload(new URL("./offload.wasm", import.meta.url).href, offloadWorker);
 
 export function createActorHost(actorId, activationGeneration) {
   let originalClock;
@@ -32,6 +157,9 @@ export function createActorHost(actorId, activationGeneration) {
     };
   };
   function actorExecutionClockUs() { return undefined; }
+  function offloadCapacity() { return offload.capacity(); }
+  function offloadSubmit(task, input) { return offload.submit(task, input); }
+  function offloadPoll(ticket) { return offload.poll(BigInt.asUintN(64, ticket)); }
   let originalTurn;
   let originalProducer;
   function __checkoutOriginal(turn) { if (originalTurn || !turn || typeof turn.deadlineUs !== "bigint") throw new Error("original-turn.checkout-refused"); originalTurn = turn; }
@@ -177,5 +305,5 @@ export function createActorHost(actorId, activationGeneration) {
   function emitPatch(patch) {
     postFireAndForget("ui-patch-emit", patch);
   }
-  return Object.freeze({ __bindOriginalClock, operationClockUs, actorExecutionClockUs, __checkoutOriginal, __returnOriginal, originalQueryActor, postApplyEdgeContext, operationBegin, operationProgress, operationAllocation, operationReserveReturn, operationFinish, log, __takeActorFault, reportFault, __guestFault, nowMs, traceSpan, __resolveEffect, __rejectEffect, storageRead, storageWrite, storageDelete, blobLoad, blobWrite, blobRead, httpFetch, artifactRead, documentWrite, linkResolve, registryQuery, ioCompose, ioRun, cacheDerive, cacheRead, invokeExtension, openWindow, openDialog, dispatchAction, spawnPluginInstance, requestFileOpen, requestMediaFrames, requestCapability, spawnJob, emit, emitPatch });
+  return Object.freeze({ __bindOriginalClock, operationClockUs, actorExecutionClockUs, offloadCapacity, offloadSubmit, offloadPoll, __checkoutOriginal, __returnOriginal, originalQueryActor, postApplyEdgeContext, operationBegin, operationProgress, operationAllocation, operationReserveReturn, operationFinish, log, __takeActorFault, reportFault, __guestFault, nowMs, traceSpan, __resolveEffect, __rejectEffect, storageRead, storageWrite, storageDelete, blobLoad, blobWrite, blobRead, httpFetch, artifactRead, documentWrite, linkResolve, registryQuery, ioCompose, ioRun, cacheDerive, cacheRead, invokeExtension, openWindow, openDialog, dispatchAction, spawnPluginInstance, requestFileOpen, requestMediaFrames, requestCapability, spawnJob, emit, emitPatch });
 }

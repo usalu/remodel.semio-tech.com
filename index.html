@@ -12,13 +12,157 @@
     <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
-    <script type="module" crossorigin src="./assets/entry-ESEw2f4t.js"></script>
+    <script type="module" crossorigin src="./assets/entry-DN9R00XX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/chunk--b8GrhpH.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-USGYU4m6.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-C3b3RWnS.js">
-    <link rel="stylesheet" crossorigin href="./assets/asset-XAySoY1Y.css">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-Bsj5sHo9.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-oY8Zan1m.js">
+    <link rel="stylesheet" crossorigin href="./assets/asset-BZNJmnV3.css">
   </head>
   <body>
+    <script>(function bootProgressRuntime(config, scope, speak, totals, lacking) {
+  const page = scope.document;
+  let stored = null;
+  try {
+    const log = JSON.parse(JSON.parse(scope.localStorage.getItem("semio.os.config")).preferences["os.config.ui-preferences"]);
+    for (const event of log.events)
+      if (event?.mutation === "setLocale")
+        stored = event.locale || null;
+  } catch {}
+  const languages = speak((stored ? [stored] : []).concat(scope.navigator.languages || []), Object.keys(config.languages)), title = String(page.title), text = (key, values = {}) => languages.map((language) => String(config.languages[language][key]).replace(/\{(\w+)\}/g, (_, name) => name === "title" ? title : values[name](language))).join(" \xB7 "), element = (tag, style, parent) => {
+    const node = page.createElement(tag);
+    node.style.cssText = style;
+    parent.appendChild(node);
+    return node;
+  }, full = "visibility:visible;position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:inherit;color:inherit;font:14px system-ui,sans-serif;text-align:center", docked = "visibility:visible;position:fixed;left:0;right:0;bottom:48px;z-index:2147483647;display:flex;justify-content:center;pointer-events:none;font:14px system-ui,sans-serif;text-align:center", overlay = element("div", full, page.body);
+  overlay.id = "semio-boot";
+  if (languages.length === 1)
+    overlay.lang = languages[0];
+  const card = element("div", "width:min(28rem,90vw);padding:16px;border:1px solid;border-radius:8px;background:Canvas;color:CanvasText", overlay), heading = element("p", "margin:0 0 8px", card), missing = lacking(config.requirements, scope);
+  if (missing.length > 0) {
+    overlay.setAttribute("role", "alert");
+    heading.textContent = text("unsupported", { missing: (language) => missing.map((name) => config.languages[language].requirements[name]).join(", ") });
+    return;
+  }
+  overlay.setAttribute("role", "status");
+  heading.textContent = text("loading");
+  const bar = element("progress", "width:100%;accent-color:#ff344f", card);
+  bar.max = 100;
+  bar.setAttribute("aria-label", heading.textContent);
+  const detail = element("p", "margin:8px 0 0;font-variant-numeric:tabular-nums", card), loaded = {}, render = () => {
+    const state = totals(config.files, loaded);
+    if (state.percent === null)
+      return;
+    bar.value = state.percent;
+    const megabytes = (bytes) => (language) => (bytes / 1e6).toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    detail.textContent = state.percent + " % \xB7 " + text("amount", { loaded: megabytes(state.loaded), total: megabytes(state.total) });
+  }, count = (url, bytes) => {
+    const path = decodeURIComponent(new scope.URL(url, page.baseURI).pathname);
+    for (const [file, size] of config.files)
+      if (path.endsWith("/" + file))
+        loaded[file] = Math.max(loaded[file] || 0, bytes === null ? size : bytes);
+    render();
+  };
+  render();
+  const resources = new scope.PerformanceObserver((list) => {
+    for (const entry of list.getEntries())
+      if (entry.initiatorType !== "fetch")
+        count(entry.name, null);
+  });
+  resources.observe({ type: "resource", buffered: !0 });
+  const port = typeof scope.BroadcastChannel === "function" ? new scope.BroadcastChannel(config.channel) : null, thrown = [];
+  let failed = !1;
+  const fail = (key = "failed") => {
+    if (failed)
+      return;
+    failed = !0;
+    overlay.setAttribute("role", "alert");
+    overlay.style.cssText = full;
+    heading.textContent = text(key);
+    bar.remove();
+    detail.textContent = "";
+    const reload = element("button", "margin-top:8px;padding:4px 12px;border:1px solid;border-radius:4px;cursor:pointer;pointer-events:auto", card);
+    reload.textContent = text("reload");
+    reload.onclick = () => scope.location.reload();
+    const details = element("button", "margin:8px 0 0 8px;padding:4px 12px;border:1px solid;border-radius:4px;cursor:pointer;pointer-events:auto", card);
+    details.textContent = text("details");
+    details.onclick = () => {
+      const report = [title, String(new scope.Date().toISOString()), scope.navigator.userAgent, String(scope.location?.pathname), ...thrown].join(`
+`), link = element("a", "display:none", card);
+      link.href = scope.URL.createObjectURL(new scope.Blob([report], { type: "text/plain" }));
+      link.download = "semio-start-failure.txt";
+      link.click();
+      link.remove();
+    };
+    stop();
+  }, rootFault = () => page.querySelector('#root [data-shell-fault-boundary="shell-root"]'), threw = (error) => {
+    thrown.push(String(error?.stack || error?.message || error));
+    scope.setTimeout(() => {
+      if (!page.querySelector(config.ready) && (!page.getElementById("root")?.childElementCount || rootFault()))
+        fail("crashed");
+    }, 3000);
+  }, failedScript = (event) => {
+    if (event.error)
+      return threw(event.error);
+    if (event.target?.tagName === "SCRIPT")
+      fail();
+  };
+  if (port)
+    port.onmessage = (event) => {
+      if (event.data.failed)
+        fail();
+      else
+        count(event.data.url, event.data.loaded);
+    };
+  scope.addEventListener("error", failedScript, !0);
+  const watch = new scope.MutationObserver(() => {
+    if (page.querySelector(config.ready)) {
+      stop();
+      overlay.remove();
+    } else if (rootFault()) {
+      thrown.push(String(rootFault().textContent));
+      fail("crashed");
+    } else if (overlay.style.pointerEvents !== "none" && page.getElementById("root")?.childElementCount)
+      overlay.style.cssText = docked;
+  });
+  watch.observe(page.documentElement, { subtree: !0, childList: !0 });
+  function stop() {
+    watch.disconnect();
+    resources.disconnect();
+    port?.close();
+    scope.removeEventListener("error", failedScript, !0);
+  }
+})({files:[["assets/chunk--b8GrhpH.js",8901],["assets/chunk-B7OCI_rY.js",40771],["assets/chunk-BjpKUqeN.js",6462803],["assets/chunk-Bsj5sHo9.js",73939],["assets/chunk-CJ0YCigp.js",8619],["assets/chunk-oY8Zan1m.js",5017],["assets/entry-DN9R00XX.js",130354],["🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core.wasm.gz.bin",29980889],["🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core2.wasm.gz.bin",510],["🔌️plugin-modules/📸️remodel/semio_hub_remodel_component.core3.wasm.gz.bin",283]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title}. Missing: {missing}. Use a current version of Chrome or Edge.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Try again","crashed":"{title} could not start.","details":"Download details","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen. Es fehlt: {missing}. Verwenden Sie eine aktuelle Version von Chrome oder Edge.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Erneut versuchen","crashed":"{title} konnte nicht gestartet werden.","details":"Details herunterladen","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
+  for (const tag of preferred) {
+    const language = String(tag).toLowerCase().split("-")[0];
+    if (offered.indexOf(language) >= 0)
+      return [language];
+  }
+  return offered.slice();
+},function bootProgressTotals(files, loaded) {
+  let done = 0, total = 0;
+  for (const [path, bytes] of files) {
+    total += bytes;
+    done += Math.min(loaded[path] || 0, bytes);
+  }
+  return { loaded: done, total, percent: total > 0 ? Math.floor(done / total * 100) : null };
+},function missingBootRequirements(required, scope) {
+  const present = {
+    webassembly: () => typeof scope.WebAssembly === "object",
+    jspi: () => typeof scope.WebAssembly?.Suspending === "function" && typeof scope.WebAssembly?.promising === "function",
+    workers: () => typeof scope.Worker === "function",
+    decompression: () => typeof scope.DecompressionStream === "function",
+    webgl2: () => scope.document.createElement("canvas").getContext("webgl2"),
+    "secure-context": () => scope.crypto?.subtle
+  };
+  return required.filter((requirement) => {
+    try {
+      return !present[requirement]();
+    } catch {
+      return !0;
+    }
+  });
+});</script>
+
     <div id="root"></div>
     <script>(function(){function reveal(){document.documentElement.dataset.semioStyled="ready"}var link=document.getElementById("semio-play-styles");if(link){if(link.sheet)reveal();else link.addEventListener("load",reveal,{once:true})}else{reveal()}setTimeout(reveal,8000)})();</script>
   </body>

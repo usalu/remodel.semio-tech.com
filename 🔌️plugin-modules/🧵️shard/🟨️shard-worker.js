@@ -447,58 +447,124 @@ async function trackBootDownload(url, request, channel) {
   });
   return new Response(counted, { status: response.status, statusText: response.statusText, headers: response.headers });
 }
-const setWasmMemoryMaximum = function setWasmMemoryMaximumV1(module, maximumBytes) {
+const grantWasmMemoryStream = function grantWasmMemoryStreamV1(source, maximumBytes) {
   const pages = maximumBytes / 65536;
   if (!Number.isSafeInteger(pages) || pages < 1 || pages > 65536)
     throw Error("guest-memory.maximum-invalid");
-  const read = (at) => {
-    let value = 0, scale = 1, next = at;
-    for (;; ) {
-      const byte = module[next++];
-      if (byte === void 0 || next - at > 5)
-        throw Error("guest-memory.module-invalid");
-      value += (byte & 127) * scale;
-      if (byte < 128)
-        return [value, next];
-      scale *= 128;
+  const reader = source.getReader();
+  let chunk = new Uint8Array(0), offset = 0, closed = !1;
+  const hasByte = async () => {
+    while (offset === chunk.length) {
+      const result = await reader.read();
+      if (result.done)
+        return !1;
+      chunk = result.value;
+      offset = 0;
     }
+    return !0;
+  }, byte = async () => {
+    if (!await hasByte())
+      throw Error("guest-memory.module-invalid");
+    return chunk[offset++];
+  }, read = async (next, encoding) => {
+    let value = 0;
+    for (let index = 0;index < 5; index++) {
+      const part = await next();
+      encoding?.push(part);
+      if (index === 4 && part > 15)
+        break;
+      value += (part & 127) * 128 ** index;
+      if (part < 128)
+        return value;
+    }
+    throw Error("guest-memory.module-invalid");
   }, write = (value) => {
-    const out = [];
+    const bytes = [];
     do {
-      const byte = value % 128;
+      const part = value % 128;
       value = Math.floor(value / 128);
-      out.push(value > 0 ? byte | 128 : byte);
+      bytes.push(part + (value > 0 ? 128 : 0));
     } while (value > 0);
-    return out;
+    return bytes;
   };
-  for (let at = 8;at < module.length; ) {
-    const id = module[at], [size, body] = read(at + 1), end = body + size;
-    if (id !== 5) {
-      at = end;
-      continue;
+  async function* forward(remaining) {
+    while (remaining > 0) {
+      if (!await hasByte()) {
+        if (remaining === 1 / 0)
+          return;
+        throw Error("guest-memory.module-invalid");
+      }
+      const size = Math.min(remaining, chunk.length - offset), slice = chunk.subarray(offset, offset + size);
+      offset += size;
+      remaining -= size;
+      yield slice;
     }
-    const [count, first] = read(body), section = write(count);
-    let cursor = first, changed = !1;
-    for (let index = 0;index < count; index += 1) {
-      const flags = module[cursor], [minimum, afterMinimum] = read(cursor + 1);
-      if (flags > 1)
-        throw Error("guest-memory.memory-kind-unsupported");
-      const [maximum, next] = flags === 1 ? read(afterMinimum) : [null, afterMinimum];
-      if (minimum > pages)
-        throw Error("guest-memory.minimum-exceeds-grant");
-      changed ||= maximum !== pages;
-      section.push(1, ...write(minimum), ...write(pages));
-      cursor = next;
-    }
-    if (!changed)
-      return module;
-    const head = [5, ...write(section.length), ...section], rewritten = new Uint8Array(at + head.length + module.length - end);
-    rewritten.set(module.subarray(0, at));
-    rewritten.set(head, at);
-    rewritten.set(module.subarray(end), at + head.length);
-    return rewritten;
   }
-  return module;
+  async function* rewrite() {
+    yield* forward(8);
+    while (await hasByte()) {
+      const id = chunk[offset++], header = [id];
+      let remaining = await read(byte, header);
+      if (id !== 5) {
+        yield Uint8Array.from(header);
+        yield* forward(remaining);
+        continue;
+      }
+      const memoryByte = () => {
+        if (remaining-- === 0)
+          throw Error("guest-memory.module-invalid");
+        return byte();
+      }, count = await read(memoryByte), limits = write(count);
+      for (let index = 0;index < count; index++) {
+        const flags = await memoryByte();
+        if (flags !== 0 && flags !== 1)
+          throw Error("guest-memory.memory-kind-unsupported");
+        const minimum = await read(memoryByte), maximum = flags === 1 ? await read(memoryByte) : 65536;
+        if (maximum < minimum || maximum > 65536)
+          throw Error("guest-memory.module-invalid");
+        if (minimum > pages)
+          throw Error("guest-memory.minimum-exceeds-grant");
+        limits.push(1, ...write(minimum), ...write(pages));
+      }
+      if (remaining !== 0)
+        throw Error("guest-memory.module-invalid");
+      yield Uint8Array.from([5, ...write(limits.length)]);
+      yield Uint8Array.from(limits);
+      yield* forward(1 / 0);
+      return;
+    }
+  }
+  const output = rewrite(), close = async (reason) => {
+    if (closed)
+      return;
+    closed = !0;
+    try {
+      await reader.cancel(reason);
+    } finally {
+      reader.releaseLock();
+    }
+  };
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        const next = await output.next();
+        if (closed)
+          return;
+        if (next.done) {
+          closed = !0;
+          reader.releaseLock();
+          controller.close();
+        } else
+          controller.enqueue(next.value);
+      } catch (error) {
+        await close(error).catch(() => {
+          return;
+        });
+        throw error;
+      }
+    },
+    cancel: close
+  });
 };
 const coreMemoryGrants = new Map();
 function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
@@ -869,7 +935,7 @@ const shardAssetRoot = shardLocation && /^https?:/.test(shardLocation) ? new URL
 const packedCores = createPackedCoreLoaderV1({"manifestFile":"🧾️packed.json","manifestSchema":"semio.web.packed-files/v1","channel":"semio.packed-load.v1","cachePrefix":"semio-packed/","partBytes":8388608,"parallelParts":3,"attempts":5,"retryDelayMs":500,"stallMs":30000,"cacheReadMs":100,"minimumPackedBytes":1048576,"hostFileBytes":100000000,"hostSiteBytes":1000000000}, self.name?.startsWith("semio-packed:") ? self.name.slice("semio-packed:".length) : undefined, shardAssetRoot);
 const coreModules = new ShardCoreModules(async (url) => {
   const memoryBytes = coreMemoryGrants.get(url);
-  const compile = memoryBytes === undefined ? (bytes) => WebAssembly.compileStreaming(bytes) : async (bytes) => WebAssembly.compile(setWasmMemoryMaximum(new Uint8Array(await bytes.arrayBuffer()), memoryBytes));
+  const compile = memoryBytes === undefined ? (bytes) => WebAssembly.compileStreaming(bytes) : async (bytes) => WebAssembly.compileStreaming(new Response(grantWasmMemoryStream(bytes.body, memoryBytes), { headers: { "content-type": "application/wasm" } }));
   const address = new URL(url);
   const packed = self.__semioRoutes?.(address) ? null : await packedCores.load(url, compile, memoryBytes === undefined ? (bytes) => WebAssembly.compile(bytes) : undefined);
   if (packed !== null) return packed;

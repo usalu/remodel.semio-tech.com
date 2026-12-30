@@ -6637,6 +6637,132 @@
                 "id": "streamId",
                 "label": {
                   "native": {
+                    "de": "Stream",
+                    "en": "Stream"
+                  },
+                  "reuse": {
+                    "de": "Stream",
+                    "en": "Stream"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "assetId",
+                "label": {
+                  "native": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  },
+                  "reuse": {
+                    "de": "Foto",
+                    "en": "Photo"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "axis",
+                "label": {
+                  "native": {
+                    "de": "Achse",
+                    "en": "Axis"
+                  },
+                  "reuse": {
+                    "de": "Achse",
+                    "en": "Axis"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "id": "value",
+                "label": {
+                  "native": {
+                    "de": "Position",
+                    "en": "Position"
+                  },
+                  "reuse": {
+                    "de": "Position",
+                    "en": "Position"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "sparkles",
+            "id": "setCameraPosition",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Kameraposition festlegen",
+                "en": "Set Camera Position Constraint"
+              },
+              "reuse": {
+                "de": "Kameraposition festlegen",
+                "en": "Set Camera Position Constraint"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Legt diese Kameraposition für die nächste Rekonstruktion fest.",
+                  "en": "Constrains this camera position in the next reconstruction."
+                },
+                "reuse": {
+                  "de": "Legt diese Kameraposition für die nächste Rekonstruktion fest.",
+                  "en": "Constrains this camera position in the next reconstruction."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "streamId",
+                "label": {
+                  "native": {
                     "de": "Stream-Id",
                     "en": "Stream Id"
                   },
@@ -9778,6 +9904,19 @@
                         }
                       },
                       "value": "png"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Zweifamilienhaus · Original-GLB mit Instanzen",
+                          "en": "Two-dwelling example · original instanced GLB"
+                        },
+                        "reuse": {
+                          "de": "Zweifamilienhaus · Original-GLB mit Instanzen",
+                          "en": "Two-dwelling example · original instanced GLB"
+                        }
+                      },
+                      "value": "authored-two-dwellings-source"
                     }
                   ]
                 }
@@ -10338,6 +10477,71 @@
                         }
                       },
                       "value": "synthetic-orbit"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Modelliertes Fenster",
+                          "en": "Authored window"
+                        },
+                        "reuse": {
+                          "de": "Modelliertes Fenster",
+                          "en": "Authored window"
+                        }
+                      },
+                      "value": "authored-window"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Modellierte Tür",
+                          "en": "Authored door"
+                        },
+                        "reuse": {
+                          "de": "Modellierte Tür",
+                          "en": "Authored door"
+                        }
+                      },
+                      "value": "authored-door"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Modellierte Holzfertigwand",
+                          "en": "Authored prefabricated timber wall"
+                        },
+                        "reuse": {
+                          "de": "Modellierte Holzfertigwand",
+                          "en": "Authored prefabricated timber wall"
+                        }
+                      },
+                      "value": "authored-timber-wall"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Modellierte Rippenplatte",
+                          "en": "Authored ribbed plate"
+                        },
+                        "reuse": {
+                          "de": "Modellierte Rippenplatte",
+                          "en": "Authored ribbed plate"
+                        }
+                      },
+                      "value": "authored-ribbed-plate"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Modellierter Zweifamilienbau (ein Netz): 2 Fenster, 2 Türen, 3 Holzwände, 6 Rippenplatten",
+                          "en": "Authored two dwellings (one mesh): 2 windows, 2 doors, 3 timber walls, 6 ribbed plates"
+                        },
+                        "reuse": {
+                          "de": "Modellierter Zweifamilienbau (ein Netz): 2 Fenster, 2 Türen, 3 Holzwände, 6 Rippenplatten",
+                          "en": "Authored two dwellings (one mesh): 2 windows, 2 doors, 3 timber walls, 6 ribbed plates"
+                        }
+                      },
+                      "value": "authored-two-dwellings"
                     }
                   ]
                 }
@@ -13034,6 +13238,21 @@
                     }
                   },
                   "verdict": "danger"
+                },
+                {
+                  "code": 50,
+                  "id": "fixedPosesUnsupported",
+                  "template": {
+                    "native": {
+                      "de": "Feste Kamerabedingungen konnten nicht durch eine Modelltransformation innerhalb von 1 mm erfüllt werden oder eine feste Kamera wurde nicht platziert. Teilweise feste Drehungen werden noch nicht unterstützt; nichts wurde geändert.",
+                      "en": "Fixed camera constraints could not be satisfied by one model transform within 1 mm, or a fixed camera was not placed. Partial fixed rotations are not yet supported; nothing was changed."
+                    },
+                    "reuse": {
+                      "de": "Feste Kamerabedingungen konnten nicht durch eine Modelltransformation innerhalb von 1 mm erfüllt werden oder eine feste Kamera wurde nicht platziert. Teilweise feste Drehungen werden noch nicht unterstützt; nichts wurde geändert.",
+                      "en": "Fixed camera constraints could not be satisfied by one model transform within 1 mm, or a fixed camera was not placed. Partial fixed rotations are not yet supported; nothing was changed."
+                    }
+                  },
+                  "verdict": "danger"
                 }
               ],
               "rebase": "revalidate",
@@ -14955,6 +15174,106 @@
           "reuse": {
             "de": "Synthetischer Orbit",
             "en": "Synthetic Orbit"
+          }
+        }
+      },
+      {
+        "artifactJson": "semio remodeling.remodeling.dsl v1\nschema=remodeling.scene id=remodeling assets={\n}\ndurable-artifacts={\n}\ncalibration {\n  cameras [id:TEXT label:TEXT model:TEXT fx:NUM fy:NUM cx:NUM cy:NUM skew:NUM distortion:TUPLE rms-reprojection-px:NUM locked:BOOL] {\n  }\n  rig [camera-id:TEXT rotation-wxyz:TUPLE translation-m:CRD] {\n  }\n}\nparams {\n  ingest {\n    frame-sample-stride=5 max-frames=200 downscale-long-edge-px=1600 min-sharpness=0.30000001192092896\n  }\n  feature {\n    detector=orb target-count=4000 octaves=4 edge-threshold=10\n  }\n  matching {\n    matcher=brute-force ratio-test=0.800000011920929 cross-check=true sequential-window=8 max-pairs-per-frame=16 loop-closure=true\n  }\n  sfm {\n    ransac-iterations=1000 ransac-threshold-px=2 min-track-length=3 ba-max-iterations=50 robust-loss=huber huber-delta-px=1.5\n  }\n  dense {\n    resolution=medium window-radius-px=3 min-view-consistency=3 confidence-threshold=0.5 max-points=100000\n  }\n  mesh {\n    tsdf-voxel-size-mm=5mm tsdf-truncation-mm=20mm decimate-target-triangles=200000 smoothing-iterations=2 texture-enabled=true texture-size=2048 guarantee-watertight=true hole-fill-max-boundary-verts=512 self-intersection-check=false\n  }\n  motion {\n    enabled=false max-tracks=64 track-window-px=21 min-track-quality=0.30000001192092896 min-track-length-frames=5\n  }\n  geo {\n    enabled=false gsd-m=0.05000000074505806m dsm-cell-m=0.10000000149011612m dtm-filter-radius-m=2m ortho-max-px=4096\n  }\n}\nresults {\n  mesh {\n    source=placeholder\n    mesh {\n      child_id=remodeling-mesh-constant-box target=artifact-id=\"remodeling-mesh-constant:box\" artifact-kind=s.stdio.semio standard=v1 subset=mesh\n    }\n  }\n  tracks [id:TEXT length:UINT class:ENUM mean-speed:NUM] {\n  }\n}\nplacement {\n  scale=1 rotation-wxyz=1,0,0,0 translation=@0,0,0\n}\nstreams [id:TEXT name:TEXT kind:ENUM camera-id:TEXT sync-offset-ms:NUM fps-hint:NUM frames:TABLE source:BLOCK] {\n}\ngcps [id:TEXT name:TEXT world-position:CRD observations:TABLE] {\n}\nframe-priors [asset-id:TEXT file-name:TEXT captured-at-ms:NUM pose:BLOCK geo:BLOCK depth:BLOCK mask:BLOCK] {\n}\n",
+        "dialect": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "box",
+        "id": "authored-window",
+        "label": {
+          "native": {
+            "de": "Modelliertes Fenster",
+            "en": "Authored window"
+          },
+          "reuse": {
+            "de": "Modelliertes Fenster",
+            "en": "Authored window"
+          }
+        }
+      },
+      {
+        "artifactJson": "semio remodeling.remodeling.dsl v1\nschema=remodeling.scene id=remodeling assets={\n}\ndurable-artifacts={\n}\ncalibration {\n  cameras [id:TEXT label:TEXT model:TEXT fx:NUM fy:NUM cx:NUM cy:NUM skew:NUM distortion:TUPLE rms-reprojection-px:NUM locked:BOOL] {\n  }\n  rig [camera-id:TEXT rotation-wxyz:TUPLE translation-m:CRD] {\n  }\n}\nparams {\n  ingest {\n    frame-sample-stride=5 max-frames=200 downscale-long-edge-px=1600 min-sharpness=0.30000001192092896\n  }\n  feature {\n    detector=orb target-count=4000 octaves=4 edge-threshold=10\n  }\n  matching {\n    matcher=brute-force ratio-test=0.800000011920929 cross-check=true sequential-window=8 max-pairs-per-frame=16 loop-closure=true\n  }\n  sfm {\n    ransac-iterations=1000 ransac-threshold-px=2 min-track-length=3 ba-max-iterations=50 robust-loss=huber huber-delta-px=1.5\n  }\n  dense {\n    resolution=medium window-radius-px=3 min-view-consistency=3 confidence-threshold=0.5 max-points=100000\n  }\n  mesh {\n    tsdf-voxel-size-mm=5mm tsdf-truncation-mm=20mm decimate-target-triangles=200000 smoothing-iterations=2 texture-enabled=true texture-size=2048 guarantee-watertight=true hole-fill-max-boundary-verts=512 self-intersection-check=false\n  }\n  motion {\n    enabled=false max-tracks=64 track-window-px=21 min-track-quality=0.30000001192092896 min-track-length-frames=5\n  }\n  geo {\n    enabled=false gsd-m=0.05000000074505806m dsm-cell-m=0.10000000149011612m dtm-filter-radius-m=2m ortho-max-px=4096\n  }\n}\nresults {\n  mesh {\n    source=placeholder\n    mesh {\n      child_id=remodeling-mesh-constant-box target=artifact-id=\"remodeling-mesh-constant:box\" artifact-kind=s.stdio.semio standard=v1 subset=mesh\n    }\n  }\n  tracks [id:TEXT length:UINT class:ENUM mean-speed:NUM] {\n  }\n}\nplacement {\n  scale=1 rotation-wxyz=1,0,0,0 translation=@0,0,0\n}\nstreams [id:TEXT name:TEXT kind:ENUM camera-id:TEXT sync-offset-ms:NUM fps-hint:NUM frames:TABLE source:BLOCK] {\n}\ngcps [id:TEXT name:TEXT world-position:CRD observations:TABLE] {\n}\nframe-priors [asset-id:TEXT file-name:TEXT captured-at-ms:NUM pose:BLOCK geo:BLOCK depth:BLOCK mask:BLOCK] {\n}\n",
+        "dialect": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "box",
+        "id": "authored-door",
+        "label": {
+          "native": {
+            "de": "Modellierte Tür",
+            "en": "Authored door"
+          },
+          "reuse": {
+            "de": "Modellierte Tür",
+            "en": "Authored door"
+          }
+        }
+      },
+      {
+        "artifactJson": "semio remodeling.remodeling.dsl v1\nschema=remodeling.scene id=remodeling assets={\n}\ndurable-artifacts={\n}\ncalibration {\n  cameras [id:TEXT label:TEXT model:TEXT fx:NUM fy:NUM cx:NUM cy:NUM skew:NUM distortion:TUPLE rms-reprojection-px:NUM locked:BOOL] {\n  }\n  rig [camera-id:TEXT rotation-wxyz:TUPLE translation-m:CRD] {\n  }\n}\nparams {\n  ingest {\n    frame-sample-stride=5 max-frames=200 downscale-long-edge-px=1600 min-sharpness=0.30000001192092896\n  }\n  feature {\n    detector=orb target-count=4000 octaves=4 edge-threshold=10\n  }\n  matching {\n    matcher=brute-force ratio-test=0.800000011920929 cross-check=true sequential-window=8 max-pairs-per-frame=16 loop-closure=true\n  }\n  sfm {\n    ransac-iterations=1000 ransac-threshold-px=2 min-track-length=3 ba-max-iterations=50 robust-loss=huber huber-delta-px=1.5\n  }\n  dense {\n    resolution=medium window-radius-px=3 min-view-consistency=3 confidence-threshold=0.5 max-points=100000\n  }\n  mesh {\n    tsdf-voxel-size-mm=5mm tsdf-truncation-mm=20mm decimate-target-triangles=200000 smoothing-iterations=2 texture-enabled=true texture-size=2048 guarantee-watertight=true hole-fill-max-boundary-verts=512 self-intersection-check=false\n  }\n  motion {\n    enabled=false max-tracks=64 track-window-px=21 min-track-quality=0.30000001192092896 min-track-length-frames=5\n  }\n  geo {\n    enabled=false gsd-m=0.05000000074505806m dsm-cell-m=0.10000000149011612m dtm-filter-radius-m=2m ortho-max-px=4096\n  }\n}\nresults {\n  mesh {\n    source=placeholder\n    mesh {\n      child_id=remodeling-mesh-constant-box target=artifact-id=\"remodeling-mesh-constant:box\" artifact-kind=s.stdio.semio standard=v1 subset=mesh\n    }\n  }\n  tracks [id:TEXT length:UINT class:ENUM mean-speed:NUM] {\n  }\n}\nplacement {\n  scale=1 rotation-wxyz=1,0,0,0 translation=@0,0,0\n}\nstreams [id:TEXT name:TEXT kind:ENUM camera-id:TEXT sync-offset-ms:NUM fps-hint:NUM frames:TABLE source:BLOCK] {\n}\ngcps [id:TEXT name:TEXT world-position:CRD observations:TABLE] {\n}\nframe-priors [asset-id:TEXT file-name:TEXT captured-at-ms:NUM pose:BLOCK geo:BLOCK depth:BLOCK mask:BLOCK] {\n}\n",
+        "dialect": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "box",
+        "id": "authored-timber-wall",
+        "label": {
+          "native": {
+            "de": "Modellierte Holzfertigwand",
+            "en": "Authored prefabricated timber wall"
+          },
+          "reuse": {
+            "de": "Modellierte Holzfertigwand",
+            "en": "Authored prefabricated timber wall"
+          }
+        }
+      },
+      {
+        "artifactJson": "semio remodeling.remodeling.dsl v1\nschema=remodeling.scene id=remodeling assets={\n}\ndurable-artifacts={\n}\ncalibration {\n  cameras [id:TEXT label:TEXT model:TEXT fx:NUM fy:NUM cx:NUM cy:NUM skew:NUM distortion:TUPLE rms-reprojection-px:NUM locked:BOOL] {\n  }\n  rig [camera-id:TEXT rotation-wxyz:TUPLE translation-m:CRD] {\n  }\n}\nparams {\n  ingest {\n    frame-sample-stride=5 max-frames=200 downscale-long-edge-px=1600 min-sharpness=0.30000001192092896\n  }\n  feature {\n    detector=orb target-count=4000 octaves=4 edge-threshold=10\n  }\n  matching {\n    matcher=brute-force ratio-test=0.800000011920929 cross-check=true sequential-window=8 max-pairs-per-frame=16 loop-closure=true\n  }\n  sfm {\n    ransac-iterations=1000 ransac-threshold-px=2 min-track-length=3 ba-max-iterations=50 robust-loss=huber huber-delta-px=1.5\n  }\n  dense {\n    resolution=medium window-radius-px=3 min-view-consistency=3 confidence-threshold=0.5 max-points=100000\n  }\n  mesh {\n    tsdf-voxel-size-mm=5mm tsdf-truncation-mm=20mm decimate-target-triangles=200000 smoothing-iterations=2 texture-enabled=true texture-size=2048 guarantee-watertight=true hole-fill-max-boundary-verts=512 self-intersection-check=false\n  }\n  motion {\n    enabled=false max-tracks=64 track-window-px=21 min-track-quality=0.30000001192092896 min-track-length-frames=5\n  }\n  geo {\n    enabled=false gsd-m=0.05000000074505806m dsm-cell-m=0.10000000149011612m dtm-filter-radius-m=2m ortho-max-px=4096\n  }\n}\nresults {\n  mesh {\n    source=placeholder\n    mesh {\n      child_id=remodeling-mesh-constant-box target=artifact-id=\"remodeling-mesh-constant:box\" artifact-kind=s.stdio.semio standard=v1 subset=mesh\n    }\n  }\n  tracks [id:TEXT length:UINT class:ENUM mean-speed:NUM] {\n  }\n}\nplacement {\n  scale=1 rotation-wxyz=1,0,0,0 translation=@0,0,0\n}\nstreams [id:TEXT name:TEXT kind:ENUM camera-id:TEXT sync-offset-ms:NUM fps-hint:NUM frames:TABLE source:BLOCK] {\n}\ngcps [id:TEXT name:TEXT world-position:CRD observations:TABLE] {\n}\nframe-priors [asset-id:TEXT file-name:TEXT captured-at-ms:NUM pose:BLOCK geo:BLOCK depth:BLOCK mask:BLOCK] {\n}\n",
+        "dialect": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "box",
+        "id": "authored-ribbed-plate",
+        "label": {
+          "native": {
+            "de": "Modellierte Rippenplatte",
+            "en": "Authored ribbed plate"
+          },
+          "reuse": {
+            "de": "Modellierte Rippenplatte",
+            "en": "Authored ribbed plate"
+          }
+        }
+      },
+      {
+        "artifactJson": "semio remodeling.remodeling.dsl v1\nschema=remodeling.scene id=remodeling assets={\n}\ndurable-artifacts={\n}\ncalibration {\n  cameras [id:TEXT label:TEXT model:TEXT fx:NUM fy:NUM cx:NUM cy:NUM skew:NUM distortion:TUPLE rms-reprojection-px:NUM locked:BOOL] {\n  }\n  rig [camera-id:TEXT rotation-wxyz:TUPLE translation-m:CRD] {\n  }\n}\nparams {\n  ingest {\n    frame-sample-stride=5 max-frames=200 downscale-long-edge-px=1600 min-sharpness=0.30000001192092896\n  }\n  feature {\n    detector=orb target-count=4000 octaves=4 edge-threshold=10\n  }\n  matching {\n    matcher=brute-force ratio-test=0.800000011920929 cross-check=true sequential-window=8 max-pairs-per-frame=16 loop-closure=true\n  }\n  sfm {\n    ransac-iterations=1000 ransac-threshold-px=2 min-track-length=3 ba-max-iterations=50 robust-loss=huber huber-delta-px=1.5\n  }\n  dense {\n    resolution=medium window-radius-px=3 min-view-consistency=3 confidence-threshold=0.5 max-points=100000\n  }\n  mesh {\n    tsdf-voxel-size-mm=5mm tsdf-truncation-mm=20mm decimate-target-triangles=200000 smoothing-iterations=2 texture-enabled=true texture-size=2048 guarantee-watertight=true hole-fill-max-boundary-verts=512 self-intersection-check=false\n  }\n  motion {\n    enabled=false max-tracks=64 track-window-px=21 min-track-quality=0.30000001192092896 min-track-length-frames=5\n  }\n  geo {\n    enabled=false gsd-m=0.05000000074505806m dsm-cell-m=0.10000000149011612m dtm-filter-radius-m=2m ortho-max-px=4096\n  }\n}\nresults {\n  mesh {\n    source=placeholder\n    mesh {\n      child_id=remodeling-mesh-constant-box target=artifact-id=\"remodeling-mesh-constant:box\" artifact-kind=s.stdio.semio standard=v1 subset=mesh\n    }\n  }\n  tracks [id:TEXT length:UINT class:ENUM mean-speed:NUM] {\n  }\n}\nplacement {\n  scale=1 rotation-wxyz=1,0,0,0 translation=@0,0,0\n}\nstreams [id:TEXT name:TEXT kind:ENUM camera-id:TEXT sync-offset-ms:NUM fps-hint:NUM frames:TABLE source:BLOCK] {\n}\ngcps [id:TEXT name:TEXT world-position:CRD observations:TABLE] {\n}\nframe-priors [asset-id:TEXT file-name:TEXT captured-at-ms:NUM pose:BLOCK geo:BLOCK depth:BLOCK mask:BLOCK] {\n}\n",
+        "dialect": {
+          "artifactKind": "s.remodel.remodeling",
+          "standard": "1",
+          "subset": "*"
+        },
+        "iconId": "box",
+        "id": "authored-two-dwellings",
+        "label": {
+          "native": {
+            "de": "Modellierter Zweifamilienbau (ein Netz): 2 Fenster, 2 Türen, 3 Holzwände, 6 Rippenplatten",
+            "en": "Authored two dwellings (one mesh): 2 windows, 2 doors, 3 timber walls, 6 ribbed plates"
+          },
+          "reuse": {
+            "de": "Modellierter Zweifamilienbau (ein Netz): 2 Fenster, 2 Türen, 3 Holzwände, 6 Rippenplatten",
+            "en": "Authored two dwellings (one mesh): 2 windows, 2 doors, 3 timber walls, 6 ribbed plates"
           }
         }
       }

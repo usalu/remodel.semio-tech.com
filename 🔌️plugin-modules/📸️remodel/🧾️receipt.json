@@ -4,10 +4,10 @@
   "packageId": "semio:remodel",
   "profile": "release",
   "target": "wasm32-wasip2",
-  "wasmSha256": "6fe123fc1e369d62be47de9d45c6165f71f56f326e3ae96136bb183432d8b4b3",
-  "wasmBytes": 160831490,
-  "semanticDescriptorSha256": "40ffa76fc5e7e852c0fc78c2310c3fa93974d74d64961b8f7828f61fb03c72d8",
+  "wasmSha256": "2c2206266b01c088c52d89d7da341da6038d1656d499ee6c52b87a4ba17352f7",
+  "wasmBytes": 161095186,
+  "semanticDescriptorSha256": "b2a6c474bcdcc10633d29a97acc3bbcd582bb966d95bf5cf089852afe778e03c",
   "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
-  "sourceTreeDigest": "406853e97f038dffd65a363b714b40debbe7625ca3a0823c2a3a5311141e7996",
-  "provenanceSha256": "e4349bb82edd3696878b5be0387155790e5363a34f5ee4c6c13e5444632f2a09"
+  "sourceTreeDigest": "f23e91d795adcc6745f5649508dfc52bd9464a5c4a546e8615279ad6e002c388",
+  "provenanceSha256": "5399948b3c295fb1dad3b741dad8d0b3ab38d692832fd6132c2afaf2f1859bea"
 }
